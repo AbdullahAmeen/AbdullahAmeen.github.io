@@ -662,7 +662,7 @@ p {
 
 
 #Coverpage {
-  background-image: url('../contents/Space.png');
+  background-image: url('../contents/web/Space.webp');
   background-repeat: no-repeat;
   background-size: cover;
   min-height:100vh;
@@ -674,16 +674,20 @@ p {
   align-items: center;
   justify-content: center;
   position: relative;
+  overflow: hidden;
+  /* Globe diameter scales with the screen (max 600px); texture keeps the original 950:600 ratio */
+  --globe: min(600px, 92vw, 75vh);
+  --globe-tex: calc(var(--globe) * 1.5833);
 }
 
 #Coverpage::before {
   content: '';
   margin-top: 60px;
   position: absolute;
-  width: 600px;
-  height: 600px;
-  background-image: url('../contents/continents.png');
-  background-size: 950px;
+  width: var(--globe);
+  height: var(--globe);
+  background-image: url('../contents/web/continents.webp');
+  background-size: var(--globe-tex) auto;
   background-repeat: repeat-x;
   background-position: 0px center;
   border-radius: 50%;
@@ -695,9 +699,14 @@ p {
   z-index: 0;
 }
 
+/* Move exactly 4 texture widths (≈3800px on desktop, as before) so the loop is seamless */
 @keyframes rotateGlobe {
   from { background-position-x: 0px; }
-  to { background-position-x: 3800px; }
+  to { background-position-x: calc(var(--globe-tex) * 4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #Coverpage::before { animation: none; }
 }
 
 .headerfirstpage{
@@ -722,8 +731,8 @@ p {
   margin-top: 10px;
   scroll-behavior: smooth;
   color: rgba(255, 255, 255, 0.9);
-  max-width: 450px;
-  width: 450px;
+  max-width: 100%;
+  width: min(450px, 82vw);
   margin-left: auto;
   margin-right: auto;
 }
@@ -850,6 +859,23 @@ p {
   background-color: rgb(2, 32, 53);
   border: 1px solid rgb(249, 2, 2);
  }
+
+/* Cards in the same row share one height; the Read More button sits at the bottom */
+.thumbnail,
+.thumbnail .card {
+  height: 100%;
+}
+.thumbnail .card-img-top {
+  height: auto;
+}
+.thumbnail .card-body {
+  display: flex;
+  flex-direction: column;
+}
+.thumbnail .card-body .btn {
+  margin-top: auto;
+  align-self: center;
+}
 
 .card:hover {
 

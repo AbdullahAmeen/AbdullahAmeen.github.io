@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>What is Solar Eclipse</title>
+    <title>What is a Solar Eclipse?</title>
 
     <link rel="stylesheet" href="css/bootstrap.min.css">
    
-</head>
 <style>
 
     .solareclipsheader{
@@ -87,7 +86,20 @@ th {
 .tableheader{
     width: 650px;
 }
+
+img { max-width: 100%; height: auto; }
+.table-scroll { overflow-x: auto; }
+
+/* Hover zoom only on devices with a mouse (taps on phones would zoom content off-screen) */
+@media (hover: none) {
+    .soloareclipsemap:hover, .eclipseimage:hover, .eclipseimage2:hover, table:hover { transform: none; }
+}
+@media (max-width: 767.98px) {
+    .eclipseimage, .eclipseimage2 { width: 100%; }
+    th { font-size: 16px; }
+}
 </style>
+</head>
 <body style="background-color: rgb(29, 26, 26);">
 
     <div class="container">
@@ -96,9 +108,9 @@ th {
 
                 <h2 class="solareclipsheader">Mapping the Eclipse - A Trip Through the Shadows</h2> <br>
 
-                <h5 style="text-align: left;">What is Solar Eclipse:</h5>
+                <h5 style="text-align: left;">What is a Solar Eclipse?</h5>
                 <p style="text-align: left; color:white;">A solar eclipse occurs when the moon passes between the sun and earth, 
-                    and then it partially or totally blocks the sun light. Or in another way, 
+                    and then it partially or totally blocks the sunlight. Or in another way, 
                     a solar eclipse occurs when the moon “eclipses” the sun. 
                     This means that the moon, as it orbits the Earth, comes in
                     between the sun and the Earth, thereby blocking the sun and 
@@ -112,56 +124,55 @@ th {
 
                 <ol>
                     <li class="TypeofEclipes">Total Solar Eclipse
-                        <p style="padding-left: 25px; font-size:15px">A total solar eclipse happens when the Moon passes between the Sun and Earth, and completely blocking the face of the Sun.</p>
+                        <p style="padding-left: 25px; font-size:15px">A total solar eclipse happens when the Moon passes between the Sun and Earth, completely blocking the face of the Sun.</p>
                     </li>
                     <li class="TypeofEclipes">Partial Solar Eclipse
                         <p style="padding-left: 25px; font-size:15px">A partial solar eclipse happens when the Moon passes between the Sun and Earth but all the three are not
                         perfectly lined up. Just a part of the Sun will appear to be covered.</p>
                     </li>
-                    <li class="TypeofEclipes">Annular Solar Eclipses <br> <p style="padding-left: 25px; font-size:15px">
+                    <li class="TypeofEclipes">Annular Solar Eclipse <p style="padding-left: 25px; font-size:15px">
                         An annular solar eclipse happens when the Moon covers the Sun's center, 
-                        leaving the Sun's visible outer edges to form a ring like fire.
-
-                        <br>
+                        leaving the Sun's visible outer edges to form a ring of fire.</p>
                         <p style="padding-left: 25px; font-size:15px">When the total distance between the Moon and the Earth is comparatively small, only the Moon's umbra (Shadow) falls on Earth,
                         creating a total solar eclipse in all locations along the central shadow's path. Annular solar eclipses happen when the
                         Moon is relatively far away from Earth, so the antumbra (Lighter Part of a Shadow) forms before the shadow reaches Earth, even in locations facing
                         the Moon directly.</p>
-                    </p></li> <br>
-                    <li class="TypeofEclipes">Hybrid solar Eclipse
+                    </li> <br>
+                    <li class="TypeofEclipes">Hybrid Solar Eclipse
                         <p style="padding-left: 25px; font-size:15px">Because the Earth's surface is curved, an eclipse can alternate between annular and total as the Moon's shadow sweeps
                         across the planet. This is known as a hybrid solar eclipse. <br>
 
                         In mathematical terms, if you divide the distance between the Sun and the Earth during the eclipse by the distance
-                        between the Moon and the Earth, the result must be a number very close to 400 for a hybrid eclipse to occur. Source: <a href="https://www.timeanddate.com/eclipse/hybrid-solar-eclipse.html">TimeAndDate</a>
-                        <br>Hybrid solar eclipses are rare, as they occure once per decade. 
+                        between the Moon and the Earth, the result must be a number very close to 400 for a hybrid eclipse to occur. Source: <a href="https://www.timeanddate.com/eclipse/hybrid-solar-eclipse.html" target="_blank" rel="noopener">TimeAndDate</a>
+                        <br>Hybrid solar eclipses are rare, as they occur about once per decade. 
                     </p>
                     </li> <br>
                 </ol>
                 </div> <br>
 
-                <p>Here is a visual representation of all four</p> <br><br>
+                <p>Here is a visual representation of all four:</p> <br><br>
 
                 <div style="text-align: center;">
-                    <img src="contents/Eclipse-01.png" alt="" class="eclipseimage">
+                    <img src="contents/web/Eclipse-01.webp" alt="Diagram of the four types of solar eclipses" class="eclipseimage">
                 </div>
                 
                 <br> <hr style="height:1px;border-width:0;color:gray;background-color:gray"><br>
 
                 <div style="text-align: center;">
-                    <img src="contents/Eclipse2-01.png" alt="" class="eclipseimage2">
+                    <img src="contents/web/Eclipse2-01.webp" alt="How a solar eclipse forms" class="eclipseimage2">
                 </div> <br><br>
 
-                <h6>Here is an example of the Solar Eclipse that happend on April 8, 2024 in Northern America</h6> <br><br><br><br>
+                <h6>Here is an example of the solar eclipse that happened on April 8, 2024 in North America</h6> <br><br><br><br>
 
                 <div style="text-align: center;">
-                <img src="contents/Solar-Eclip.png" alt="" class="soloareclipsemap"><br><br>
+                <img src="contents/web/Solar-Eclip.webp" alt="Map of the April 8, 2024 total solar eclipse path" class="soloareclipsemap"><br><br>
                 </div> <br><br><br><br>
 
 
                 <div class="upcomingsolareclips"> 
 
-                    <h3 style="text-align: center;">Lets Get Ready for the Upcoming Eclipses</h3><br><br>
+                    <h3 style="text-align: center;">Let's Get Ready for the Upcoming Eclipses</h3><br><br>
+                    <div class="table-scroll">
                     <table>
                         <tr>
                             <th>Date</th>
@@ -169,41 +180,31 @@ th {
                             <th class="tableheader">Geographic Region of Visibility</th>
                         </tr>
                         <tr>
-                            <td>October 2, 2024</td>
+                            <td>February 6, 2027</td>
                             <td>Annular</td>
-                            <td>An annular solar eclipse will be visible in South America, and a partial eclipse will be visible in South America,
-                            Antarctica, Pacific Ocean, Atlantic Ocean, North America</td>
-                          
+                            <td>An annular solar eclipse will be visible in parts of Chile, Argentina, Uruguay, the Atlantic Ocean and West Africa,
+                            and a partial eclipse will be visible in South America, Antarctica, Africa, and the Atlantic Ocean</td>
                         </tr>
                         <tr>
-                        
-                            <td>March 29, 2025</td>
-                            <td>Partial</td>
-                            <td>Europe, Asia, Africa, North America, South America, Atlantic Ocean, Arctic Ocean</td>
-
+                            <td>August 2, 2027</td>
+                            <td>Total</td>
+                            <td>A total solar eclipse will be visible in southern Spain, North Africa (Morocco, Algeria, Tunisia, Libya, Egypt) and the Arabian Peninsula,
+                            while a partial eclipse will be visible in Europe, Africa, the Middle East and South Asia</td>
                         </tr>
-
-                    <tr>
-                            <td>September 21, 2025</td>          
-                            <td>Partial</td>
-                            <td>Australia, Antarctica, Pacific Ocean, Atlantic Ocean</td>
-                    </tr>
-                    <tr>
-                            <td>February 17, 2026</td>                            
+                        <tr>
+                            <td>January 26, 2028</td>
                             <td>Annular</td>
-                            <td>An annular solar eclipse will be visible in Antarctica, and a partial eclipse will be visible in Antarctica, Africa,
-                            South America, Pacific Ocean, Atlantic Ocean, and Indian Ocean</td>
-                    </tr>
-                        
-                    <tr>
-                        <td>August 12, 2026</td>   
-                        <td>Total</td>
-                        <td>A total solar eclipse will be visible in Greenland, Iceland, Spain, Russia, and a small area of Portugal, while a
-                        partial eclipse will be visible in Europe, Africa, North America, the Atlantic Ocean, Arctic Ocean, and Pacific Ocean</td>
-                    </tr>
-                            
-                
-                    </table><br><br>
+                            <td>An annular solar eclipse will be visible in Ecuador, Peru, Brazil, Portugal and Spain,
+                            and a partial eclipse will be visible in the Americas, Western Europe, and West Africa</td>
+                        </tr>
+                        <tr>
+                            <td>July 22, 2028</td>
+                            <td>Total</td>
+                            <td>A total solar eclipse will be visible in Australia (including Sydney) and New Zealand,
+                            while a partial eclipse will be visible in Southeast Asia, Australia, and the Pacific and Indian Oceans</td>
+                        </tr>
+                    </table>
+                    </div><br><br>
 
                     <p style="text-align: center;"> Source: <a href="https://science.nasa.gov/eclipses/future-eclipses/" target="_blank" rel="noopener noreferrer"> More Eclipse - NASA </a></p>
                     
