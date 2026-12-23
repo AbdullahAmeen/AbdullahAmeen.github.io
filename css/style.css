@@ -1058,18 +1058,28 @@ p {
 }
 
 /* Cards in the same row share one height; the Read More button sits at the bottom */
-.thumbnail,
-.thumbnail .card {
+#projectGrid .thumbnail,
+#projectGrid .thumbnail .card {
   height: 100%;
 }
-.thumbnail .card-img-top {
+#projectGrid .thumbnail .card-img-top {
+  /* every thumbnail gets the same portrait shape; other shapes are filled and trimmed, never stretched */
   height: auto;
+  aspect-ratio: 7 / 8;
+  object-fit: cover;
+  object-position: center top;
 }
-.thumbnail .card-body {
+/* images whose text would be cut off: show them whole on a dark backdrop */
+#projectGrid .thumbnail .card-img-top.fit-whole {
+  object-fit: contain;
+  object-position: center;
+  background: #05080f;
+}
+#projectGrid .thumbnail .card-body {
   display: flex;
   flex-direction: column;
 }
-.thumbnail .card-body .btn {
+#projectGrid .thumbnail .card-body .btn {
   margin-top: auto;
   align-self: center;
 }
@@ -1455,3 +1465,18 @@ input, textarea {
 .rec-card.featured .rec-avatar { background: rgb(243, 224, 15); color: #093864; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35); }
 .rec-card.featured .rec-who b { color: #fff; }
 .rec-card.featured .rec-who span { color: #c8d6e6; }
+
+/* Career map flight path */
+.cm-flow { animation: cm-flow 1.6s linear infinite; }
+@keyframes cm-flow { to { stroke-dashoffset: -24; } }
+@media (prefers-reduced-motion: reduce) { .cm-flow { animation: none; } }
+.cm-plane span {
+  display: grid; place-items: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  font-size: 15px; line-height: 1;
+  color: #093864; background: #f3e00f;
+  box-shadow: 0 0 0 2px #fff, 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.cm-role a { color: #0b5cad; font-weight: 600; }
+.cm-role a:hover { color: #093864; }

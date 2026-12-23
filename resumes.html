@@ -1,674 +1,467 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <title>Responsive HTML Resume Samples</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="stylesheet" href="css/stylee.css">
-    <link rel="stylesheet" href="css/style.css">
-    
-
-    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive HTML Resume Templates | Abdullah Ameen</title>
+  <meta name="description" content="Five responsive, printable HTML and CSS resume templates with sample content and resume-writing tips.">
+  <link rel="stylesheet" href="css/project-page.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
   <script src="js/analytics.js" defer></script>
+  <style>
+    :root { --navy: #093864; --navy-d: #05223f; --gold: #f3e00f; --ink: #1d2f44; --muted: #5a6b80; --line: #dde4ec; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eef2f6; color: var(--ink); }
+    a { color: #0b5cad; }
+
+    /* ---------- page header ---------- */
+    .page-head {
+      background: linear-gradient(160deg, #0b4377 0%, var(--navy) 50%, var(--navy-d) 100%);
+      color: #fff; text-align: center; padding: 48px 20px 64px;
+    }
+    .page-head h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.2rem); }
+    .page-head .lede { max-width: 720px; margin: 12px auto 0; font-size: clamp(1rem, 2.8vw, 1.15rem); color: #d3dfee; }
+    .page-head .project-facts { margin-top: 22px; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 18px; }
+
+    /* ---------- template picker ---------- */
+    .picker {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
+      margin: -40px auto 22px; position: relative;
+    }
+    @media (max-width: 900px) { .picker { grid-template-columns: repeat(5, 200px); overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; } }
+    .pick {
+      scroll-snap-align: start;
+      text-align: left; cursor: pointer; font: inherit; color: var(--ink);
+      background: #fff; border: 2px solid transparent; border-radius: 12px; padding: 12px 12px 14px;
+      box-shadow: 0 6px 18px rgba(5, 34, 63, .12); transition: transform .2s, border-color .2s;
+    }
+    .pick:hover { transform: translateY(-2px); }
+    .pick[aria-selected="true"] { border-color: var(--gold); box-shadow: 0 8px 22px rgba(5, 34, 63, .22); }
+    .pick .mini { height: 74px; border-radius: 6px; margin-bottom: 10px; border: 1px solid var(--line); overflow: hidden; display: grid; }
+    .pick b { display: block; font-size: 15px; color: var(--navy); }
+    .pick span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+    /* miniature layouts that hint at each template */
+    .mini.m1 { grid-template-columns: 1fr 2fr; background: #fff; } .mini.m1::before { content: ""; background: #45120f; }
+    .mini.m2 { grid-template-rows: 30% 1fr; background: #f2f4f6; } .mini.m2::before { content: ""; background: #1b6ca8; }
+    .mini.m3 { grid-template-columns: 2fr 1fr; background: #f6eed4; } .mini.m3::after { content: ""; background: #193b4b; }
+    .mini.m4 { background: linear-gradient(to top, #30cfd0, #330867); }
+    .mini.m5 { grid-template-rows: 30% 1fr; background: #f7f8e8; } .mini.m5::before { content: ""; background: #295154; }
+
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 14px; }
+    .toolbar .fit { font-size: 15px; color: var(--muted); }
+    .toolbar .fit b { color: var(--navy); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      font: inherit; font-weight: 600; font-size: 15px;
+      padding: 9px 16px; border-radius: 6px; border: 1.5px solid var(--navy);
+      background: var(--navy); color: #fff;
+    }
+    .btn:hover { background: #0b4a85; }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* ---------- resume paper ---------- */
+    .paper {
+      background: #fff; border-radius: 4px; overflow: hidden;
+      box-shadow: 0 12px 36px rgba(5, 34, 63, .16), 0 0 0 1px rgba(5, 34, 63, .06);
+      margin-bottom: 40px;
+    }
+    .resume { display: none; }
+    .resume.is-active { display: block; animation: fadein .35s ease; }
+    .resume.r1.is-active, .resume.r3.is-active { display: grid; }
+    @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .resume h2 { margin: 0; text-align: left; }
+    .resume h3 { margin: 0 0 8px; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; text-align: left; }
+    .resume p, .resume li { font-size: 14.5px; line-height: 1.5; }
+    .resume p { margin: 0 0 6px; }
+    .resume ul { margin: 0; padding-left: 18px; }
+    .resume section { margin-bottom: 20px; }
+    .job { margin-bottom: 14px; }
+    .job .role { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+    .job .role b { font-size: 15.5px; }
+    .job .role span { font-size: 13px; color: var(--muted); }
+    .job .org { font-size: 13.5px; color: var(--muted); margin: 1px 0 4px; }
+    .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; display: block; background: #fff; }
+    .contact { list-style: none; padding: 0 !important; margin: 0; }
+    .contact li { font-size: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0 !important; }
+    .chips li { font-size: 13px; padding: 3px 9px; border-radius: 4px; }
+
+    /* 1. Classic two-column */
+    .r1 { grid-template-columns: 1fr; }
+    @media (min-width: 820px) { .r1 { grid-template-columns: 300px 1fr; } }
+    .r1 aside { background: #45120f; color: #fff; padding: 28px 24px; }
+    .r1 aside .avatar { margin: 0 auto 16px; border: 4px solid rgba(255,255,255,.25); }
+    .r1 aside h3 { color: #f3c9a8; }
+    .r1 aside .chips li { background: rgba(255,255,255,.12); }
+    .r1 main { padding: 28px 30px; }
+    .r1 .name { font-size: 34px; color: #45120f; }
+    .r1 .title { color: var(--muted); font-size: 17px; margin: 4px 0 16px; }
+    .r1 main h3 { color: #45120f; border-bottom: 2px solid #f1e3dc; padding-bottom: 4px; }
+
+    /* 2. Banner header */
+    .r2 header { background: #1b6ca8; color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; padding: 26px 30px; }
+    .r2 header .avatar { width: 110px; height: 110px; border: 4px solid rgba(255,255,255,.35); }
+    .r2 header .name { font-size: 34px; color: #fff; }
+    .r2 header .title { font-size: 18px; opacity: .9; margin-top: 4px; }
+    .r2 header .contact { margin-left: auto; }
+    .r2 .cols { display: grid; grid-template-columns: 1fr; }
+    @media (min-width: 820px) { .r2 .cols { grid-template-columns: 1fr 2fr; } }
+    .r2 .cols > div { padding: 26px 30px; }
+    .r2 .cols > div:first-child { background: #f2f4f6; }
+    .r2 h3 { color: #1b6ca8; }
+    .r2 .chips li { background: #dbe9f5; color: #134e7a; }
+
+    /* 3. Sidebar right */
+    .r3 { grid-template-columns: 1fr; }
+    @media (min-width: 820px) { .r3 { grid-template-columns: 1fr 300px; } }
+    .r3 main { padding: 28px 30px; background: #fffaf0; }
+    .r3 .name { font-size: 34px; color: #193b4b; }
+    .r3 .title { color: #8a6d1f; font-size: 17px; margin: 4px 0 16px; font-weight: 600; }
+    .r3 main h3 { color: #193b4b; }
+    .r3 main h3::after { content: ""; display: block; width: 36px; height: 3px; background: #debe5f; margin-top: 5px; }
+    .r3 aside { background: #193b4b; color: #fff; padding: 28px 24px; }
+    .r3 aside .avatar { margin: 0 auto 16px; border: 4px solid #debe5f; }
+    .r3 aside h3 { color: #debe5f; }
+    .r3 aside .chips li { background: rgba(222,190,95,.18); }
+
+    /* 4. Bold hero */
+    .r4 .hero { background: linear-gradient(135deg, #330867 0%, #30cfd0 100%); color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding: 38px 34px; }
+    .r4 .hero .avatar { width: 150px; height: 150px; border: 5px solid rgba(255,255,255,.5); }
+    .r4 .hero .name { font-size: clamp(2.2rem, 6vw, 3.4rem); color: #fff; line-height: 1; }
+    .r4 .hero .title { font-size: 19px; margin-top: 8px; }
+    .r4 .hero .contact { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .r4 .body { display: grid; grid-template-columns: 1fr; gap: 0 34px; padding: 28px 34px; }
+    @media (min-width: 820px) { .r4 .body { grid-template-columns: 2fr 1fr; } }
+    .r4 h3 { color: #330867; }
+    .r4 .chips li { background: #e8e2f3; color: #330867; }
+    .r4 .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .r4 .stat-row div { background: #f3f0f9; border-radius: 6px; padding: 10px; text-align: center; }
+    .r4 .stat-row b { display: block; font-size: 22px; color: #330867; }
+    .r4 .stat-row span { font-size: 12px; color: var(--muted); }
+
+    /* 5. Skill bars */
+    .r5 header { background: #295154; color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 30px; }
+    .r5 header .name { font-size: 34px; color: #fff; }
+    .r5 header .title { font-size: 18px; color: #e9eb9e; margin-top: 4px; }
+    .r5 header .avatar { width: 104px; height: 104px; border: 4px solid #e9eb9e; }
+    .r5 .cols { display: grid; grid-template-columns: 1fr; }
+    @media (min-width: 820px) { .r5 .cols { grid-template-columns: 1fr 2fr; } }
+    .r5 .cols > div { padding: 26px 30px; }
+    .r5 .cols > div:last-child { background: #fbfbef; border-left: 1px solid var(--line); }
+    .r5 h3 { color: #295154; }
+    .bar { margin-bottom: 9px; font-size: 13.5px; }
+    .bar div { display: flex; justify-content: space-between; }
+    .bar i { display: block; height: 8px; border-radius: 4px; background: #e3e8e2; margin-top: 3px; overflow: hidden; }
+    .bar i::after { content: ""; display: block; height: 100%; width: var(--w); background: linear-gradient(90deg, #295154, #6bb5a6); }
+
+
+    /* ---------- sharp style: square edges, solid colors, strong type (like the original templates) ---------- */
+    .paper { border-radius: 0; border: 2px solid #1d2f44; box-shadow: 6px 6px 0 #68747d; }
+    .resume p, .resume li { color: #111; }
+    .r1 aside li, .r1 aside p, .r3 aside li, .r3 aside p, .r2 header li, .r4 .hero li, .r5 header li { color: #fff; }
+    .resume h3 { font-size: 15.5px; font-weight: 800; letter-spacing: .1em; padding-bottom: 5px; border-bottom: 3px solid currentColor; display: inline-block; }
+    .r3 main h3::after { display: none; }
+    .resume .name { font-weight: 800; letter-spacing: -.01em; }
+    .job .role b { font-size: 16px; font-weight: 800; }
+    .job .org { color: #333; font-weight: 600; }
+    .chips li { border-radius: 0; font-weight: 600; }
+    .avatar { box-shadow: 0 0 0 3px #fff; }
+
+    .r1 aside { background: #45120f; }
+    .r1 aside .chips li { background: #fff; color: #45120f; }
+    .r1 main h3 { border-bottom-color: #45120f; }
+
+    .r2 header { background: #1b6ca8; border-bottom: 4px solid #0f4a75; }
+    .r2 .cols > div:first-child { background: #d3d3d3; border-right: 2px solid #9aa3ad; }
+    .r2 .cols > div:last-child { background: #e8e8e8; }
+    .r2 .chips li { background: #1b6ca8; color: #fff; }
+
+    .r3 main { background: #debe5f; }
+    .r3 .title { color: #193b4b; }
+    .r3 main h3 { color: #193b4b; }
+    .r3 aside { border-left: 4px solid #0f2733; }
+    .r3 aside .chips li { background: #debe5f; color: #193b4b; }
+
+    .r4 .hero { background: linear-gradient(to right, #330867 0%, #30cfd0 100%); border-bottom: 4px solid #330867; }
+    .r4 .stat-row div { border-radius: 0; background: #330867; }
+    .r4 .stat-row b { color: #fff; }
+    .r4 .stat-row span { color: #d8cdee; }
+    .r4 .chips li { background: #330867; color: #fff; }
+
+    .r5 header { border-bottom: 4px solid #1a3537; }
+    .r5 .cols > div:last-child { background: #e9eb9e; border-left: 2px solid #1d2f44; }
+    .bar i { border-radius: 0; height: 12px; background: #d9ddd5; border: 1px solid #9aa39a; }
+    .bar i::after { background: #295154; }
+
+    /* ---------- tips (pop-up window) ---------- */
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-light { background: #fff; color: var(--navy); }
+    .btn-light:hover { background: #fff8c4; }
+    .tips-dialog { border: none; padding: 0; border-radius: 12px; width: min(900px, 94vw); max-height: 88vh; box-shadow: 0 20px 60px rgba(0, 0, 0, .35); }
+    .tips-dialog::backdrop { background: rgba(5, 20, 40, .6); }
+    .tips { background: #fff; padding: 24px 26px 26px; }
+    .tips-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .tips h2 { color: var(--navy); margin: 0; text-align: left; font-size: 1.5rem; }
+    .close { border: none; background: #eef2f6; color: var(--navy); width: 38px; height: 38px; border-radius: 50%; font-size: 24px; line-height: 1; cursor: pointer; }
+    .close:hover { background: #dde4ec; }
+    .tip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .tip { border-top: 3px solid var(--gold); background: #f5f8fc; border-radius: 8px; padding: 14px 16px; }
+    .tip b { display: block; color: var(--navy); font-size: 16px; margin-bottom: 4px; }
+    .tip p { margin: 0; font-size: 14.5px; line-height: 1.5; }
+    .note { font-size: 13.5px; color: var(--muted); text-align: center; margin: 0 0 10px; }
+
+    /* ---------- print: only the selected resume, on clean paper ---------- */
+    @media print {
+      @page { margin: 12mm; }
+      body { background: #fff; }
+      .page-head, .picker, .toolbar, .tips-dialog, .note, .project-footer { display: none !important; }
+      .wrap { max-width: none; padding: 0; }
+      .paper { box-shadow: none; margin: 0; }
+      .resume.is-active { animation: none; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .job, .resume section { break-inside: avoid; }
+    }
+  </style>
 </head>
-  <body style="margin-top:70px; background-color: #bbb7b3;">
+<body>
 
-    <div class="FirstFormat">
+  <header class="page-head">
+    <h1>Responsive HTML Resume Templates</h1>
+    <p class="lede">Five resume layouts built with plain HTML and CSS. Each one adapts to any screen and prints cleanly to PDF.
+      Pick a style, preview it with realistic sample content, and print it.</p>
+    <div class="project-facts"><div><b>Tools:</b>HTML, CSS, JavaScript</div><div><b>Templates:</b>5</div><div><b>Year:</b>2020, redesigned 2026</div><div><b>Created by:</b>Abdullah Ameen</div></div>
+  </header>
 
-      <div class="container" style="box-shadow: 1px -1px 1px 2px #68747D; border-bottom: 2px solid #68747D;">
-        <div class="row">
-          <div class="col-lg-4"  id="briefbio">
+  <div class="wrap">
+    <nav class="picker" role="tablist" aria-label="Choose a resume template">
+      <button class="pick" role="tab" aria-selected="true" aria-controls="r1" data-target="r1"><div class="mini m1"></div><b>Classic</b><span>Best for engineers and technical roles</span></button>
+      <button class="pick" role="tab" aria-selected="false" aria-controls="r2" data-target="r2"><div class="mini m2"></div><b>Banner</b><span>Best for marketing and business roles</span></button>
+      <button class="pick" role="tab" aria-selected="false" aria-controls="r3" data-target="r3"><div class="mini m3"></div><b>Sidebar</b><span>Best for analysts and researchers</span></button>
+      <button class="pick" role="tab" aria-selected="false" aria-controls="r4" data-target="r4"><div class="mini m4"></div><b>Bold</b><span>Best for senior and leadership roles</span></button>
+      <button class="pick" role="tab" aria-selected="false" aria-controls="r5" data-target="r5"><div class="mini m5"></div><b>Skills</b><span>Best for developers and designers</span></button>
+    </nav>
 
-            <div style=" text-align: center; margin-top:20px;">
-              <img src="contents/Photoo.png" alt="professional photo" style="width:160px; height:160px; border-radius:50%;" >
-            </div><br>
+    <div class="toolbar">
+      <div class="fit" id="fitText"><b>Classic</b> &middot; a two-column layout that keeps a lot of detail easy to scan.</div>
+      <div class="actions">
+      <button class="btn btn-light" type="button" onclick="document.getElementById('tipsDialog').showModal()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6v-1H9v1zm3-20a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3.26A7 7 0 0 0 12 1z"/></svg>Resume tips</button>
+      <button class="btn" type="button" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7h1a3 3 0 0 1 3 3v6h-4v4H6v-4H2v-6a3 3 0 0 1 3-3h1zm2-5v5h8V4H8zm8 12H8v4h8v-4z"/></svg>Print or save as PDF</button>
+      </div>
+    </div>
+    <p class="note">All names and contact details below are fictional samples.</p>
 
-            <h3 style="text-align:center;"><b>About me</b></h3><p></p>
-            <p style="font-size:16px; padding:10px;">Lorem ipsum dolor sit amet consectetur adipisicing elit.
-              Omnis illo explicabo nisi dolorum at porro repellendus molestias! Expedita, eaque vero,
-              dicta distinctio necessitatibus facilis illo quisquam error sed assumenda <br><br>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit.
-              Omnis illo explicabo nisi dolorum at porro repellendus molestias! Expedita, eaque vero,
-              dicta distinctio necessitatibus facilis illo quisquam error sed assumenda hic?<br><br>
+    <div class="paper">
 
-              Lorem ipsum dolor sit amet consectetur adipisicing elit.
-              Omnis illo explicabo nisi dolorum at porro repellendus molestias! Expedita, eaque vero,
-              dicta distinctio necessitatibus facilis illo quisquam error sed assumenda hic?.</p> <br>
+      <!-- 1. Classic -->
+      <article class="resume r1 is-active" id="r1" role="tabpanel">
+        <aside>
+          <img class="avatar" src="contents/Photoo.png" alt="Sample profile photo">
+          <section><h3>Contact</h3>
+            <ul class="contact"><li>john.smith@example.com</li><li>(555) 010-2431</li><li>Columbus, Ohio</li><li>linkedin.com/in/example</li></ul></section>
+          <section><h3>Core Skills</h3>
+            <ul class="chips"><li>Structural design</li><li>Site development</li><li>Cost estimation</li><li>Permitting</li><li>QA/QC</li><li>Project scheduling</li></ul></section>
+          <section><h3>Software</h3>
+            <ul class="chips"><li>AutoCAD Civil 3D</li><li>ArcGIS Pro</li><li>MS Project</li><li>Excel</li><li>Bluebeam</li></ul></section>
+          <section><h3>Languages</h3><ul><li>English (native)</li><li>Spanish (professional)</li></ul></section>
+        </aside>
+        <main>
+          <h2 class="name">John Smith, PE</h2>
+          <div class="title">Civil Engineer &middot; Site and Infrastructure Design</div>
+          <section><h3>Profile</h3>
+            <p>Licensed civil engineer with 9 years of experience designing roads, utilities and site plans for public and private clients.
+              Known for clear drawings, accurate estimates and delivering permit-ready packages on schedule.</p></section>
+          <section><h3>Experience</h3>
+            <div class="job"><div class="role"><b>Project Engineer</b><span>2021 &ndash; Present</span></div>
+              <div class="org">Midwest Infrastructure Group &middot; Columbus, OH</div>
+              <ul><li>Lead design for 14 municipal road and utility projects worth $38M in total.</li>
+                <li>Cut plan-review comments by 40% with a new internal QA checklist.</li>
+                <li>Mentor 3 junior engineers on drainage and grading design.</li></ul></div>
+            <div class="job"><div class="role"><b>Civil Designer</b><span>2016 &ndash; 2021</span></div>
+              <div class="org">Riverbend Engineering &middot; Dayton, OH</div>
+              <ul><li>Prepared grading, stormwater and utility plans for 60+ commercial sites.</li>
+                <li>Built cost estimates that came within 5% of final bid prices.</li></ul></div>
+          </section>
+          <section><h3>Education</h3>
+            <div class="job"><div class="role"><b>B.S., Civil Engineering</b><span>2016</span></div><div class="org">State University</div></div></section>
+          <section><h3>Licenses</h3><p>Professional Engineer (PE), Ohio &middot; OSHA 30</p></section>
+        </main>
+      </article>
 
-              <div class="languages">
-                <h3 style="padding-left:15px;"><u><b>Language Skills</b></u></h3><br>
-
-                <ul style="font-size:20px;">
-                  <li>English - Native</li>
-                  <li>Spanish - Proficient</li>
-                  <li>French - Intermediate</li>
-                  <li>Arabic - Intermediate</li>
-                </ul>
-              </div><br><br>
-
-
-                <h3 style="padding-left:15px;"><u><b>Computer Skills</b></u></h3><br>
-                <ul style="font-size:20px;">
-                  <h4><u>Basic Computer Skills:</u></h4>
-                  <li>MS Office</li>
-                  <li>Spreadsheets</li>
-                  <li>Typing</li>
-                  <li>Emailing</li><br>
-                  <h4><u>Programming:</u></h4>
-                  <li>HTML</li>
-                  <li>CSS</li>
-                  <li>javaScript</li>
-                  <li>Python</li>
-                  <li>C++</li>
-                  <li>R</li><br>
-                  <h4><u>Graphic Design:</u> </h4>
-                  <li>AutoCAD</li>
-                  <li>Adobe Illustrator</li>
-                  <li>Adobe Photoshop</li>
-                  <li>Graphic Manipulation</li>
-                </ul><br><br>
-
-                <div style="text-align: center;">
-                 <button class="btn btn-primary"><a href="portfolio.html" style="color: white;">Project Portfolio</a></button>
-                </div><br><br>
+      <!-- 2. Banner -->
+      <article class="resume r2" id="r2" role="tabpanel">
+        <header>
+          <img class="avatar" src="contents/Photoo.png" alt="Sample profile photo">
+          <div><h2 class="name">Anthony Madison</h2><div class="title">Marketing Specialist</div></div>
+          <ul class="contact"><li>anthony.madison@example.com</li><li>(555) 010-7782</li><li>Chicago, Illinois</li></ul>
+        </header>
+        <div class="cols">
+          <div>
+            <section><h3>About</h3><p>Data-minded marketer who turns campaign numbers into clear next steps. Comfortable owning a channel from strategy to reporting.</p></section>
+            <section><h3>Skills</h3><ul class="chips"><li>Email marketing</li><li>Paid social</li><li>SEO</li><li>CRM (HubSpot)</li><li>A/B testing</li><li>Copywriting</li><li>Google Analytics</li></ul></section>
+            <section><h3>Education</h3><p><b>B.S., Marketing</b><br>State University, 2019</p></section>
           </div>
-
-
-          <div class="col-lg-8"><br>
-            <div style="text-align: center;">
-              <h1><b>John Smith</b></h1>
-              <h5><b>Email:</b> example@gmail.com | <b>Phone:</b> (000) 000 0000</h5>
-              <hr style="height: 10px; border: 0;box-shadow: 0 10px 10px -10px #8c8c8c inset;">
-
-            </div>
-            <h4 style="text-align:left;"><u><b>Summary of Qualification</b></u></h4><p></p>
-            <ul class="font-weight-normal" style="font-size:16px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori. </li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-            </ul><p></p><br>
-            <h4 style="text-align:left;"><u><b>Education</b></u></h4><p></p>
-            <p class="font-weight-normal" style="font-size:16px;"> <a href="https://www.wisc.edu/" target="_blank" ><b>University of Wisconsin-Madison</b> </a>| Jan 2017–May 2020 | Master of Science-Cartography and GIS. <br>
-              <a href="http://ku.edu.af/en" target="_blank"><b>University of Kabul-Afghanistan</b></a> | Mar 1997–Dec 2001 | Bachelor of Science-Civil Engineering. </p><br>
-
-            <h4 style="text-align:left;"><u><b>Work Experience</b></u></h4><p></p>
-
-            <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-            <ul class="font-weight-normal" style="font-size:15px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            </ul><p></p><br>
-
-
-            <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-            <ul class="font-weight-normal" style="font-size:15px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            </ul><p></p><br>
-
-
-            <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-            <ul class="font-weight-normal" style="font-size:15px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            </ul><p></p><br>
-
-            <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-            <ul class="font-weight-normal" style="font-size:15px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            </ul><p></p><br>
-
-
-
-            <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-            <ul class="font-weight-normal" style="font-size:15px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            </ul><p></p><br>
-
-            <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-            <ul class="font-weight-normal" style="font-size:15px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            </ul><p></p><br>
-
-            <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-            <ul class="font-weight-normal" style="font-size:15px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            </ul><p></p><br>
-
-            <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-            <ul class="font-weight-normal" style="font-size:15px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            </ul>
+          <div>
+            <section><h3>Experience</h3>
+              <div class="job"><div class="role"><b>Marketing Specialist</b><span>2022 &ndash; Present</span></div>
+                <div class="org">Brightline Retail &middot; Chicago, IL</div>
+                <ul><li>Grew the email list from 18,000 to 52,000 subscribers in two years.</li>
+                  <li>Raised campaign click-through rate by 32% through subject-line testing.</li>
+                  <li>Manage a $40K monthly paid-social budget across three platforms.</li></ul></div>
+              <div class="job"><div class="role"><b>Marketing Coordinator</b><span>2019 &ndash; 2022</span></div>
+                <div class="org">Northside Health &middot; Evanston, IL</div>
+                <ul><li>Coordinated 25+ community events and their promotion.</li>
+                  <li>Rebuilt the newsletter template, doubling mobile readership.</li></ul></div>
+            </section>
+            <section><h3>Highlights</h3><ul><li>Google Analytics certified</li><li>Speaker, regional retail marketing meetup, 2025</li></ul></section>
           </div>
         </div>
-      </div>
-      <br><br><br>
+      </article>
+
+      <!-- 3. Sidebar -->
+      <article class="resume r3" id="r3" role="tabpanel">
+        <main>
+          <h2 class="name">Lisa Smith</h2>
+          <div class="title">Data Scientist</div>
+          <section><h3>Summary</h3>
+            <p>Data scientist who builds forecasting and classification models that teams actually use. Strong in Python, SQL and explaining results to non-technical audiences.</p></section>
+          <section><h3>Experience</h3>
+            <div class="job"><div class="role"><b>Data Scientist</b><span>2021 &ndash; Present</span></div>
+              <div class="org">Lakeshore Logistics &middot; Milwaukee, WI</div>
+              <ul><li>Built a demand-forecast model that reduced overstock by 18%.</li>
+                <li>Automated weekly reporting, saving analysts 12 hours a week.</li>
+                <li>Partner with operations leaders to define and track KPIs.</li></ul></div>
+            <div class="job"><div class="role"><b>Data Analyst</b><span>2018 &ndash; 2021</span></div>
+              <div class="org">City Transit Authority &middot; Milwaukee, WI</div>
+              <ul><li>Analyzed ridership data to redesign 6 bus routes, increasing ridership 9%.</li>
+                <li>Created dashboards used by 40+ staff across departments.</li></ul></div>
+          </section>
+          <section><h3>Education</h3>
+            <div class="job"><div class="role"><b>M.S., Data Science</b><span>2018</span></div><div class="org">State University</div></div>
+            <div class="job"><div class="role"><b>B.S., Mathematics</b><span>2016</span></div><div class="org">State College</div></div></section>
+        </main>
+        <aside>
+          <img class="avatar" src="contents/photo1.png" alt="Sample profile photo">
+          <section><h3>Contact</h3><ul class="contact"><li>lisa.smith@example.com</li><li>(555) 010-3390</li><li>Milwaukee, Wisconsin</li></ul></section>
+          <section><h3>Technical</h3><ul class="chips"><li>Python</li><li>SQL</li><li>R</li><li>scikit-learn</li><li>Tableau</li><li>Git</li></ul></section>
+          <section><h3>Strengths</h3><ul><li>Forecasting</li><li>Experiment design</li><li>Data storytelling</li></ul></section>
+          <section><h3>Languages</h3><ul><li>English (native)</li><li>French (conversational)</li></ul></section>
+        </aside>
+      </article>
+
+      <!-- 4. Bold -->
+      <article class="resume r4" id="r4" role="tabpanel">
+        <div class="hero">
+          <img class="avatar" src="contents/Photoo.png" alt="Sample profile photo">
+          <div>
+            <h2 class="name">Jacob Walker</h2>
+            <div class="title">Senior Project Manager &middot; Construction &amp; Infrastructure</div>
+            <ul class="contact"><li>jacob.walker@example.com</li><li>(555) 010-5518</li><li>Denver, Colorado</li></ul>
+          </div>
+        </div>
+        <div class="body">
+          <div>
+            <div class="stat-row"><div><b>15</b><span>years leading projects</span></div><div><b>$120M</b><span>in projects delivered</span></div><div><b>45</b><span>staff supervised</span></div></div>
+            <section><h3>Experience</h3>
+              <div class="job"><div class="role"><b>Senior Project Manager</b><span>2018 &ndash; Present</span></div>
+                <div class="org">Summit Builders &middot; Denver, CO</div>
+                <ul><li>Delivered 9 public facilities on time and an average of 4% under budget.</li>
+                  <li>Lead teams of up to 45 engineers, superintendents and subcontractors.</li>
+                  <li>Introduced weekly risk reviews that cut change orders by 25%.</li></ul></div>
+              <div class="job"><div class="role"><b>Project Engineer</b><span>2011 &ndash; 2018</span></div>
+                <div class="org">Front Range Engineering &middot; Boulder, CO</div>
+                <ul><li>Managed design and construction of water and road projects for 4 counties.</li></ul></div>
+            </section>
+          </div>
+          <div>
+            <section><h3>Expertise</h3><ul class="chips"><li>Program management</li><li>Contracts</li><li>Budgets &amp; scheduling</li><li>Stakeholder relations</li><li>Risk management</li></ul></section>
+            <section><h3>Education</h3><p><b>M.S., Construction Management</b><br>State University, 2011</p><p><b>B.S., Civil Engineering</b><br>State University, 2009</p></section>
+            <section><h3>Certifications</h3><ul><li>PMP</li><li>LEED Green Associate</li></ul></section>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Skills -->
+      <article class="resume r5" id="r5" role="tabpanel">
+        <header>
+          <div><h2 class="name">Kim Lough</h2><div class="title">Frontend Developer</div></div>
+          <img class="avatar" src="contents/web/Women.webp" alt="Sample profile photo">
+        </header>
+        <div class="cols">
+          <div>
+            <section><h3>Contact</h3><ul class="contact"><li>kim.lough@example.com</li><li>(555) 010-8824</li><li>Portland, Oregon</li><li>github.com/example</li></ul></section>
+            <section><h3>Skills</h3>
+              <div class="bar"><div><span>HTML &amp; CSS</span><span>Expert</span></div><i style="--w:95%"></i></div>
+              <div class="bar"><div><span>JavaScript</span><span>Advanced</span></div><i style="--w:88%"></i></div>
+              <div class="bar"><div><span>React</span><span>Advanced</span></div><i style="--w:82%"></i></div>
+              <div class="bar"><div><span>Accessibility</span><span>Advanced</span></div><i style="--w:80%"></i></div>
+              <div class="bar"><div><span>Figma</span><span>Proficient</span></div><i style="--w:70%"></i></div>
+              <div class="bar"><div><span>Web mapping (Leaflet)</span><span>Proficient</span></div><i style="--w:65%"></i></div></section>
+            <section><h3>Education</h3><p><b>B.S., Computer Science</b><br>State University, 2020</p></section>
+          </div>
+          <div>
+            <section><h3>About</h3><p>Frontend developer focused on fast, accessible interfaces. I enjoy turning complex data into simple, friendly screens.</p></section>
+            <section><h3>Experience</h3>
+              <div class="job"><div class="role"><b>Frontend Developer</b><span>2022 &ndash; Present</span></div>
+                <div class="org">Cascade Software &middot; Portland, OR</div>
+                <ul><li>Rebuilt the customer dashboard in React, cutting load time from 4.1s to 1.3s.</li>
+                  <li>Raised the product's accessibility score from 71 to 98.</li>
+                  <li>Maintain a shared component library used by 5 product teams.</li></ul></div>
+              <div class="job"><div class="role"><b>Web Developer</b><span>2020 &ndash; 2022</span></div>
+                <div class="org">Green Valley Media &middot; Salem, OR</div>
+                <ul><li>Built 30+ responsive client websites and interactive maps.</li></ul></div>
+            </section>
+            <section><h3>Projects</h3><ul><li>Open-source map component for transit data (1.2K GitHub stars)</li></ul></section>
+          </div>
+        </div>
+      </article>
 
     </div>
 
+  </div>
 
-
-    <section class="SecondFormat">
-
-      <div class="container" style="box-shadow: 1px -1px 1px 2px #68747D; border-bottom: 2px solid #68747D;">
-        <div class="row"  style="background:#1b6ca8; border-bottom:3px solid #68747D;">
-          <div class="col-lg-3">
-            <div style=" text-align: center; margin-top:15px; margin-bottom:7px;">
-              <img src="contents/Photoo.png" alt="professional photo" style="width:160px; height:160px; border-radius:50%;" >
-            </div>
-          </div>
-          <div class="col-lg-5" >
-          <div style="text-align: center; color:white; padding-top:30px;">
-              <h1><b> Anthony Madison</b></h1>
-              <h3>Marketing Specialist</h3>
-
-          </div>
-          </div>
-          <div class="col-lg-4" style="background:#1b6ca8; text-align:center; padding-top:30px;">
-            <h6><b>Email: example@gmail.com</b></h6>
-            <h6><b>Phone: (000) 000 0000</b></h6>
-          </div>
-        </div>
-
-      <div class="row">
-            <div class="col-lg-4" style="background: lightgray; color:black; border-right:0.5px solid darkgray;"><br>
-              <h3 style="text-align:center;"><b>About me</b></h3><p></p>
-              <p style="font-size:16px; padding:10px;">Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Omnis illo explicabo nisi dolorum at porro repellendus molestias! Expedita, eaque vero,
-                dicta distinctio necessitatibus facilis illo quisquam error sed assumenda <br><br>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Omnis illo explicabo nisi dolorum at porro repellendus molestias! Expedita, eaque vero,
-                dicta distinctio necessitatibus facilis illo quisquam error sed assumenda hic?<br><br>
-
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Omnis illo explicabo nisi dolorum at porro repellendus molestias! Expedita, eaque vero,
-                dicta distinctio necessitatibus facilis illo quisquam error sed assumenda hic?.</p> <br>
-
-                <div class="languages">
-                  <h3 style="padding-left:10px;"><u><b>Language Skills</b></u></h3><br>
-
-                  <ul style="font-size:20px;">
-                    <li>English - Native</li>
-                    <li>Arabic - Proficient</li>
-                    <li>French - Intermediate</li>
-                  </ul>
-                </div><br><br>
-
-
-                  <h3 style="padding-left:10px;"><u><b>Computer Skills</b></u></h3><br>
-                  <ul style="font-size:20px;">
-                    <h4><u>Basic Computer Skills:</u></h4>
-                    <li>MS Office</li>
-                    <li>Spreadsheets</li>
-                    <li>Typing</li>
-                    <li>Emailing</li><br>
-                    <h4><b><u>Marketing:</u></b></h4>
-                    <li>Content Management System (CMS)</li>
-                    <li>Customer Relationship Management (CRM)</li>
-                    <li>Mobile Marketing</li>
-                    <li>Email Marketing</li>
-                    <li>Video Production</li><br>
-
-                    <h4><b><u>Graphic Design:</u></b></h4>
-                    <li>Adobe Illustrator</li>
-                    <li>Adobe Photoshop</li>
-                    <li>UX Design</li>
-                    <li>Data Visualization</li>
-                  </ul><br><br>
-
-                  <div style="text-align: center;">
-                   <button class="btn btn-primary"><a href="portfolio.html" style="color: white;">Project Portfolio</a></button>
-                 </div><br>
-            </div>
-            <div class="col-lg-8" style="background: lightgray;" ><br>
-              <h3 style="text-align:left;"><u><b>Summary of Qualification</b></u></h3><p></p>
-              <ul class="font-weight-normal" style="font-size:16px;">
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori. </li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-              </ul><p></p><br>
-              <h3 style="text-align:left;"><u><b>Education</b></u></h3><p></p>
-                <p class="font-weight-normal" style="font-size:16px;"><a href="https://www.northwestern.edu/" target="_blank"><b>Northwestern University</b></a> | Sep 2015–May 2019 | Bachelor of Science-Marketing.<br>
-                <a href="https://madisoncollege.edu/" target="_blank"><b>Madison College</b></a> | Sep 2012–May 2014 | Associate of Science-Business Management.</p><br>
-
-              <h3 style="text-align:left;"><u><b>Work Experience</b></u></h3><p></p>
-
-              <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-              <ul class="font-weight-normal" style="font-size:15px;">
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              </ul><p></p><br>
-
-
-              <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-              <ul class="font-weight-normal" style="font-size:15px;">
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              </ul><p></p><br>
-
-
-              <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-              <ul class="font-weight-normal" style="font-size:15px;">
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              </ul><p></p><br>
-
-              <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-              <ul class="font-weight-normal" style="font-size:15px;">
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              </ul><p></p><br>
-
-
-
-              <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-              <ul class="font-weight-normal" style="font-size:15px;">
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              </ul><p></p><br>
-
-              <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-              <ul class="font-weight-normal" style="font-size:15px;">
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              </ul><p></p><br>
-
-              <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-              <ul class="font-weight-normal" style="font-size:15px;">
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              </ul><p></p><br>
-
-              <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-              <ul class="font-weight-normal" style="font-size:15px;">
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              </ul>
-            </div>
-          </div>
-        </div><br><br><br>
-    </section>
-
-    <section class="ThirdFormat">
-      <div class="container" style="box-shadow: 1px -1px 1px 1px #68747D; border-bottom: 2px solid #68747D;">
-        <div class="row">
-        <div class="col-lg-8" style="padding-left:35px; background:#debe5f;">
-          <div style="text-align: center;"><br>
-            <h1><b>Lisa Smith</b></h1>
-            <h3>Data Scientist</h3>
-            <h5><b>Email:</b> example@gmail.com | <b>Phone:</b> (000) 000 0000</h5>
-            <hr style="height: 10px; border: 0;box-shadow: 0 10px 10px -10px #8c8c8c inset;">
-
-          </div>
-          <h3 style="text-align:left;"><u><b>Summary of Qualification</b></u></h3><p></p>
-          <ul class="font-weight-normal" style="font-size:16px;">
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori. </li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-          </ul><p></p><br>
-          <h3 style="text-align:left;"><u><b>Education</b></u></h3><p></p>
-          <p class="font-weight-normal" style="font-size:16px;"> <a href="https://online.kettering.edu/" target="_blank" ><b>Kettering University Online</b> </a>| Jan 2017–May 2020 | Master of Data Science. <br>
-            <a href="https://www.harvard.edu/" target="_blank"><b>Harvard University</b></a> | Mar 1997–Dec 2001 | Bachelor of Science-Sociology. </p><br>
-
-          <h3 style="text-align:left;"><u><b>Work Experience</b></u></h3><p></p>
-
-          <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-          <ul class="font-weight-normal" style="font-size:15px;">
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-          </ul><p></p><br>
-
-
-          <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-          <ul class="font-weight-normal" style="font-size:15px;">
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-          </ul><p></p><br>
-
-
-          <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-          <ul class="font-weight-normal" style="font-size:15px;">
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-          </ul><p></p><br>
-
-          <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-          <ul class="font-weight-normal" style="font-size:15px;">
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-          </ul><p></p><br>
-
-
-
-          <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-          <ul class="font-weight-normal" style="font-size:15px;">
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-          </ul><p></p><br>
-
-          <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-          <ul class="font-weight-normal" style="font-size:15px;">
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-          </ul><p></p><br>
-
-          <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-          <ul class="font-weight-normal" style="font-size:15px;">
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-          </ul><p></p><br>
-
-          <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-          <ul class="font-weight-normal" style="font-size:15px;">
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-          </ul>
-        </div>
-        <div class="col-lg-4" style="background: #193B4B;">
-          <div style=" text-align: center; margin-top:20px;">
-            <img src="contents/photo1.png" alt="professional photo" style="width:160px; height:160px; border-radius:50%;" >
-          </div><br>
-
-          <h3 style="text-align:center;"><b>About me</b></h3><p></p>
-          <p style="font-size:16px; padding:10px;">Lorem ipsum dolor sit amet consectetur adipisicing elit.
-            Omnis illo explicabo nisi dolorum at porro repellendus molestias! Expedita, eaque vero,
-            dicta distinctio necessitatibus facilis illo quisquam error sed assumenda <br><br>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit.
-            Omnis illo explicabo nisi dolorum at porro repellendus molestias! Expedita, eaque vero,
-            dicta distinctio necessitatibus facilis illo quisquam error sed assumenda hic?<br><br>
-
-            Lorem ipsum dolor sit amet consectetur adipisicing elit.
-            Omnis illo explicabo nisi dolorum at porro repellendus molestias! Expedita, eaque vero,
-            dicta distinctio necessitatibus facilis illo quisquam error sed assumenda hic?.</p> <br>
-
-            <div class="languages">
-              <h3 style="padding-left:15px;"><u><b>Language Skills</b></u></h3><br>
-
-              <ul style="font-size:20px;">
-                <li>English - Proficient</li>
-                <li>Spanish - Native</li>
-                <li>French - Intermediate</li>
-              </ul>
-            </div><br><br>
-
-
-              <h3 style="padding-left:15px;"><u><b>Computer Skills</b></u></h3><br>
-              <ul style="font-size:20px;">
-                <h4><u>Basic Computer Skills:</u></h4>
-                <li>MS Office</li>
-                <li>Spreadsheets</li>
-                <li>Typing</li>
-                <li>Emailing</li><br>
-
-                <h4><u>Programming/Data Science:</u></h4>
-                <li>SQL</li>
-                <li>Java</li>
-                <li>javaScript</li>
-                <li>Python</li>
-                <li>SAS</li>
-                <li>MATLAB</li>
-                <li>R</li><br>
-                <h4><u>Graphic Design:</u> </h4>
-
-                <li>Adobe Illustrator</li>
-                <li>Adobe Photoshop</li>
-                <li>Graphic Manipulation</li>
-              </ul><br><br>
-
-              <div style="text-align: center;">
-               <button class="btn btn-primary buttonn"><a href="portfolio.html" style="color: black;"><b>Project Portfolio</b></a></button>
-              </div><br><br>
-        </div>
-        </div>
+  <dialog class="tips-dialog" id="tipsDialog" aria-labelledby="tipsTitle">
+    <div class="tips">
+      <div class="tips-head">
+        <h2 id="tipsTitle">Six tips for a stronger resume</h2>
+        <button type="button" class="close" aria-label="Close tips" onclick="document.getElementById('tipsDialog').close()">&times;</button>
       </div>
-    </section>
-    <br><br><br>
-
-    <section class="FourthFormat">
-      <div class="container" style="background-image: linear-gradient(to top, #30cfd0 0%, #330867 100%); border-radius:15px;">
-        <div class="row">
-          <div class="col-lg-5" style="height:auto;  text-align:center;"><br><br><br>
-          <img src="contents/Photoo.png" alt="professional photo" style="width:min(270px, 70vw); height:auto; aspect-ratio:1; border-radius:50%; margin-top:clamp(0px, 8vw, 120px);" >
-          </div>
-          <div class="col-lg-7" style="height:auto;"><br><br><br><br><br><br>
-
-            <h1 style="font-size:clamp(2.2rem, 10vw, 68px); color:white;text-align:center;"><b>Jacob Walker</b></h1><p></p><br>
-            <h3 style="color:white; text-align:center;"><b>Civil Engineer | Project Management </b></h3><br><br><br>
-            <div class="ContactButtons" style="text-align:center;">
-              <button class="buttonnn" type="button" name="button" style="width:150px; height: 55px; color:white;font-size:23px;"><a href="resume.html" ><b><span style="color:white;">Resume</span></b></a></button>&nbsp;&nbsp;&nbsp;
-              <button class="buttonnn"  type="button" name="button" style="width:150px; height: 55px; color:white;font-size:23px;"> <a href="portfolio.html"><b><span style="color:white;">Portfolio</span> </b></a></button><br><br><br><br>
-            </div>
-            <h1 style="color:white;"><b>Contact:</b></h1><br>
-            <a href="https://www.linkedin.com/home" target="_blank"><img src="contents/linkedin.png" alt="My LinkedIn" height="40px" width="40px;"><span style="color:white; font-size:20px;">  LinkedIn</span> </a>&nbsp;&nbsp;
-            <a href="https://twitter.com/explore" target="_blank"><img src="contents/twitter.png" alt="My Twitter" height="40px" width="40px;">  <span style="color:white;font-size:20px;">  Twitter</span></a>&nbsp;&nbsp;
-            <a href="https://www.google.com/" target="_blank"><img src="contents/email.png" alt="My Email" height="40px" width="40px;"> <span style="color:white;font-size:20px;">  Email</span></a>&nbsp;&nbsp;
-            <a href="#"><img src="contents/phone.png" alt="My Phone" height="40px" width="40px;"> <span style="color:white;font-size:20px;">000 000 0000</span> </a>
-          </div><br><br><br>
-        </div><br><br>
-
+      <div class="tip-grid">
+        <div class="tip"><b>Lead with results</b><p>Write what changed because of you: "cut review comments by 40%" says more than "responsible for reviews."</p></div>
+        <div class="tip"><b>Use numbers</b><p>Budgets, team sizes, percentages and counts make your experience concrete and easy to compare.</p></div>
+        <div class="tip"><b>Match the job posting</b><p>Reuse the posting's key skills and terms. Many employers screen resumes with keyword software first.</p></div>
+        <div class="tip"><b>Keep it scannable</b><p>One or two pages, clear headings, short bullets, and the same date format throughout.</p></div>
+        <div class="tip"><b>Start bullets with verbs</b><p>Led, built, designed, reduced, grew. Strong verbs keep each line active and short.</p></div>
+        <div class="tip"><b>Send a PDF</b><p>A PDF keeps your layout intact on any device. Use the "Print or save as PDF" button to make one.</p></div>
       </div>
-    </section><br><br><br>
+    </div>
+  </dialog>
 
-    <section class="FifthFormat">
+  <footer class="project-footer">&copy; <span class="yr"></span> Abdullah Ameen &middot; Maps and Math Academy</footer>
 
-      <div class="container" style="box-shadow: 1px -1px 1px 1px #68747D; border-bottom: 2px solid #68747D;">
-        <div class="row">
-          <div class="col-lg-6" style="background:#295154; padding:25px;"><br>
-          <h1 style=" text-align:center; color:white;"><b>Kim Lough</b></h1>
-          <h2  style=" text-align:center; color:white;">Frontend Developer</h2>
-          </div>
-          <div class="col-lg-6" style="background:#295154; text-align:center; padding:25px;">
-          <img src="contents/web/Women.webp" alt="professional photo" style="width:150px; height:150px; border-radius:50%;">
-          </div>
-          <div class="col-lg-4  smallcolumn" style="color:black;"><br><br>
-            <div class="AboutMet">
-              <h3><b>About Me</b></h3>
-
-              <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit,
-                sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.<br><p></p>
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
-                reprehenderit in voluptate velit esse cillum dolore eu. <br> <p></p>Fugiat nulla pariatur.
-                Excepteur sint occaecat cupidatat non proident,
-                sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-            </div><br><br>
-
-            <div class="Contact">
-
-              <h3><b>Contact Me</b></h3><br>
-               <a href="https://www.linkedin.com/home" target="_blank"><img src="contents/linkedin.png" alt="My LinkedIn" height="40px" width="40px;"> LinkedIn</a><br><p></p>
-               <a href="https://twitter.com/explore" target="_blank"><img src="contents/twitter.png" alt="My Twitter" height="40px" width="40px;"> Twitter</a><br><p></p>
-               <a href="https://www.google.com/" target="_blank"><img src="contents/email.png" alt="My Email" height="40px" width="40px;"> Email</a><br><p></p>
-               <a href="#"><img src="contents/phone.png" alt="My Phone" height="40px" width="40px;"> 000 000 0000</a>
-            </div><br><br><br>
-            <h3><b>Computer Skills</b></h3><br>
-              <div class="progress"style="height: 25px;border: 1px solid lightgray; font-size:16px;">
-                  <div class="progress-bar progress-bar-success" role="progressbar"  aria-valuemin="0" aria-valuemax="100" style="width:40%">
-                    40% Python
-                  </div>
-              </div><p></p>
-
-              <div class="progress"style="height: 25px;border: 1px solid lightgray ; font-size:16px;">
-                  <div class="progress-bar progress-bar-success" role="progressbar"  aria-valuemin="0" aria-valuemax="100" style="width:50%" >
-                    50% C++
-                  </div>
-              </div><p></p>
-
-              <div class="progress" style="height: 25px;border: 1px solid lightgray; font-size:16px;">
-                  <div class="progress-bar progress-bar-success" role="progressbar"   aria-valuemax="100" style="width:60%">
-                    60% HTML
-                  </div>
-              </div><p></p>
-
-              <div class="progress" style="height: 25px;border: 1px solid lightgray; font-size:16px;">
-                  <div class="progress-bar progress-bar-success" role="progressbar"   aria-valuemax="100" style="width:65%">
-                    65% CSS
-                  </div>
-              </div><p></p>
-
-              <div class="progress"style="height: 25px;border: 1px solid lightgray; font-size:16px;">
-                  <div class="progress-bar progress-bar-success" role="progressbar"  aria-valuemax="100" style="width:60%">
-                    60% JavaScript
-                  </div>
-              </div><p></p>
-              <div class="progress"style="height: 25px;border: 1px solid lightgray; font-size:16px;">
-                  <div class="progress-bar progress-bar-success" role="progressbar"  aria-valuemax="100" style="width:60%">
-                    60% Adobe Illustrator
-                  </div>
-              </div><p></p>
-
-              <div class="progress"style="height: 25px;border: 1px solid lightgray; font-size:16px;">
-                  <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="width:80%">
-                    80% AutoCAD
-                  </div>
-              </div><p></p>
-
-              <div class="progress"style="height: 25px; border: 1px solid lightgray;; font-size:16px;">
-                  <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="width:90%">
-                    90% Basic Computer Skills
-                  </div>
-              </div><p></p><br><br><br><br><br>
-
-              <div style="text-align: center;">
-               <button class="btn btn-primary buttonnn"><a href="portfolio.html" target="_blank" style="color:white;"><b>Project Portfolio</b></a></button>
-              </div><br><br>
-
-          </div>
-
-          <div class="col-lg-8" style="background:#E9EB9E; padding-left:25px; border-left:1px solid darkgray;"><br><br>
-
-            <h3 style="text-align:left;"><u><b>Summary of Qualification</b></u></h3><p></p>
-            <ul class="font-weight-normal" style="font-size:16px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori. </li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, facere! Id, corpori.</li>
-            </ul><p></p><br>
-            <h3 style="text-align:left;"><u><b>Education</b></u></h3><p></p>
-            <p class="font-weight-normal" style="font-size:16px;"> <a href="https://www.uwsp.edu/" target="_blank" ><b>University of Wisconsin-Stevens Point</b> </a>| Sep 2017–May 2020 | Master of Social Work. <br>
-              <a href="https://www.uwsp.edu/" target="_blank"><b>University of Wisconsin-Stevens Point</b></a> | Sep 1999–May 2003 | Bachelor of Computer Science. </p><br>
-
-            <h3 style="text-align:left;"><u><b>Work Experience</b></u></h3><p></p>
-
-            <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-            <ul class="font-weight-normal" style="font-size:15px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            </ul><p></p><br>
-
-
-            <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-            <ul class="font-weight-normal" style="font-size:15px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            </ul><p></p><br>
-
-
-            <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-            <ul class="font-weight-normal" style="font-size:15px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            </ul><p></p><br>
-
-            <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-            <ul class="font-weight-normal" style="font-size:15px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            </ul><p></p><br>
-
-
-
-            <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-            <ul class="font-weight-normal" style="font-size:15px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            </ul><p></p><br>
-
-            <h5 style="font-size:17px; text-align:left;"><b>Position - <a href="https://google.com">Company/Organization</a>  | Jan 2020 – Present</b></h5><p></p>
-            <ul class="font-weight-normal" style="font-size:15px;">
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-              <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium aut natus corporis.</li>
-            </ul><p></p><br>
-          </div>
-
-          </div>
-          </div>
-
-    </section>
-    <br><br><br>
-
-
-  </body>
+  <script>
+    document.querySelector('.project-footer .yr').textContent = new Date().getFullYear();
+    var tipsDialog = document.getElementById('tipsDialog');
+    tipsDialog.addEventListener('click', function (e) { if (e.target === tipsDialog) tipsDialog.close(); });
+    // template picker
+    (function () {
+      var fit = {
+        r1: '<b>Classic</b> &middot; a two-column layout that keeps a lot of detail easy to scan.',
+        r2: '<b>Banner</b> &middot; a bold color header that puts your name and role front and center.',
+        r3: '<b>Sidebar</b> &middot; experience first, with skills and contact details on the side.',
+        r4: '<b>Bold</b> &middot; a striking header and key numbers up top for senior roles.',
+        r5: '<b>Skills</b> &middot; skill levels at a glance, ideal for technical portfolios.'
+      };
+      var tabs = document.querySelectorAll('.pick');
+      function show(id) {
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.target === id); });
+        document.querySelectorAll('.resume').forEach(function (r) { r.classList.toggle('is-active', r.id === id); });
+        document.getElementById('fitText').innerHTML = fit[id];
+        history.replaceState(null, '', '#' + id);
+      }
+      tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.target); }); });
+      if (fit[location.hash.slice(1)]) show(location.hash.slice(1));
+    })();
+  </script>
+</body>
 </html>

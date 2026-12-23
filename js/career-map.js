@@ -53,11 +53,11 @@
                 points: ['Supported district engineers and inspected infrastructure construction in Logar.'] }] },
     { id: 'dacaar', ll: [34.5534, 69.1653], region: 'af', type: 'work',
       org: 'DACAAR', where: 'Kabul, Afghanistan',
-      roles: [{ title: 'Water Supply Design Engineer', dates: 'Jan 2004 – Mar 2005',
+      roles: [{ title: 'Water Supply Design Engineer', dates: 'Jan 2003 – Mar 2005',
                 points: ['Surveyed and designed water supply networks using GPS, GIS and Excel.'] }] },
     { id: 'kabul-uni', ll: [34.5170, 69.1330], region: 'af', type: 'edu',
       org: 'Kabul University', where: 'Kabul, Afghanistan',
-      roles: [{ title: 'B.S., Civil Engineering', dates: 'U.S. credential evaluated', points: [] }] }
+      roles: [{ title: 'B.S., Civil Engineering', dates: 'Graduated 2002', points: ['Degree evaluated and certified as U.S. equivalent by <a href="https://oneearthevaluations.org/" target="_blank" rel="noopener">One Earth International Credential Evaluation</a>, Madison, WI.'] }] }
   ];
 
   var map = L.map('careerMap', { scrollWheelZoom: false, worldCopyJump: true });
@@ -70,23 +70,38 @@
     maxZoom: 16, pane: 'overlayPane', interactive: false
   }).addTo(map);
 
-  // Great-circle line from Kabul to Madison
-  function greatCircle(a, b, n) {
-    var r = Math.PI / 180, out = [];
-    var lat1 = a[0] * r, lon1 = a[1] * r, lat2 = b[0] * r, lon2 = b[1] * r;
-    var d = 2 * Math.asin(Math.sqrt(Math.pow(Math.sin((lat2 - lat1) / 2), 2) +
-            Math.cos(lat1) * Math.cos(lat2) * Math.pow(Math.sin((lon2 - lon1) / 2), 2)));
+  // Flight path from Kabul to Madison: a gentle arc (a true great circle bulges up over the Arctic on this map)
+  function arc(from, to, lift, n) {
+    var ctrl = [(from[0] + to[0]) / 2 + lift, (from[1] + to[1]) / 2];   // control point a little north of the midpoint
+    var pts = [];
     for (var i = 0; i <= n; i++) {
-      var f = i / n, A = Math.sin((1 - f) * d) / Math.sin(d), B = Math.sin(f * d) / Math.sin(d);
-      var x = A * Math.cos(lat1) * Math.cos(lon1) + B * Math.cos(lat2) * Math.cos(lon2);
-      var y = A * Math.cos(lat1) * Math.sin(lon1) + B * Math.cos(lat2) * Math.sin(lon2);
-      var z = A * Math.sin(lat1) + B * Math.sin(lat2);
-      out.push([Math.atan2(z, Math.sqrt(x * x + y * y)) / r, Math.atan2(y, x) / r]);
+      var t = i / n, u = 1 - t;
+      pts.push([u * u * from[0] + 2 * u * t * ctrl[0] + t * t * to[0],
+                u * u * from[1] + 2 * u * t * ctrl[1] + t * t * to[1]]);
     }
-    return out;
+    return pts;
   }
-  L.polyline(greatCircle([34.53, 69.17], [43.07, -89.40], 64),
-    { color: '#f3a600', weight: 2.5, dashArray: '2 7', lineCap: 'round', opacity: 0.95, interactive: false }).addTo(map);
+  var route = arc([34.53, 69.17], [43.07, -89.40], 26, 80);
+  // soft glow underneath
+  L.polyline(route, { color: '#f3e00f', weight: 9, opacity: 0.18, lineCap: 'round', interactive: false }).addTo(map);
+  // solid thin core
+  L.polyline(route, { color: '#f3a600', weight: 2, opacity: 0.9, interactive: false }).addTo(map);
+  // dashes that flow from Kabul toward Madison (animated in CSS)
+  L.polyline(route, { color: '#093864', weight: 2.5, dashArray: '1 11', lineCap: 'round', className: 'cm-flow', interactive: false }).addTo(map);
+
+  // small plane on the route, turned to follow the direction of travel
+  var k = Math.round(route.length * 0.55);
+  var plane = L.marker(route[k], {
+    interactive: false, keyboard: false,
+    icon: L.divIcon({ className: 'cm-plane', html: '<span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span>', iconSize: [26, 26], iconAnchor: [13, 13] })
+  }).addTo(map);
+  function turnPlane() {
+    var p1 = map.latLngToLayerPoint(route[k - 1]), p2 = map.latLngToLayerPoint(route[k + 1]);
+    var deg = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI;
+    var el = plane.getElement() && plane.getElement().querySelector('span');
+    if (el) el.querySelector('svg').style.transform = 'rotate(' + (deg + 90) + 'deg)';   // the icon points up (north) at 0°
+  }
+  map.on('zoomend viewreset', turnPlane);
 
   function popupHtml(p) {
     var html = '<div class="cm-popup"><div class="cm-org">' + p.org + '</div><div class="cm-where">' + p.where + '</div>';
@@ -122,6 +137,7 @@
     af: L.latLngBounds(places.filter(function (p) { return p.region === 'af'; }).map(function (p) { return p.ll; })).pad(0.35)
   };
   map.fitBounds(views.all);
+  turnPlane();
 
   document.querySelectorAll('.cm-view').forEach(function (btn) {
     btn.addEventListener('click', function () {
