@@ -35,7 +35,40 @@ var typed = new Typed(".headersecondline", {
   loop: 3,
   showCursor: false,
 
-})
+});
+
+// Project category filter: show only the cards whose data-category includes the chosen one
+(function () {
+  var buttons = document.querySelectorAll('.filter-btn');
+  var projects = document.querySelectorAll('#projectGrid .project');
+  if (!buttons.length) return;
+
+  function inCategory(project, filter) {
+    return filter === 'all' || project.dataset.category.split(' ').indexOf(filter) !== -1;
+  }
+
+  // show how many projects each category has
+  buttons.forEach(function (btn) {
+    var n = 0;
+    projects.forEach(function (p) { if (inCategory(p, btn.dataset.filter)) n++; });
+    btn.querySelector('.count').textContent = '(' + n + ')';
+  });
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var filter = btn.dataset.filter;
+      buttons.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on);
+      });
+      projects.forEach(function (p) {
+        p.classList.toggle('is-hidden', !inCategory(p, filter));
+      });
+    });
+  });
+})();
+
 document.getElementById('contactForm').addEventListener('submit', function(event) {
   event.preventDefault();
   

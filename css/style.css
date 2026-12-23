@@ -860,6 +860,48 @@ p {
   border: 1px solid rgb(249, 2, 2);
  }
 
+/* ---- Project category filter ---- */
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 0 6px;
+}
+.filter-btn {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgb(243, 224, 15);
+  border-radius: 6px; /* about 15% of the button height */
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.filter-btn:hover {
+  background: rgba(243, 224, 15, 0.2);
+}
+.filter-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.filter-btn.active {
+  background: rgb(243, 224, 15);
+  color: #04213d;
+}
+.filter-btn .count {
+  font-weight: 400;
+  opacity: 0.8;
+}
+@media (max-width: 575.98px) {
+  .filter-btn { font-size: 14px; padding: 7px 14px; }
+}
+
+.project.is-hidden {
+  display: none;
+}
+
 /* Cards in the same row share one height; the Read More button sits at the bottom */
 .thumbnail,
 .thumbnail .card {

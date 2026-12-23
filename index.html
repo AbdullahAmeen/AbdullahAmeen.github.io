@@ -82,9 +82,19 @@
         </div>
       </div>
 
-          <div class="row">
+      <div class="project-filters" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects <span class="count"></span></button>
+        <button type="button" class="filter-btn" data-filter="gis" aria-pressed="false">GIS and Cartography <span class="count"></span></button>
+        <button type="button" class="filter-btn" data-filter="math" aria-pressed="false">Math and Science <span class="count"></span></button>
+        <button type="button" class="filter-btn" data-filter="civil" aria-pressed="false">Civil Engineering <span class="count"></span></button>
+        <button type="button" class="filter-btn" data-filter="geocivil" aria-pressed="false">GeoCivil Engineering <span class="count"></span></button>
+      </div>
+
+      <div class="row" id="projectGrid">
+
           
-            <div class="col-lg-4" style="padding-top: 20px;">
+          
+            <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
               <div class="thumbnail">
                 <div class="card">
                   <img class="card-img-top" src="contents/web/AlderDistrictsMadison-01.webp" alt="Alder Districts - City of Madison" loading="lazy">
@@ -97,7 +107,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-lg-4" style="padding-top: 20px;">
+            <div class="col-md-6 col-lg-4 project" data-category="math" style="padding-top: 20px;">
               <div class="thumbnail">
                 <div class="card">
                   <img class="card-img-top" src="contents/web/SolarEclipse_Thumbnail.webp" alt="Solar Eclipse" loading="lazy">
@@ -111,7 +121,7 @@
               </div>
             </div>
           
-            <div class="col-lg-4" style="padding-top: 20px;">
+            <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
               <div class="thumbnail">
                 <div class="card">
                   <img class="card-img-top" src="contents/web/US_GDP.webp" alt="U.S. GDP By State - 2023" loading="lazy">
@@ -124,10 +134,10 @@
                 </div>
               </div>
             </div>
-          </div>
+          
 
-      <div class="row">
-        <div class="col-lg-4" style="padding-top: 20px;">
+      
+        <div class="col-md-6 col-lg-4 project" data-category="gis math" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card" >
               <img class="card-img-top" src="contents/web/FinalProject1.webp" alt="Worldwide Education Ranking" loading="lazy">
@@ -140,7 +150,7 @@
             </div>
           </div>
 
-        <div class="col-lg-4" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card" >
               <img class="card-img-top" src="contents/web/VisualStoryCropped.webp" alt="Unemployment Rate-2019" loading="lazy">
@@ -188,7 +198,7 @@
           </div>
         </div>-->
 
-              <div class="col-lg-4" style="padding-top: 20px;">
+              <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
                 <div class="thumbnail">
                   <div class="card">
                     <img class="card-img-top" src="contents/web/RotatingEarth.webp" alt="Continental Analysis" loading="lazy">
@@ -200,10 +210,10 @@
                   </div>
                 </div>
               </div>
-      </div>
+      
 
-      <div  class="row">
-       <div class="col-lg-4" style="padding-top: 20px;">
+      
+       <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
           <div class="thumbnail">
           
             <div class="card" >
@@ -249,7 +259,7 @@
           </div>
         </div>-->
 
-        <div class="col-lg-4" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card" >
               <img class="card-img-top" src="contents/web/ACT_ScoreCropped.webp" alt="Average ACT Score by State" loading="lazy">
@@ -278,7 +288,7 @@
           </div>
         </div>-->
 
-        <div class="col-lg-4" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-category="math" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card" >
               <img class="card-img-top" src="contents/web/Regression-Model.webp" alt="Linear Regression Model in R" loading="lazy">
@@ -291,7 +301,7 @@
             </div>
           </div>
         </div>
-      </div>
+      
       
 
        <!-- <div class="col-md-4 col-sm-6" style="padding-top: 20px;">
@@ -325,8 +335,8 @@
           </div>
         </div>-->
       
-      <div class="row">
-        <div class="col-lg-4" style="padding-top: 20px;">
+      
+        <div class="col-md-6 col-lg-4 project" data-category="math" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card" >
               <img class="card-img-top" src="contents/web/FreeMathResources.webp" alt="Free Mathematics Resources" loading="lazy">
@@ -355,7 +365,7 @@
         </div>-->
 
 
-        <div class="col-lg-4" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/Covid-19-Cases.webp" alt="Covid-19 Death Rates 2020-2022" loading="lazy">
@@ -387,7 +397,7 @@
           </div>
         </div>-->
 
-        <div class="col-lg-4" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-category="other" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card" >
               <img class="card-img-top" src="contents/web/Resume.webp" alt="Responsive HTML Resumes" loading="lazy">
@@ -399,10 +409,10 @@
             </div>
           </div>
         </div>
-      </div>
+      
 
-      <div class="row">
-        <div class="col-lg-4" style="padding-top: 20px;">
+      
+        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
             <div class="thumbnail">
               <div class="card" >
                 <img class="card-img-top" src="contents/web/Educational-Attainment.webp" alt="Educational Attainment by County" loading="lazy">
@@ -431,7 +441,7 @@
           </div>
         </div>-->
 
-        <div class="col-lg-4" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card" >
               <img class="card-img-top" src="contents/web/Afghan-Election.webp" alt="Afghanistan Presidential Election-2019" loading="lazy">
@@ -490,7 +500,7 @@
             </div>
         </div>-->
 
-        <div class="col-lg-4" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-category="gis geocivil" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/Esimated_to_Bedrock_In_Wisconsin.webp" alt="Estimated Depth to Bedrock" loading="lazy">
@@ -503,9 +513,9 @@
           </div>
         </div>
 
-      </div>
+      
 
-      <div class="row">
+      
 
        <!--<div class="col-lg-4" style="padding-top: 20px;">
           <div class="thumbnail">
@@ -541,7 +551,7 @@
           </div>
         </div>-->
 
-              <div class="col-lg-4" style="padding-top: 20px;">
+              <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
                 <div class="thumbnail">
                   <div class="card">
                     <img class="card-img-top" src="contents/web/VisualComplexityCropped.webp" alt="Terrain Representation" loading="lazy">
@@ -570,7 +580,7 @@
           </div>
         </div>-->
 
-        <div class="col-lg-4" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/MasjidThumbnail.webp" alt="Islamic Centers in Wisconsin" loading="lazy">
@@ -584,7 +594,7 @@
           </div>
         </div>
 
-        <div class="col-lg-4" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-category="geocivil" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/MortarCalculator.webp" alt="Buildings Cost Estimator" loading="lazy">
@@ -596,9 +606,9 @@
             </div>
           </div>
         </div>
-      </div>
+      
 
-      <div class="row">
+      
       
 
         <!--<div class="col-lg-4" style="padding-top: 20px;" >
@@ -616,7 +626,7 @@
             </div>
         </div>-->
 
-        <div class="col-lg-4" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-category="math" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/Quadratic_Equation.webp" alt="Quadratic Equations" loading="lazy">
@@ -629,7 +639,7 @@
           </div>
         </div>
 
-        <div class="col-lg-4" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-category="math" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/backgroundImage.webp" alt="Our Solar System" loading="lazy">
@@ -642,7 +652,7 @@
           </div>
         </div>
 
-        <div class="col-lg-4" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-category="math" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/PeriodicTable.webp" alt="Interactive Periodic Table" loading="lazy">
@@ -657,11 +667,11 @@
           </div>
         </div> 
 
-      </div>
+      
 
-      <div class="row">
+      
 
-               <div class="col-lg-4" style="padding-top: 20px;">
+               <div class="col-md-6 col-lg-4 project" data-category="civil" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/BendingMoment.webp" alt="Shear Force and Bending Moment" loading="lazy">
@@ -677,7 +687,7 @@
             </div>
           </div>
         </div> 
-          <div class="col-lg-4" style="padding-top: 20px;">
+          <div class="col-md-6 col-lg-4 project" data-category="civil" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/slab-design.webp" alt="One Way and Two Way Slab Design" loading="lazy">
@@ -691,7 +701,7 @@
             </div>
           </div>
         </div> 
-        <div class="col-lg-4" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-category="geocivil civil" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/LyteCAD.webp" alt="LyteCAD - Web-Based CAD Tool" loading="lazy">
