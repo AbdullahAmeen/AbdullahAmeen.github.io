@@ -1,7 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "PowerShell(Get-ChildItem -Path \"D:\\\\GIS_Cartography\",\"C:\\\\Users\\\\abdul\\\\Desktop\",\"C:\\\\Users\\\\abdul\\\\Documents\" -Directory -Recurse -Depth 4 -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'ACT' } | Select-Object -ExpandProperty FullName)"
-    ]
-  }
-}
