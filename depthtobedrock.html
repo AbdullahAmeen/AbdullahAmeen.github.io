@@ -7,13 +7,17 @@
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
     <title>Depth to Bedrock</title>
+    <link rel="stylesheet" href="css/project-page.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+    <script src="js/analytics.js" defer></script>
 </head>
 <body>
 <div class="container">
     <div class="row">
         <div class="col-lg-12"><br><br><br>
 
-            <h1 style="font-size:clamp(1.8rem, 6vw, 44px);">Estimated Depth to Bedrock in the State of Wisconsin</h1><br><br><br>
+            <h1 style="font-size:clamp(1.8rem, 6vw, 44px);">Estimated Depth to Bedrock in the State of Wisconsin</h1>
+<div class="project-facts"><div><b>Tools:</b>ArcGIS</div><div><b>Data:</b>Wisconsin DNR Open Data</div><div><b>Year:</b>2022</div><div><b>Created by:</b>Abdullah Ameen</div></div><br><br><br>
             <p>
                 This map shows the estimated depth-to-bedrock in the state of Wisconsin. 
                 Knowing depth to bedrock is crucial for activities like permitting, utility installation, 
@@ -45,5 +49,7 @@
 </div>
 
     
+<footer class="project-footer">&copy; <span class="yr"></span> Abdullah Ameen &middot; Maps and Math Academy</footer>
+<script>document.querySelector('.project-footer .yr').textContent = new Date().getFullYear();</script>
 </body>
 </html>

@@ -1,0 +1,49 @@
+/* Shared look for individual project pages (loaded after each page's own styles) */
+
+body {
+  font-family: Calibri, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.55;
+}
+
+h1, h2.page-title {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+img { max-width: 100%; height: auto; }
+
+/* Facts box under the page title */
+.project-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  max-width: 900px;
+  margin: 14px auto 24px;
+  padding: 12px 18px;
+  font-size: 15px;
+  color: #1d2f44;
+  background: #f3f6fa;
+  border: 1px solid #c9d3df;
+  border-top: 3px solid #f3e00f;
+  border-radius: 8px;
+  text-align: left;
+}
+.project-facts div { white-space: nowrap; }
+.project-facts b { color: #093864; margin-right: 4px; }
+@media (max-width: 575.98px) {
+  .project-facts { flex-direction: column; gap: 4px; }
+  .project-facts div { white-space: normal; }
+}
+
+/* Same footer on every project page */
+.project-footer {
+  margin: 48px auto 24px;
+  padding-top: 14px;
+  max-width: 900px;
+  border-top: 1px solid rgba(128, 128, 128, 0.35);
+  text-align: center;
+  font-size: 14px;
+  color: inherit;
+  opacity: 0.85;
+}

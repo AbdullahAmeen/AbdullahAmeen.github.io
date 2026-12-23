@@ -25,17 +25,9 @@ $(document).ready(function(){
 });
 
 $(function () {
-  $('[data-toggle="tooltip"]').tooltip()
-})
-
-var typed = new Typed(".headersecondline", {
-  strings:["Hello, Abdullah Ameen is a Geospatial and Civil Engineer with over 20 Years of Experience in Geospatial Analysis, <br> Program/Construction Management and International Development. <br>  Scroll down to learn more about his work."],
-  typeSpeed: 60,
-  backSpeed:5,
-  loop: 3,
-  showCursor: false,
-
+  $('[data-toggle="tooltip"]').tooltip();
 });
+
 
 // Project category filter: show only the cards whose data-category includes the chosen one
 (function () {

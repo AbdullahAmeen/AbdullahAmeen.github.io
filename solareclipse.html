@@ -99,6 +99,9 @@ img { max-width: 100%; height: auto; }
     th { font-size: 16px; }
 }
 </style>
+    <link rel="stylesheet" href="css/project-page.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+    <script src="js/analytics.js" defer></script>
 </head>
 <body style="background-color: rgb(29, 26, 26);">
 
@@ -106,7 +109,8 @@ img { max-width: 100%; height: auto; }
         <div class="row">
             <div class="col-lg-12" style="color:white;">
 
-                <h2 class="solareclipsheader">Mapping the Eclipse - A Trip Through the Shadows</h2> <br>
+                <h2 class="solareclipsheader">Mapping the Eclipse - A Trip Through the Shadows</h2>
+<div class="project-facts"><div><b>Tools:</b>ArcGIS, Adobe Illustrator</div><div><b>Data:</b>NASA, timeanddate.com</div><div><b>Year:</b>2024</div><div><b>Created by:</b>Abdullah Ameen</div></div> <br>
 
                 <h5 style="text-align: left;">What is a Solar Eclipse?</h5>
                 <p style="text-align: left; color:white;">A solar eclipse occurs when the moon passes between the sun and earth, 
@@ -214,9 +218,8 @@ img { max-width: 100%; height: auto; }
         </div>
         <br><br><br><br>
 
-        <p style="text-align: center; color: rgb(251, 251, 251); font-size: 15px;">Copyright &copy;
-            <script>document.write(new Date().getFullYear())</script> Abdullah Ameen
-        </p> <br><br>
+        <footer class="project-footer">&copy; <span class="yr"></span> Abdullah Ameen &middot; Maps and Math Academy</footer>
+<script>document.querySelector('.project-footer .yr').textContent = new Date().getFullYear();</script> <br><br>
 
       
     </div>

@@ -9,6 +9,7 @@
   <meta name="description" content="Portfolio of Abdullah Ameen, Geospatial Analyst and Civil Engineer: interactive web maps, cartography, data analysis and engineering tools." />
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="Resume_Map/css/leaflet.css">
   <title>Abdullah Ameen | Maps and Math Academy</title>
   <link rel="canonical" href="https://mapsandmathacademy.com/" />
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
@@ -24,21 +25,22 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Abdullah Ameen, Maps and Math Academy: a globe on a starry background" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script src="js/analytics.js" defer></script>
 </head>
 
 
 <body >
   <div id="Coverpage">
-    <div class="TypedScript" style="padding: 25px;">
-      <div class="row">
-        <div class="col-lg-12" style="text-align:center;"><br>
-          <div class="headerfirstpage">
-            <div class="typed_wrap">
-              <h2 style="font-size:30px;text-align:center; font-family: calibri;"></h2>
-              <h5> <span class="headersecondline"></span> </h5>
-            </div>
-          </div>
-        </div>
+    <div class="hero">
+      <h1 class="hero-name">Abdullah Ameen</h1>
+      <p class="hero-role">Founder of LyteGIS &middot; GIS Manager &middot; Civil Engineer</p>
+      <p class="hero-pitch">For over seven years, I have led GIS teams planning fiber networks across the U.S.,
+        and today I manage 20 GIS analysts. Before that, I designed water systems and ran reconstruction programs
+        in Afghanistan for USAID, the World Bank and the IRC.</p>
+      <div class="hero-actions">
+        <a class="hero-btn primary" href="#div1">View Projects</a>
+        <a class="hero-btn" href="contents/Abdullah's%20Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+        <a class="hero-btn" href="https://www.linkedin.com/in/abdullahameen/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
   </div>
@@ -69,7 +71,16 @@
               <a class="nav-link navbaritems" href="#div2">About</a>
             </li>
             <li class="nav-item">
+              <a class="nav-link navbaritems" href="#career">Career</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link navbaritems" href="#skills">Skills</a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link navbaritems" href="#div3">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link navbaritems" href="contents/Abdullah's%20Resume.pdf" target="_blank" rel="noopener">Resume</a>
             </li>
           </ul>
 
@@ -90,7 +101,7 @@
         <div class="col-lg-7" style="text-align:center; color:rgb(255, 255, 255);"> <br><br>
           <h1>Project Portfolio</h1><br>
           <h6 style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; line-height:1.5;">
-            Interactive web maps, data stories, engineering calculators and design tools, built with ArcGIS, D3, Leaflet,
+            Interactive web maps, data stories, engineering calculators and design tools, built with ArcGIS, Leaflet,
             JavaScript and Adobe Illustrator. Newest projects are first; choose a category below to narrow the list,
             then click <b>Read More</b> on any project to open it.</h6>
         </div>
@@ -105,12 +116,45 @@
       </div>
 
       <div class="row" id="projectGrid">
-        <div class="col-md-6 col-lg-4 project" data-category="geocivil civil" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2026" data-category="gis geocivil" style="padding-top: 20px;">
+          <div class="thumbnail">
+            <div class="card">
+              <img class="card-img-top" src="contents/web/LyteGIS.webp" alt="LyteGIS - Web GIS" loading="lazy">
+              <div class="card-body">
+                <h5 class="card-title" style="color: #000205;"><b>LyteGIS - Web GIS</b></h5>
+                <div class="card-meta"><span class="year">2026</span><span>Web GIS</span><span>JavaScript</span><span>Terrain &amp; Hydrology</span></div>
+                <p class="card-text">
+                  A free, browser-based GIS for mapping, analysis and engineering. Open shapefiles, GeoTIFFs and KML, analyze them and print map layouts, with no install.
+                </p>
+                <a href="https://lytegis.com/" target="_blank" rel="noopener" class="btn btn-primary">Read More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 project" data-year="2026" data-category="civil geocivil" style="padding-top: 20px;">
+          <div class="thumbnail">
+            <div class="card">
+              <img class="card-img-top" src="contents/web/LyteRoute.webp" alt="LyteRoute - Road Design &amp; Estimator" loading="lazy">
+              <div class="card-body">
+                <h5 class="card-title" style="color: #000205;"><b>LyteRoute - Road Design &amp; Estimator</b></h5>
+                <div class="card-meta"><span class="year">2026</span><span>JavaScript</span><span>AASHTO</span><span>Road Design</span></div>
+                <p class="card-text">
+                  Draw a road alignment on real terrain and get its elevation profile, cut/fill earthwork, AASHTO curves, drainage sizing, pavement design and cost reports.
+                </p>
+                <a href="https://lyteroute.lytegis.com/" target="_blank" rel="noopener" class="btn btn-primary">Read More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 project" data-year="2026" data-category="geocivil civil" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/LyteCAD.webp" alt="LyteCAD - Web-Based CAD Tool" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>LyteCAD - Web-Based CAD Tool</b></h5>
+                <div class="card-meta"><span class="year">2026</span><span>JavaScript</span><span>CAD</span><span>GIS</span><span>3D</span></div>
                 <p class="card-text">
                   CAD, GIS and 3D design in your browser. Draw and edit, manage layers, measure and annotate, then export and share your drawings.
                 </p>
@@ -120,12 +164,13 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="geocivil" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2026" data-category="geocivil" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/MortarCalculator.webp" alt="Buildings Cost Estimator" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Buildings Cost Estimator</b></h5>
+                <div class="card-meta"><span class="year">2026</span><span>JavaScript</span><span>GIS</span><span>Cost Estimation</span></div>
                 <p class="card-text">Analyze site conditions, estimate material quantities, costs, and more.</p>
                 <a href="https://geoconstruction.lytegis.com/" target="_blank" class="btn btn-primary">Read More</a>
               </div>
@@ -133,12 +178,13 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="civil" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2026" data-category="civil" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/BendingMoment.webp" alt="Shear Force and Bending Moment" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Shear Force and Bending Moment</b></h5>
+                <div class="card-meta"><span class="year">2026</span><span>JavaScript</span><span>Structural Analysis</span></div>
                 <p class="card-text">
                  Shear force is the internal force in a beam that causes one section to slide past another due to applied loads on the beam or slab. <br>
                  Bending moment is the internal turning effect that causes the beam to bend, shown as a variation along its length. For designing the beam or slab
@@ -150,12 +196,13 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="math" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2026" data-category="math" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/PeriodicTable.webp" alt="Interactive Periodic Table" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Interactive Periodic Table</b></h5>
+                <div class="card-meta"><span class="year">2026</span><span>JavaScript</span><span>HTML/CSS</span></div>
                 <p class="card-text">
                   The periodic table is a structured chart that organizes chemical elements based on their atomic number.
                 </p>
@@ -165,12 +212,13 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2024" data-category="gis" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/AlderDistrictsMadison-01.webp" alt="Alder Districts - City of Madison" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Alder Districts - City of Madison</b></h5>
+                <div class="card-meta"><span class="year">2024</span><span>Web Mapping</span><span>JavaScript</span></div>
                 <p class="card-text">This interactive map will help users to find their district alder.</p>
                 <a href="https://mapsandmathacademy.com/MadisonAlderDistrictsMap/" target="_blank" class="btn btn-primary">Read
                   More</a>
@@ -179,12 +227,13 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2024" data-category="gis" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/US_GDP.webp" alt="U.S. GDP By State - 2023" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>U.S. GDP By State - 2023</b></h5>
+                <div class="card-meta"><span class="year">2024</span><span>Web Mapping</span><span>JavaScript</span></div>
                 <p class="card-text">Click on any state to see the 2022 and 2023 GDP, GDP growth, county GDP and more. </p>
                 <a href="https://mapsandmathacademy.com/US-GDP-2022-2023/" target="_blank" class="btn btn-primary">Read
                   More</a>
@@ -193,12 +242,13 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2024" data-category="gis" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/RotatingEarth.webp" alt="Continental Analysis" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Continental Analysis</b></h5>
+                <div class="card-meta"><span class="year">2024</span><span>JavaScript</span><span>Illustrator</span></div>
                 <p class="card-text">The 7 continents, their population, population density, GDP and GDP per capita.</p>
                 <a href="https://mapsandmathacademy.com/Continental-Analysis/" class="btn btn-primary" target="_blank">Read More</a>
               </div>
@@ -206,12 +256,13 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="math" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2024" data-category="math" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/Quadratic_Equation.webp" alt="Quadratic Equations" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Quadratic Equations</b></h5>
+                <div class="card-meta"><span class="year">2024</span><span>JavaScript</span></div>
                 <p class="card-text">Solve or factor quadratic equations. For more information about Quadratic equations read <a href="https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:quadratic-functions-equations/x2f8bb11595b61c86:quadratic-formula-a1/v/using-the-quadratic-formula" target="_blank">this</a>.</p>
                 <a href="https://mapsandmathacademy.com/Quadratic-Equation/" target="_blank" class="btn btn-primary">Read More</a>
               </div>
@@ -219,12 +270,13 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="math" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2024" data-category="math" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/backgroundImage.webp" alt="Our Solar System" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Our Solar System</b></h5>
+                <div class="card-meta"><span class="year">2024</span><span>JavaScript</span><span>HTML/CSS</span></div>
                 <p class="card-text">Our solar system has one star (the Sun) and eight planets (<small style="font-size: 9px;">Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune</small>).</p>
                 <a href="https://mapsandmathacademy.com/SolarSystem/" target="_blank" class="btn btn-primary">Read More</a>
               </div>
@@ -232,25 +284,13 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="math" style="padding-top: 20px;">
-          <div class="thumbnail">
-            <div class="card" >
-              <img class="card-img-top" src="contents/web/FreeMathResources.webp" alt="Free Mathematics Resources" loading="lazy">
-              <div class="card-body">
-                <h5 class="card-title" style="color: #000205;"><b>Free Mathematics Resources</b></h5>
-                <p class="card-text">Struggling with math? These free sites are for you.</p>
-                <a href="https://abdullah-ameen.github.io/Math-And-Science-Resources/" class="btn btn-primary" target="_blank">Read More</a>
-              </div>
-            </div>
-          </div>
-          </div>
-
-        <div class="col-md-6 col-lg-4 project" data-category="math" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2024" data-category="math" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/SolarEclipse_Thumbnail.webp" alt="Solar Eclipse" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Solar Eclipse</b></h5>
+                <div class="card-meta"><span class="year">2024</span><span>ArcGIS</span><span>Illustrator</span></div>
                 <p class="card-text">A solar eclipse occurs when, the Moon passes between the Sun and Earth.</p>
                 <a href="solareclipse.html" target="_blank" class="btn btn-primary">Read
                   More</a>
@@ -259,12 +299,13 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2023" data-category="gis" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/MasjidThumbnail.webp" alt="Islamic Centers in Wisconsin" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Islamic Centers in Wisconsin</b></h5>
+                <div class="card-meta"><span class="year">2023</span><span>Leaflet</span><span>JavaScript</span></div>
                 <p class="card-text">This map shows all Islamic centers in the state of Wisconsin.</p>
                 <a href="masjids.html" target="_blank" class="btn btn-primary">Read
                   More</a>
@@ -273,12 +314,13 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2023" data-category="gis" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/Covid-19-Cases.webp" alt="Covid-19 Death Rates 2020-2022" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Covid-19 Death Rates 2020-2022</b></h5>
+                <div class="card-meta"><span class="year">2023</span><span>Leaflet</span><span>JavaScript</span></div>
                 <p class="card-text">This interactive web map shows Covid-19 death rates per 100,000 population.</p>
                 <a href="https://abdullahameen.github.io/Covid-19-Updates/" target="_blank" class="btn btn-primary">Read
                   More</a>
@@ -287,12 +329,13 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="gis geocivil" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2022" data-category="gis geocivil" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/Esimated_to_Bedrock_In_Wisconsin.webp" alt="Estimated Depth to Bedrock" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Estimated Depth to Bedrock</b></h5>
+                <div class="card-meta"><span class="year">2022</span><span>ArcGIS</span></div>
                 <p class="card-text">This map shows estimated depth-to-bedrock in the state of Wisconsin.</p>
                 <a href="depthtobedrock.html" target="_blank" class="btn btn-primary">Read More</a>
               </div>
@@ -300,25 +343,27 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2021" data-category="math" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card" >
-              <img class="card-img-top" src="contents/web/ACT_ScoreCropped.webp" alt="Average ACT Score by State" loading="lazy">
+              <img class="card-img-top" src="contents/web/FreeMathResources.webp" alt="Free Mathematics Resources" loading="lazy">
               <div class="card-body">
-                <h5 class="card-title" style="color: #000205;"><b>Average ACT Score by State</b></h5>
-                <p class="card-text">This interactive web map shows the average ACT score by state.</p>
-                <a href="https://abdullahameen.github.io/ACT-Score-Graduating-Class-2018/" class="btn btn-primary" target="_blank">Read More</a>
+                <h5 class="card-title" style="color: #000205;"><b>Free Mathematics Resources</b></h5>
+                <div class="card-meta"><span class="year">2021</span><span>HTML/CSS</span><span>JavaScript</span></div>
+                <p class="card-text">Struggling with math? These free sites are for you.</p>
+                <a href="https://abdullah-ameen.github.io/Math-And-Science-Resources/" class="btn btn-primary" target="_blank">Read More</a>
               </div>
             </div>
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2021" data-category="gis" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card" >
               <img class="card-img-top" src="contents/web/Afghan-Election.webp" alt="Afghanistan Presidential Election-2019" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205; font-size:17px" >Afghanistan Presidential Election-2019</h5>
+                <div class="card-meta"><span class="year">2021</span><span>Leaflet</span><span>JavaScript</span></div>
                 <p class="card-text">This interactive web map is made with Leaflet.js (a JavaScript library).</p>
                 <a href="https://abdullahameen.github.io/Election-2019/" class="btn btn-primary" target="_blank">Read More</a>
               </div>
@@ -326,12 +371,13 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2020" data-category="gis" style="padding-top: 20px;">
             <div class="thumbnail">
               <div class="card" >
                 <img class="card-img-top" src="contents/web/Educational-Attainment.webp" alt="Educational Attainment by County" loading="lazy">
                 <div class="card-body">
                   <h5 class="card-title" style="color: #000205;">Educational Attainment by County</h5>
+                <div class="card-meta"><span class="year">2020</span><span>ArcGIS</span><span>Illustrator</span></div>
                   <p class="card-text">Bivariate choropleth maps present two numerical variables in a single map.</p>
                   <a href="BivariateChoroplethMap.html" class="btn btn-primary" target="_blank">Read More</a>
                 </div>
@@ -339,12 +385,13 @@
             </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="other" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2020" data-category="other" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card" >
               <img class="card-img-top" src="contents/web/Resume.webp" alt="Responsive HTML Resumes" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Responsive HTML Resumes</b></h5>
+                <div class="card-meta"><span class="year">2020</span><span>HTML/CSS</span><span>Bootstrap</span></div>
                 <p class="card-text">Choose the format of your next resume from these samples.</p>
                 <a href="resumes.html" class="btn btn-primary" target="_blank">Read More</a>
               </div>
@@ -352,12 +399,13 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="gis math" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2020" data-category="gis math" style="padding-top: 20px;">
           <div class="thumbnail">
           <div class="card" >
             <img class="card-img-top" src="contents/web/FinalProject1.webp" alt="Worldwide Education Ranking" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Worldwide Education Ranking</b></h5>
+                <div class="card-meta"><span class="year">2020</span><span>ArcGIS</span><span>Illustrator</span><span>HTML/CSS</span></div>
                   <p class="card-text">Why do U.S. middle school students score below average in math? </p>
                   <a href="FinalProject.html" class="btn btn-primary" target="_blank">Read More</a>
               </div>
@@ -365,12 +413,13 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2020" data-category="gis" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card" >
               <img class="card-img-top" src="contents/web/VisualStoryCropped.webp" alt="Unemployment Rate-2019" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Unemployment Rate-2019</b></h5>
+                <div class="card-meta"><span class="year">2020</span><span>ArcGIS</span><span>Illustrator</span></div>
                 <p class="card-text">Learn about the unemployment rate in the United States in 2019.</p>
                 <a href="unemployment.html" class="btn btn-primary" target="_blank">Read More</a>
               </div>
@@ -378,13 +427,14 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2020" data-category="gis" style="padding-top: 20px;">
           <div class="thumbnail">
 
             <div class="card" >
               <img class="card-img-top" src="contents/web/Proportional-Symbole-Cropped.webp" alt="Traffic Fatalities by County" loading="lazy">
                 <div class="card-body">
                   <h5 class="card-title" style="color: #000205;"><b>Traffic Fatalities by County</b></h5>
+                <div class="card-meta"><span class="year">2020</span><span>ArcGIS</span><span>Illustrator</span></div>
                   <p class="card-text">This proportional symbol map shows traffic fatalities in Wisconsin.</p>
                   <a href="trafficfatalities.html" class="btn btn-primary" target="_blank">Read More</a>
                 </div>
@@ -392,12 +442,13 @@
             </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="math" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2020" data-category="math" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card" >
               <img class="card-img-top" src="contents/web/Regression-Model.webp" alt="Linear Regression Model in R" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Linear Regression Model in R</b></h5>
+                <div class="card-meta"><span class="year">2020</span><span>R</span><span>Statistics</span></div>
                 <p class="card-text">This linear regression is made with <span style="font-size: 17px;"><b> <a href="https://www.r-project.org/about.html" target="_blank" rel="noopener">R</a></b></span>
                   programming language.</p>
                 <a href="linearRegression.html" class="btn btn-primary" target="_blank">Read More</a>
@@ -406,25 +457,41 @@
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="gis" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2020" data-category="gis" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/VisualComplexityCropped.webp" alt="Terrain Representation" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>Terrain Representation</b></h5>
-                <p class="card-text">This map is made in ArcMap, Adobe Photoshop and Adobe Illustrator.</p>
+                <div class="card-meta"><span class="year">2020</span><span>ArcGIS</span><span>Photoshop</span><span>Illustrator</span></div>
+                <p class="card-text">A reference map of Eau Claire, Wisconsin, made with ArcGIS, Adobe Photoshop and Adobe Illustrator.</p>
                 <a href="eauclairwisconsin.html" class="btn btn-primary" target="_blank">Read More</a>
               </div>
             </div>
           </div>
           </div>
 
-        <div class="col-md-6 col-lg-4 project" data-category="civil" style="padding-top: 20px;">
+        <div class="col-md-6 col-lg-4 project" data-year="2019" data-category="gis" style="padding-top: 20px;">
+          <div class="thumbnail">
+            <div class="card" >
+              <img class="card-img-top" src="contents/web/ACT_ScoreCropped.webp" alt="Average ACT Score by State" loading="lazy">
+              <div class="card-body">
+                <h5 class="card-title" style="color: #000205;"><b>Average ACT Score by State</b></h5>
+                <div class="card-meta"><span class="year">2019</span><span>D3.js</span><span>JavaScript</span></div>
+                <p class="card-text">This interactive web map shows the average ACT score by state.</p>
+                <a href="https://abdullahameen.github.io/ACT-Score-Graduating-Class-2018/" class="btn btn-primary" target="_blank">Read More</a>
+              </div>
+            </div>
+          </div>
+          </div>
+
+        <div class="col-md-6 col-lg-4 project" data-year="2026" data-category="civil" style="padding-top: 20px;">
           <div class="thumbnail">
             <div class="card">
               <img class="card-img-top" src="contents/web/slab-design.webp" alt="One Way and Two Way Slab Design" loading="lazy">
               <div class="card-body">
                 <h5 class="card-title" style="color: #000205;"><b>One Way and Two Way Slab Design</b></h5>
+                <div class="card-meta"><span class="year">2026</span><span>JavaScript</span><span>Structural Design</span></div>
                 <p class="card-text">
                   This project is under construction and will be available in the coming months.
                 </p>
@@ -458,11 +525,115 @@
           Colleagues and supervisors consistently describe me as dependable, resourceful, and committed to excellence. I take pride in delivering high quality work, 
           fostering collaboration, and maintaining strong attention to detail while keeping projects aligned with broader objectives. <br><br>
           I hold a Bachelor’s degree in Civil Engineering from Kabul University and a Master’s degree in GIS and Cartography from the University of Wisconsin–Madison.
-
-          
             </p>
 
+            <div class="highlights">
+              <div class="stat"><span class="num">20+</span><span class="lbl">years in GIS, engineering and program management</span></div>
+              <div class="stat"><span class="num">20</span><span class="lbl">GIS analysts I currently lead as Manager, GIS Data Analytics</span></div>
+              <div class="stat"><span class="num">500+</span><span class="lbl">fiber network projects researched and analyzed</span></div>
+              <div class="stat"><span class="num">250</span><span class="lbl">field staff directed on a USAID stabilization program</span></div>
+              <div class="stat"><span class="num">300</span><span class="lbl">Community Development Councils established</span></div>
+            </div>
+
+            <div class="credentials">
+              <div><b>M.S., Cartography and GIS</b><span>University of Wisconsin&ndash;Madison</span></div>
+              <div><b>B.S., Civil Engineering</b><span>Kabul University &middot; U.S. credential evaluated</span></div>
+              <div><b>Founder, <a href="https://lytegis.com/" target="_blank" rel="noopener" class="about-link">LyteGIS</a></b><span>Browser-based GIS and engineering tools: LyteGIS, LyteCAD, LyteRoute and the Buildings Cost Estimator</span></div>
+              <div><b>Experience with</b><span>TDS &middot; USAID &middot; The World Bank &middot; IRC &middot; AECOM &middot; The Asia Foundation</span></div>
+            </div>
+
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="career">
+    <div class="container">
+      <div class="career-panel">
+        <h2><b>Career Map</b></h2>
+        <p class="career-intro">From water supply engineering in Afghanistan to GIS leadership in Wisconsin. Click a role to see it on the map.</p>
+        <div class="cm-views" role="group" aria-label="Map view">
+          <button type="button" class="cm-view active" data-view="all" aria-pressed="true">Whole career</button>
+          <button type="button" class="cm-view" data-view="us" aria-pressed="false">United States</button>
+          <button type="button" class="cm-view" data-view="af" aria-pressed="false">Afghanistan</button>
+        </div>
+        <div class="career-layout">
+          <ol class="career-list" id="careerList" aria-label="Career timeline, newest first"></ol>
+          <div id="careerMap" role="region" aria-label="Map of workplaces and schools"></div>
+        </div>
+        <p class="cm-legend"><span class="dot work"></span> Work &nbsp; <span class="dot edu"></span> Education &nbsp; <span class="line"></span> Kabul to Madison</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="skills-panel">
+        <h2><b>Skills</b></h2>
+        <div class="skill-groups">
+          <div class="skill-group primary">
+            <h3>GIS &amp; Spatial Analysis</h3>
+            <ul><li>ArcGIS Pro &amp; Online</li><li>QGIS</li><li>AI in GIS (GeoAI)</li><li>Spatial &amp; Network Analysis</li><li>Geodatabases &amp; Dashboards</li><li>Cartography</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Web Mapping &amp; Development</h3>
+            <ul><li>JavaScript</li><li>Leaflet</li><li>HTML &amp; CSS</li><li>Bootstrap</li><li>Web app development</li><li>Generative &amp; agentic AI</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Engineering &amp; Design</h3>
+            <ul><li>AutoCAD</li><li>Geoengineering software development</li><li>Structural analysis (beams &amp; slabs)</li><li>Cost estimation</li><li>Water supply network design</li><li>Adobe Illustrator</li><li>Adobe Photoshop</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Data &amp; Analysis</h3>
+            <ul><li>Data visualization</li><li>Microsoft Office</li><li>SharePoint</li><li>Jira</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Leadership</h3>
+            <ul><li>Team leadership &amp; training</li><li>Program &amp; project management</li><li>Planning &amp; budgeting</li><li>Stakeholder management</li><li>Negotiation</li><li>Donor coordination</li><li>SOP development</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Languages</h3>
+            <ul><li>English (advanced)</li><li>Pashto (native)</li><li>Dari/Persian (native)</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recommendations">
+    <div class="container">
+      <div class="rec-panel">
+        <h2><b>What Colleagues Say</b></h2>
+        <div class="rec-grid">
+          <figure class="rec-card featured">
+            <blockquote>One of the most capable senior staff members I encountered on a very complex program AECOM implemented for USAID. Abdullah <strong>performed magnificently</strong>.</blockquote>
+            <figcaption>
+              <span class="rec-avatar" aria-hidden="true">JL</span>
+              <span class="rec-who"><b>John Lister</b><span>Chief of Party and direct supervisor, AECOM &middot; USAID Stability in Key Areas</span></span>
+            </figcaption>
+          </figure>
+          <figure class="rec-card">
+            <blockquote>Abdullah is a <strong>consummate professional</strong>, with strong technical skills in both engineering and project management.</blockquote>
+            <figcaption>
+              <span class="rec-avatar" aria-hidden="true">EM</span>
+              <span class="rec-who"><b>Easther McIntosh</b><span>Supervisor, International Rescue Committee (IRC)</span></span>
+            </figcaption>
+          </figure>
+          <figure class="rec-card">
+            <blockquote>He is a quick learner, highly motivated and innovative. I recommend him <strong>without reservations</strong>.</blockquote>
+            <figcaption>
+              <span class="rec-avatar" aria-hidden="true">MS</span>
+              <span class="rec-who"><b>Mojeeb Stanikzai</b><span>Supervisor, IRC and AECOM &middot; USAID SIKA-East</span></span>
+            </figcaption>
+          </figure>
+          <figure class="rec-card">
+            <blockquote>His communication and people skills were excellent. I would recommend Abdullah to anyone <strong>without any hesitation</strong>.</blockquote>
+            <figcaption>
+              <span class="rec-avatar" aria-hidden="true">MB</span>
+              <span class="rec-who"><b>Maka Beradze</b><span>HR Director, AECOM &middot; USAID SIKA-East, Afghanistan</span></span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </div>
@@ -515,7 +686,8 @@
 
   <script type="text/javascript" src="lib/jquery-3.4.1.min.js"></script>
   <script type="text/javascript" src="js/bootstrap.bundle.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script type="text/javascript" src="Resume_Map/js/leaflet.js"></script>
+  <script type="text/javascript" src="js/career-map.js"></script>
   <script type="text/javascript" src="js/main.js"></script>
 </body>
 
