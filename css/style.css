@@ -1069,6 +1069,11 @@ p {
   object-fit: cover;
   object-position: center top;
 }
+/* One Planet card: a live rotating globe drawn over the globe in the thumbnail (js/one-planet-card.js) */
+.live-globe-wrap { position: relative; }
+.live-globe-wrap .card-img-top { display: block; width: 100%; }
+.live-globe { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s; }
+.live-globe.on { opacity: 1; }
 /* images whose text would be cut off: show them whole on a dark backdrop */
 #projectGrid .thumbnail .card-img-top.fit-whole {
   object-fit: contain;

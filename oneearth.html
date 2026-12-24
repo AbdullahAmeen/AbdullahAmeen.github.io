@@ -60,6 +60,15 @@
     .step .big { display: block; font-size: clamp(2rem, 7vw, 3.4rem); font-weight: 800; line-height: 1.05; color: #fff; }
     .step .big em { font-style: normal; color: #f3e00f; }
     .step p { margin: 10px 0 0; font-size: clamp(.95rem, 3vw, 1.1rem); color: #d3dfee; }
+    .step p b { color: #fff; }
+    .step p.km { margin-top: 8px; font-size: clamp(1.05rem, 3.4vw, 1.3rem); color: #fff; }
+    .step p.km b { color: #f3e00f; font-size: 1.25em; }
+
+    /* key numbers under the title */
+    .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 22px auto 0; max-width: 640px; }
+    .stats div { flex: 1 1 120px; padding: 10px 8px; border: 1px solid rgba(243, 224, 15, 0.45); border-radius: 10px; background: rgba(3, 10, 22, 0.6); }
+    .stats b { display: block; font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 800; line-height: 1; color: #f3e00f; }
+    .stats span { display: block; margin-top: 4px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #dfe7ef; }
 
     .legend {
       position: absolute; left: 16px; bottom: 14px;
@@ -80,7 +89,13 @@
 
   <header class="intro">
     <h1>One Planet</h1>
-    <p class="lede">8.2 billion humans, 197 nations, one planet. A dot-density map of where people live, told in three steps.</p>
+    <p class="lede">8.2 billion humans, 197 nations, one planet. A dot-density map of where people live, told in a few steps.</p>
+    <div class="stats" aria-label="Key numbers">
+      <div><b>8.2B</b><span>humans</span></div>
+      <div><b>197</b><span>nations</span></div>
+      <div><b>7</b><span>continents</span></div>
+      <div><b>1</b><span>planet</span></div>
+    </div>
     <div class="project-facts"><div><b>Tools:</b>D3.js, Python, HTML Canvas</div><div><b>Data:</b>Natural Earth</div><div><b>Year:</b>2026</div><div><b>Created by:</b>Abdullah Ameen</div></div>
     <div class="scroll-hint">Scroll &darr;</div>
   </header>
@@ -100,10 +115,15 @@
         <p>Draw the borders, and the same crowd is divided into nations.</p>
       </div></div>
       <div class="step" data-step="2"><div class="card">
-        <span class="big">One <em>Planet</em></span>
-        <p>Take the lines away, and it is one planet and one people. My own path crossed it, from Kabul to Madison.</p>
+        <span class="big"><em>Half</em> of humanity</span>
+        <p>lives in just <b>7 countries</b>: India, China, the U.S., Indonesia, Pakistan, Nigeria and Brazil.</p>
       </div></div>
       <div class="step" data-step="3"><div class="card">
+        <span class="big">One <em>Planet</em></span>
+        <p>Take the lines away, and it is one planet and one people. My own path crossed it:</p>
+        <p class="km"><b>11,100 km</b> &middot; Kabul &rarr; Madison</p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card">
         <span class="big"><em>Peace</em> &middot; Unity &middot; Respect</span>
         <p>Different languages, faiths and flags, all sharing one home. Respect the lines between us, and never forget the ground we share.</p>
       </div></div>
@@ -121,6 +141,10 @@
         globe, frame by frame, with D3.js on an HTML canvas.</li>
       <li><b>Data.</b> Country borders, populations and populated places from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>
         (public domain). Natural Earth population estimates are from around 2019, so relative country sizes are slightly dated.</li>
+      <li><b>Half of humanity.</b> India (1.46 billion), China (1.42 billion), the U.S. (347 million), Indonesia (286 million), Pakistan (255 million),
+        Nigeria (238 million) and Brazil (213 million) add up to about 4.2 of the world's 8.2 billion people (51%), using the
+        <a href="https://population.un.org/wpp/" target="_blank" rel="noopener">UN World Population Prospects 2024</a> estimates for 2025.</li>
+      <li><b>Distance.</b> 11,100 km (6,900 miles) is the great-circle distance between Kabul and Madison, the shortest path over the globe.</li>
     </ul>
     <p><small>197 nations counts the 193 UN member states, the 2 UN observer states (the Holy See and Palestine), Taiwan and Kosovo.
       Inspired by a widely shared idea: 8.2 billion humans, 197 nations, one Earth.</small></p>

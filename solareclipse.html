@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>What is a Solar Eclipse?</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What is a Solar Eclipse?</title>
   <link rel="canonical" href="https://mapsandmathacademy.com/solareclipse.html" />
   <meta name="description" content="An interactive explainer: a solar eclipse happens when the Moon passes between the Sun and Earth." />
   <meta property="og:type" content="website" />
@@ -15,229 +15,260 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="css/project-page.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <script src="js/analytics.js" defer></script>
+  <style>
+    :root { --gold: #fcdf03; --gold-2: #f7c009; --ink: #e9eef6; --muted: #b8c4d4; --panel: rgba(13, 20, 34, 0.82); --line: rgba(252, 223, 3, 0.28); }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #04060c url("contents/web/Space.webp") center top / cover fixed;
+      font-family: Calibri, "Segoe UI", system-ui, sans-serif; line-height: 1.6; }
+    a { color: var(--gold); }
+    img { max-width: 100%; height: auto; display: block; }
 
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-   
-<style>
+    /* hero */
+    .hero { position: relative; overflow: hidden; padding: 64px 20px 54px; text-align: center; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: url("contents/web/SolarEclipse_Thumbnail.webp") center 40% / min(620px, 120vw) no-repeat; opacity: .55; filter: saturate(1.2);
+      -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 22%, transparent 48%); mask-image: radial-gradient(circle at 50% 40%, #000 22%, transparent 48%); }
+    .hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(4, 6, 12, 0.15) 0%, rgba(4, 6, 12, 0.85) 70%); }
+    .hero > * { position: relative; z-index: 1; }
+    .eyebrow { color: var(--gold); letter-spacing: .18em; text-transform: uppercase; font-weight: 700; font-size: 14px; }
+    .hero h1 { margin: 8px 0 6px; font-size: clamp(2.2rem, 6.5vw, 4rem); line-height: 1.05; }
+    .hero h1 span { color: var(--gold); }
+    .hero .sub { margin: 0 auto 22px; max-width: 640px; color: var(--muted); font-size: clamp(1rem, 2.8vw, 1.2rem); }
+    .hero .cta { display: inline-block; margin-top: 18px; padding: 10px 18px; border-radius: 8px; background: var(--gold); color: #10131a; font-weight: 800; text-decoration: none; }
+    .hero .cta:hover { background: #fff07a; }
 
-    .solareclipsheader{
-        margin-top: 50px;
-        color: rgb(252, 223, 3);
-        text-align: center;
-    }
-    .soloareclipsemap{
-        height: 100%; 
-        width: 100%;
-        text-align: center;
-        
-    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 18px 30px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; margin: 0 0 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .panel h2 { margin: 0 0 10px; font-size: clamp(1.4rem, 3.6vw, 1.9rem); color: #fff; text-align: left; }
+    .panel h2 em { font-style: normal; color: var(--gold); }
+    .panel p { font-size: 17px; color: var(--ink); }
+    .lead-grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; }
+    @media (min-width: 820px) { .lead-grid { grid-template-columns: 1.4fr 1fr; } }
+    .big-quote { font-size: clamp(1.15rem, 3vw, 1.45rem); font-weight: 700; color: #fff; border-left: 4px solid var(--gold); padding-left: 14px; margin: 0; }
 
-    .soloareclipsemap:hover{
-        background-color: rgb(6, 63, 88);
-        transform: scale(1.2);
-        border-radius: 5px;
-        border:0.5px solid #fcdf06;
-    }
+    /* four types */
+    .types { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
+    .type { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; transition: transform .2s, border-color .2s; }
+    .type:hover { transform: translateY(-3px); border-color: var(--line); }
+    .type h3 { margin: 10px 0 6px; font-size: 1.2rem; color: var(--gold); }
+    .type p { font-size: 15px; color: var(--muted); margin: 0 0 8px; }
+    .type .num { float: right; font-weight: 800; color: rgba(255, 255, 255, 0.25); font-size: 1.6rem; line-height: 1; }
+    /* little eclipse icons drawn in CSS */
+    .ico { position: relative; width: 64px; height: 64px; }
+    .ico::before, .ico::after { content: ''; position: absolute; border-radius: 50%; }
+    .ico::before { inset: 8px; background: radial-gradient(circle, #fff6cf 0 55%, #ffb43a 75%, rgba(255, 140, 30, 0) 100%); }
+    .ico.total::before { inset: 4px; background: radial-gradient(circle, rgba(255,250,235,.95) 0 40%, rgba(255,230,190,.4) 60%, rgba(255,220,180,0) 72%); }
+    .ico.total::after { inset: 16px; background: #07080c; }
+    .ico.partial::after { width: 40px; height: 40px; left: 22px; top: 6px; background: #07080c; }
+    .ico.annular::after { inset: 15px; background: #07080c; box-shadow: 0 0 0 3px #ffcf5a; }
+    .ico.hybrid::after { inset: 15px; background: #07080c; box-shadow: -3px 0 0 1px #ffcf5a, 0 0 10px 3px rgba(255,240,210,.6); }
 
-    .eclipseimage{
-        height: 80%;
-        width: 80%;
-    }
+    /* figures */
+    .figs { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 900px) { .figs { grid-template-columns: 1fr 1fr; } }
+    figure { margin: 0; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 12px; }
+    figure img { border-radius: 8px; transition: transform .3s; }
+    figure:hover img { transform: scale(1.02); }
+    figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); text-align: center; }
 
-    .eclipseimage:hover{
-        background-color: rgb(6, 63, 88);
-        transform: scale(1.2);
-        border-radius: 5px;
-        border:0.5px solid #fcdf06;
-    }
+    /* upcoming eclipses */
+    .table-scroll { overflow-x: auto; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.12); }
+    table { width: 100%; border-collapse: collapse; font-size: 15.5px; min-width: 620px; }
+    th { background: var(--gold-2); color: #111; text-align: left; padding: 12px 14px; font-size: 16px; }
+    td { padding: 12px 14px; border-top: 1px solid rgba(255, 255, 255, 0.1); vertical-align: top; color: var(--ink); }
+    tr:hover td { background: rgba(252, 223, 3, 0.06); }
+    td:first-child { white-space: nowrap; font-weight: 700; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .badge.total { background: #f3e00f; color: #111; }
+    .badge.annular { background: transparent; color: #ffcf5a; border: 1.5px solid #ffcf5a; }
+    .src { text-align: center; color: var(--muted); font-size: 14px; margin: 12px 0 0; }
 
-    .eclipseimage2{
-        height: 80%;
-        width: 80%;
-    }
-    
-    .eclipseimage2:hover{
-        background-color: rgb(6, 63, 88);
-        transform: scale(1.02);
-        border-radius: 5px;
-        border:0.5px solid #fcdf06;
-        transform: scale(1.2)
-    }
-    .TypeofEclipes{
-        font-size: 20px;
-}
+    /* simulator */
+    .sim-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 12px; }
+    .sim-head p { margin: 0; color: var(--muted); font-size: 16px; max-width: 640px; }
+    .sim-stage { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #02040a; }
+    .sim-stage canvas { display: block; width: 100%; }
+    .sim-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+    .sim-controls button { font: inherit; font-size: 15px; font-weight: 700; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+      border: 1.5px solid var(--gold); background: rgba(252, 223, 3, 0.08); color: #fff; }
+    .sim-controls button:hover { background: rgba(252, 223, 3, 0.2); }
+    .sim-controls button.primary { background: var(--gold); color: #111; }
+    .sim-controls button[aria-pressed="true"] { background: var(--gold); color: #111; }
+    .sim-controls .sep { flex: 1; }
+    .speed { display: inline-flex; gap: 4px; }
+    .speed button { padding: 8px 10px; }
+    .tally { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
+    .tally div { text-align: center; padding: 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); }
+    .tally b { display: block; font-size: 1.9rem; line-height: 1.1; color: #fff; }
+    .tally .gold b { color: var(--gold); }
+    .tally span { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .why { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+    @media (min-width: 820px) { .why { grid-template-columns: repeat(3, 1fr); } }
+    .why div { padding: 12px 14px; border-left: 3px solid var(--gold); background: rgba(255, 255, 255, 0.03); border-radius: 0 8px 8px 0; font-size: 15.5px; color: var(--ink); }
+    .why b { color: var(--gold); }
 
-.typesofeclise{
-    background-color: rgb(6, 63, 88);
-    padding: 15px;
-    border-radius: 3px;
-    box-shadow: 5px -6px 7px rgb(252, 227, 3);
-}
-table{
-    box-shadow: -0.5px 1px 2px 2px;
-}
-table:hover{
-    background-color:rgb(6, 63, 88);
-    transform: scale(1.1);
-}
-
-table, tr, td, th{
-    border: 1px solid white;
-    text-align: left;
-}
-
-th {
-    width: 210px;
-    background-color: #f7c009;
-    height: 50px;
-    font-size: 21px;
-    color: #000000;
-    text-align: center;
-}
-.tableheader{
-    width: 650px;
-}
-
-img { max-width: 100%; height: auto; }
-.table-scroll { overflow-x: auto; }
-
-/* Hover zoom only on devices with a mouse (taps on phones would zoom content off-screen) */
-@media (hover: none) {
-    .soloareclipsemap:hover, .eclipseimage:hover, .eclipseimage2:hover, table:hover { transform: none; }
-}
-@media (max-width: 767.98px) {
-    .eclipseimage, .eclipseimage2 { width: 100%; }
-    th { font-size: 16px; }
-}
-</style>
-    <link rel="stylesheet" href="css/project-page.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-    <script src="js/analytics.js" defer></script>
+    .project-facts { margin-top: 0; }
+    .project-footer { color: #c9d6e6; border-top-color: rgba(255, 255, 255, 0.18); }
+    .project-footer a { color: var(--gold); }
+  </style>
 </head>
-<body style="background-color: rgb(29, 26, 26);">
+<body>
 
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12" style="color:white;">
+  <header class="hero">
+    <div class="eyebrow">Solar eclipse explainer</div>
+    <h1>Mapping the <span>Eclipse</span></h1>
+    <p class="sub">A Trip Through the Shadows: what an eclipse is, the four types, the April 8, 2024 path, and why eclipses are so rare.</p>
+    <div class="project-facts"><div><b>Tools:</b>ArcGIS, Adobe Illustrator, HTML Canvas</div><div><b>Data:</b>NASA, timeanddate.com</div><div><b>Year:</b>2024</div><div><b>Created by:</b>Abdullah Ameen</div></div>
+    <a class="cta" href="#simulator">See it in motion &darr;</a>
+  </header>
 
-                <h2 class="solareclipsheader">Mapping the Eclipse - A Trip Through the Shadows</h2>
-<div class="project-facts"><div><b>Tools:</b>ArcGIS, Adobe Illustrator</div><div><b>Data:</b>NASA, timeanddate.com</div><div><b>Year:</b>2024</div><div><b>Created by:</b>Abdullah Ameen</div></div> <br>
+  <main class="wrap">
 
-                <h5 style="text-align: left;">What is a Solar Eclipse?</h5>
-                <p style="text-align: left; color:white;">A solar eclipse occurs when the moon passes between the sun and earth, 
-                    and then it partially or totally blocks the sunlight. Or in another way, 
-                    a solar eclipse occurs when the moon “eclipses” the sun. 
-                    This means that the moon, as it orbits the Earth, comes in
-                    between the sun and the Earth, thereby blocking the sun and 
-                    preventing the sunlight from reaching us.
-                     </p><br>
-                <p></p>
-
-                <div class="typesofeclise">
-                <h3 style="text-align: left;">Types of Solar Eclipses</h3><p></p>
-                <p class="TypeofEclipes">According to NASA, there are four types of solar eclipses</p>
-
-                <ol>
-                    <li class="TypeofEclipes">Total Solar Eclipse
-                        <p style="padding-left: 25px; font-size:15px">A total solar eclipse happens when the Moon passes between the Sun and Earth, completely blocking the face of the Sun.</p>
-                    </li>
-                    <li class="TypeofEclipes">Partial Solar Eclipse
-                        <p style="padding-left: 25px; font-size:15px">A partial solar eclipse happens when the Moon passes between the Sun and Earth but all the three are not
-                        perfectly lined up. Just a part of the Sun will appear to be covered.</p>
-                    </li>
-                    <li class="TypeofEclipes">Annular Solar Eclipse <p style="padding-left: 25px; font-size:15px">
-                        An annular solar eclipse happens when the Moon covers the Sun's center, 
-                        leaving the Sun's visible outer edges to form a ring of fire.</p>
-                        <p style="padding-left: 25px; font-size:15px">When the total distance between the Moon and the Earth is comparatively small, only the Moon's umbra (Shadow) falls on Earth,
-                        creating a total solar eclipse in all locations along the central shadow's path. Annular solar eclipses happen when the
-                        Moon is relatively far away from Earth, so the antumbra (Lighter Part of a Shadow) forms before the shadow reaches Earth, even in locations facing
-                        the Moon directly.</p>
-                    </li> <br>
-                    <li class="TypeofEclipes">Hybrid Solar Eclipse
-                        <p style="padding-left: 25px; font-size:15px">Because the Earth's surface is curved, an eclipse can alternate between annular and total as the Moon's shadow sweeps
-                        across the planet. This is known as a hybrid solar eclipse. <br>
-
-                        In mathematical terms, if you divide the distance between the Sun and the Earth during the eclipse by the distance
-                        between the Moon and the Earth, the result must be a number very close to 400 for a hybrid eclipse to occur. Source: <a href="https://www.timeanddate.com/eclipse/hybrid-solar-eclipse.html" target="_blank" rel="noopener">TimeAndDate</a>
-                        <br>Hybrid solar eclipses are rare, as they occur about once per decade. 
-                    </p>
-                    </li> <br>
-                </ol>
-                </div> <br>
-
-                <p>Here is a visual representation of all four:</p> <br><br>
-
-                <div style="text-align: center;">
-                    <img src="contents/web/Eclipse-01.webp" alt="Diagram of the four types of solar eclipses" class="eclipseimage">
-                </div>
-                
-                <br> <hr style="height:1px;border-width:0;color:gray;background-color:gray"><br>
-
-                <div style="text-align: center;">
-                    <img src="contents/web/Eclipse2-01.webp" alt="How a solar eclipse forms" class="eclipseimage2">
-                </div> <br><br>
-
-                <h6>Here is an example of the solar eclipse that happened on April 8, 2024 in North America</h6> <br><br><br><br>
-
-                <div style="text-align: center;">
-                <img src="contents/web/Solar-Eclip.webp" alt="Map of the April 8, 2024 total solar eclipse path" class="soloareclipsemap"><br><br>
-                </div> <br><br><br><br>
-
-
-                <div class="upcomingsolareclips"> 
-
-                    <h3 style="text-align: center;">Let's Get Ready for the Upcoming Eclipses</h3><br><br>
-                    <div class="table-scroll">
-                    <table>
-                        <tr>
-                            <th>Date</th>
-                            <th>Type of Solar Eclipse</th>
-                            <th class="tableheader">Geographic Region of Visibility</th>
-                        </tr>
-                        <tr>
-                            <td>February 6, 2027</td>
-                            <td>Annular</td>
-                            <td>An annular solar eclipse will be visible in parts of Chile, Argentina, Uruguay, the Atlantic Ocean and West Africa,
-                            and a partial eclipse will be visible in South America, Antarctica, Africa, and the Atlantic Ocean</td>
-                        </tr>
-                        <tr>
-                            <td>August 2, 2027</td>
-                            <td>Total</td>
-                            <td>A total solar eclipse will be visible in southern Spain, North Africa (Morocco, Algeria, Tunisia, Libya, Egypt) and the Arabian Peninsula,
-                            while a partial eclipse will be visible in Europe, Africa, the Middle East and South Asia</td>
-                        </tr>
-                        <tr>
-                            <td>January 26, 2028</td>
-                            <td>Annular</td>
-                            <td>An annular solar eclipse will be visible in Ecuador, Peru, Brazil, Portugal and Spain,
-                            and a partial eclipse will be visible in the Americas, Western Europe, and West Africa</td>
-                        </tr>
-                        <tr>
-                            <td>July 22, 2028</td>
-                            <td>Total</td>
-                            <td>A total solar eclipse will be visible in Australia (including Sydney) and New Zealand,
-                            while a partial eclipse will be visible in Southeast Asia, Australia, and the Pacific and Indian Oceans</td>
-                        </tr>
-                    </table>
-                    </div><br><br>
-
-                    <p style="text-align: center;"> Source: <a href="https://science.nasa.gov/eclipses/future-eclipses/" target="_blank" rel="noopener noreferrer"> More Eclipse - NASA </a></p>
-                    
-                </div>
-
-            </div>
+    <section class="panel">
+      <div class="lead-grid">
+        <div>
+          <h2>What is a <em>Solar Eclipse</em>?</h2>
+          <p>A solar eclipse occurs when the moon passes between the sun and earth, and then it partially or totally blocks the sunlight.
+            Or in another way, a solar eclipse occurs when the moon &ldquo;eclipses&rdquo; the sun. This means that the moon, as it orbits the Earth,
+            comes in between the sun and the Earth, thereby blocking the sun and preventing the sunlight from reaching us.</p>
         </div>
-        <br><br><br><br>
+        <p class="big-quote">The Moon is about 400 times smaller than the Sun, but also about 400 times closer, so from Earth they look the same size.</p>
+      </div>
+    </section>
 
-        <footer class="project-footer">&copy; <span class="yr"></span> Abdullah Ameen &middot; Maps and Math Academy</footer>
-<script>document.querySelector('.project-footer .yr').textContent = new Date().getFullYear();</script> <br><br>
+    <section class="panel">
+      <h2>Types of <em>Solar Eclipses</em></h2>
+      <p>According to NASA, there are four types of solar eclipses.</p>
+      <div class="types">
+        <div class="type"><span class="num">1</span><div class="ico total" aria-hidden="true"></div>
+          <h3>Total Solar Eclipse</h3>
+          <p>A total solar eclipse happens when the Moon passes between the Sun and Earth, completely blocking the face of the Sun.</p></div>
+        <div class="type"><span class="num">2</span><div class="ico partial" aria-hidden="true"></div>
+          <h3>Partial Solar Eclipse</h3>
+          <p>A partial solar eclipse happens when the Moon passes between the Sun and Earth but all the three are not perfectly lined up. Just a part of the Sun will appear to be covered.</p></div>
+        <div class="type"><span class="num">3</span><div class="ico annular" aria-hidden="true"></div>
+          <h3>Annular Solar Eclipse</h3>
+          <p>An annular solar eclipse happens when the Moon covers the Sun's center, leaving the Sun's visible outer edges to form a ring of fire.</p>
+          <p>When the total distance between the Moon and the Earth is comparatively small, only the Moon's umbra (Shadow) falls on Earth, creating a total solar eclipse in all locations along the central shadow's path.
+            Annular solar eclipses happen when the Moon is relatively far away from Earth, so the antumbra (Lighter Part of a Shadow) forms before the shadow reaches Earth, even in locations facing the Moon directly.</p></div>
+        <div class="type"><span class="num">4</span><div class="ico hybrid" aria-hidden="true"></div>
+          <h3>Hybrid Solar Eclipse</h3>
+          <p>Because the Earth's surface is curved, an eclipse can alternate between annular and total as the Moon's shadow sweeps across the planet. This is known as a hybrid solar eclipse.</p>
+          <p>In mathematical terms, if you divide the distance between the Sun and the Earth during the eclipse by the distance between the Moon and the Earth, the result must be a number very close to 400 for a hybrid eclipse to occur.
+            Source: <a href="https://www.timeanddate.com/eclipse/hybrid-solar-eclipse.html" target="_blank" rel="noopener">TimeAndDate</a>. Hybrid solar eclipses are rare, as they occur about once per decade.</p></div>
+      </div>
+    </section>
 
-      
-    </div>
+    <section class="panel">
+      <h2>How it <em>looks</em></h2>
+      <div class="figs">
+        <figure><img src="contents/web/Eclipse-01.webp" alt="Diagram of the four types of solar eclipses" loading="lazy"><figcaption>A visual representation of all four types</figcaption></figure>
+        <figure><img src="contents/web/Eclipse2-01.webp" alt="How a solar eclipse forms" loading="lazy"><figcaption>How a solar eclipse forms</figcaption></figure>
+      </div>
+    </section>
 
+    <section class="panel">
+      <h2>April 8, 2024: <em>the shadow crosses North America</em></h2>
+      <p>Here is an example of the solar eclipse that happened on April 8, 2024 in North America.</p>
+      <figure><img src="contents/web/Solar-Eclip.webp" alt="Map of the April 8, 2024 total solar eclipse path" loading="lazy"><figcaption>Path of the April 8, 2024 total solar eclipse</figcaption></figure>
+    </section>
 
+    <section class="panel">
+      <h2>Let's Get Ready for the <em>Upcoming Eclipses</em></h2>
+      <div class="table-scroll">
+        <table>
+          <tr><th>Date</th><th>Type of Solar Eclipse</th><th>Geographic Region of Visibility</th></tr>
+          <tr><td>February 6, 2027</td><td><span class="badge annular">Annular</span></td>
+            <td>An annular solar eclipse will be visible in parts of Chile, Argentina, Uruguay, the Atlantic Ocean and West Africa, and a partial eclipse will be visible in South America, Antarctica, Africa, and the Atlantic Ocean</td></tr>
+          <tr><td>August 2, 2027</td><td><span class="badge total">Total</span></td>
+            <td>A total solar eclipse will be visible in southern Spain, North Africa (Morocco, Algeria, Tunisia, Libya, Egypt) and the Arabian Peninsula, while a partial eclipse will be visible in Europe, Africa, the Middle East and South Asia</td></tr>
+          <tr><td>January 26, 2028</td><td><span class="badge annular">Annular</span></td>
+            <td>An annular solar eclipse will be visible in Ecuador, Peru, Brazil, Portugal and Spain, and a partial eclipse will be visible in the Americas, Western Europe, and West Africa</td></tr>
+          <tr><td>July 22, 2028</td><td><span class="badge total">Total</span></td>
+            <td>A total solar eclipse will be visible in Australia (including Sydney) and New Zealand, while a partial eclipse will be visible in Southeast Asia, Australia, and the Pacific and Indian Oceans</td></tr>
+        </table>
+      </div>
+      <p class="src">Source: <a href="https://science.nasa.gov/eclipses/future-eclipses/" target="_blank" rel="noopener noreferrer">More Eclipses - NASA</a></p>
+    </section>
 
+    <section class="panel" id="simulator">
+      <div class="sim-head">
+        <div>
+          <h2>See it in motion: <em>why eclipses are rare</em></h2>
+          <p>The Moon goes around Earth every month, yet eclipses happen only a few times a year. Watch the tilted orbit, or skip straight to the next eclipse.</p>
+        </div>
+      </div>
+      <div class="sim-stage" id="simStage">
+        <canvas id="simCanvas" role="img" aria-label="Animated Sun, Earth and Moon. The Moon's tilted orbit usually carries its shadow past Earth; occasionally it lines up for a solar or lunar eclipse."></canvas>
+      </div>
+      <div class="sim-controls">
+        <button type="button" class="primary" id="btnPlay">&#10074;&#10074; Pause</button>
+        <span class="speed" role="group" aria-label="Speed">
+          <button type="button" data-speed="1" aria-pressed="true">1&times;</button>
+          <button type="button" data-speed="2" aria-pressed="false">2&times;</button>
+          <button type="button" data-speed="4" aria-pressed="false">4&times;</button>
+        </span>
+        <span class="sep"></span>
+        <button type="button" id="btnSolar">&#9728; Next solar eclipse</button>
+        <button type="button" id="btnLunar">&#9790; Next lunar eclipse</button>
+      </div>
+      <div class="tally" aria-live="polite">
+        <div><b id="tOrbits">0</b><span>Orbits watched</span></div>
+        <div class="gold"><b id="tSolar">0</b><span>Solar eclipses</span></div>
+        <div class="gold"><b id="tLunar">0</b><span>Lunar eclipses</span></div>
+        <div><b id="tMiss">0</b><span>New &amp; full moons, no eclipse</span></div>
+      </div>
+      <div class="why">
+        <div><b>New Moon, every month.</b> The Moon passes between the Sun and Earth about every 29.5 days, but usually a little above or below the Sun.</div>
+        <div><b>A 5&deg; tilt.</b> The Moon's orbit is tilted about 5&deg; to Earth's. Its shadow only hits Earth when the Moon crosses Earth's orbital plane at just the right time.</div>
+        <div><b>Eclipse seasons.</b> That line-up happens about every six months, so the world sees roughly 2 to 5 solar eclipses a year, each from a small area.</div>
+      </div>
+    </section>
 
-    
+  </main>
+
+  <footer class="project-footer">&copy; <span class="yr"></span> Abdullah Ameen &middot; Maps and Math Academy</footer>
+  <script>document.querySelector('.project-footer .yr').textContent = new Date().getFullYear();</script>
+
+  <script src="js/eclipse-sim.js"></script>
+  <script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var tally = { orbits: 0, solar: 0, lunar: 0, miss: 0 };
+    function show() {
+      document.getElementById('tOrbits').textContent = tally.orbits;
+      document.getElementById('tSolar').textContent = tally.solar;
+      document.getElementById('tLunar').textContent = tally.lunar;
+      document.getElementById('tMiss').textContent = tally.miss;
+    }
+    var sim = EclipseSim.create(document.getElementById('simCanvas'), {
+      layout: 'auto', sizeEl: document.getElementById('simStage'), detail: true, interactive: true,
+      autoplay: !reduce, theta: reduce ? 3 * Math.PI : 2.2,
+      aspect: function (w) { return w >= 640 ? Math.max(420, Math.round(w * 0.56)) : Math.round(w * 8 / 7); },
+      onPass: function (e) {
+        if (e.kind === 'new') tally.orbits++;                 // one orbit (a month) per new moon
+        if (!e.eclipse) tally.miss++;
+        else if (/solar/.test(e.eclipse)) tally.solar++;
+        else tally.lunar++;
+        show();
+      }
+    });
+    var btn = document.getElementById('btnPlay');
+    function syncPlay() { btn.innerHTML = sim.isPlaying() ? '&#10074;&#10074; Pause' : '&#9654; Play'; }
+    btn.addEventListener('click', function () { if (sim.isPlaying()) sim.pause(); else sim.play(); syncPlay(); });
+    document.querySelectorAll('.speed button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        sim.setSpeed(+b.dataset.speed);
+        document.querySelectorAll('.speed button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      });
+    });
+    document.getElementById('btnSolar').addEventListener('click', function () { sim.next('solar'); sim.play(); syncPlay(); });
+    document.getElementById('btnLunar').addEventListener('click', function () { sim.next('lunar'); sim.play(); syncPlay(); });
+    syncPlay();
+  })();
+  </script>
 </body>
 </html>
