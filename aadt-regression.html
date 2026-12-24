@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predicting Traffic on US 18-151 in Verona: Linear Regression | Abdullah Ameen</title>
+  <meta name="description" content="An interactive multiple linear regression that explains 25 years of WisDOT traffic counts (AADT) on US 18-151 in Verona, Wisconsin, with population, gas prices and more.">
+  <link rel="stylesheet" href="css/project-page.css">
+  <link rel="stylesheet" href="css/regression.css">
+  <link rel="stylesheet" href="Resume_Map/css/leaflet.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <script src="js/analytics.js" defer></script>
+</head>
+<body>
+
+  <header class="rg-head">
+    <h1>How Many Cars Will Use This Road?</h1>
+    <p class="lede">A multiple linear regression that explains 25 years of traffic on US 18-151 in Verona, Wisconsin,
+      using population, gas prices and other factors. Change the model and test your own scenario.</p>
+    <div class="project-facts"><div><b>Method:</b>Multiple linear regression (least squares)</div><div><b>Data:</b>WisDOT, U.S. Census, BLS, EIA</div><div><b>Years:</b>2000&ndash;2025</div><div><b>Created by:</b>Abdullah Ameen</div></div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="panel">
+      <div class="intro-grid">
+        <div>
+          <h2>The question</h2>
+          <p>Transportation planners need to know how much traffic a road will carry in the future to decide when to add lanes,
+            retime signals or plan maintenance. Traffic is measured as <b>AADT</b>, the <b>Annual Average Daily Traffic</b>:
+            the number of vehicles passing a point on an average day, both directions combined.</p>
+          <p>WisDOT runs a permanent traffic counter on <b>US 18-151 east of Old County PB in Verona</b> (site 73891). It counts
+            every vehicle, every hour, all year. Traffic there grew from <b>27,400</b> vehicles a day in 2000 to <b>47,100</b> in 2025.
+            <b>What explains that growth, and can we use it to predict the future?</b></p>
+        </div>
+        <div id="siteMap" class="mini-map" role="region" aria-label="Map of the traffic counter location in Verona"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Linear regression in plain words</h2>
+      <p class="sub">No math background needed. Think of it as finding a <b>recipe</b> for traffic.</p>
+      <div class="ideas">
+        <div class="idea">
+          <svg viewBox="0 0 200 92" aria-hidden="true"><g font-size="10" font-weight="700" fill="#093864">
+            <rect x="6" y="8" width="188" height="20" rx="4" fill="#eaf1f9"/><text x="14" y="22">2000 · 27,400 cars · 429k people · $1.48</text>
+            <rect x="6" y="34" width="188" height="20" rx="4" fill="#eaf1f9"/><text x="14" y="48">2010 · 33,500 cars · 489k people · $2.78</text>
+            <rect x="6" y="60" width="188" height="20" rx="4" fill="#eaf1f9"/><text x="14" y="74">2025 · 47,100 cars · 590k people · $3.10</text></g></svg>
+          <h3><span>1</span>Line up the years</h3>
+          <p>For each year we know the <b>traffic</b> and the possible reasons behind it: how many people live in Dane County, gas prices, jobs, and so on.</p>
+        </div>
+        <div class="idea">
+          <svg viewBox="0 0 200 92" aria-hidden="true"><g font-size="12" font-weight="700">
+            <rect x="8" y="10" width="184" height="72" rx="8" fill="#fffdf0" stroke="#f3e00f" stroke-width="2"/>
+            <text x="20" y="32" fill="#093864">Traffic =</text>
+            <text x="20" y="50" fill="#1a7a3a">+ 108 cars per 1,000 people</text>
+            <text x="20" y="68" fill="#b23b1e">&#8722; 616 cars per $1 of gas</text></g></svg>
+          <h3><span>2</span>Find the recipe</h3>
+          <p>Regression works out <b>how many cars each factor adds or removes</b>, choosing the amounts that make the recipe match all 25 measured years as closely as possible.</p>
+        </div>
+        <div class="idea">
+          <svg viewBox="0 0 200 92" aria-hidden="true"><line x1="14" y1="80" x2="190" y2="80" stroke="#b9c3cf"/>
+            <polyline points="16,72 40,66 64,60 88,52 112,46 136,38" fill="none" stroke="#f47230" stroke-width="3"/>
+            <polyline points="136,38 160,30 184,20" fill="none" stroke="#f47230" stroke-width="3" stroke-dasharray="5 4"/>
+            <circle cx="184" cy="20" r="6" fill="#fff" stroke="#f47230" stroke-width="3"/>
+            <text x="150" y="58" font-size="10" font-weight="700" fill="#093864">your future</text><text x="150" y="70" font-size="10" font-weight="700" fill="#093864">scenario</text></svg>
+          <h3><span>3</span>Change the ingredients</h3>
+          <p>Plug in a future population or gas price and the recipe <b>predicts the traffic</b> for that scenario.</p>
+        </div>
+      </div>
+      <div class="worked" id="worked"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Build the model</h2>
+      <p class="sub">Pick which factors go into the recipe. The computer re-finds the best amounts instantly, right in your browser.</p>
+      <div class="controls" id="varChips" role="group" aria-label="Variables in the model"><span class="lbl">Include:</span></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="equation" id="equation" aria-live="polite"></div>
+      <table class="coef" id="coefTable"></table>
+      <div id="modelWarn"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Measured traffic vs. the model</h2>
+      <p class="sub">Dots are WisDOT's measured AADT; the line is what the model predicts from the factors you chose. Hover for details.</p>
+      <div class="legend"><span><i style="background:var(--series-1)"></i>Measured AADT (WisDOT)</span><span><i class="line" style="background:var(--series-2)"></i>Model prediction</span></div>
+      <div class="chart" id="trendChart"></div>
+    </section>
+
+    <section class="panel">
+      <h2>What the model misses (residuals)</h2>
+      <p class="sub">Each bar is <i>measured minus predicted</i>. Bars scattered evenly above and below zero mean a good fit; a run of bars on one side means a pattern the model doesn't capture.</p>
+      <div class="chart" id="residChart"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Test a scenario</h2>
+      <p class="sub">Move the sliders to predict AADT for a future year. Inputs start at the 2025 values.</p>
+      <div class="predict-grid">
+        <div id="sliders"></div>
+        <div class="result" aria-live="polite">
+          <div class="unit">Predicted traffic</div>
+          <div class="big" id="predValue">&ndash;</div>
+          <div class="unit">vehicles per day (AADT)</div>
+          <div class="cmp" id="predCompare"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>How I built the model, step by step</h2>
+      <p class="sub">From the raw downloads to a working prediction, using the real numbers. Click a step or use <i>Next step</i>.</p>
+      <div id="buildSteps"></div>
+      <p style="margin-top:16px"><b>Limits:</b> 25 years is a small sample, and the model shows patterns, not proof of cause. Predictions far beyond the measured range are less certain.
+        Since 2021 real traffic has run <b>above</b> the model, a sign that Verona and western Dane County are growing faster than the county as a whole. A local factor,
+        such as jobs within a few miles of the road, would be a good next addition.</p>
+      <details class="tech">
+        <summary>For technical readers</summary>
+        <ul>
+          <li>Model: multiple linear regression, AADT = b<sub>0</sub> + b<sub>1</sub>&middot;Population + b<sub>2</sub>&middot;Gas + b<sub>3</sub>&middot;COVID, with COVID as a dummy variable (2020 = 1).</li>
+          <li>Ordinary least squares: the coefficients minimize &Sigma;(y &minus; &ycirc;)&sup2;, solved from the normal equations (X<sup>T</sup>X)&middot;b = X<sup>T</sup>y in your browser each time the variables change.</li>
+          <li>R&sup2; = 1 &minus; SS<sub>res</sub>/SS<sub>tot</sub>; adjusted R&sup2; penalizes extra variables; the typical error is the RMSE.</li>
+          <li>Population and employed residents have r = 0.97 (multicollinearity), which makes their individual coefficients unstable when both are included.</li>
+          <li>Inputs are annual averages: Census population estimates, BLS LAUS employment and unemployment (12-month mean), EIA regular gasoline (52-week mean).</li>
+        </ul>
+      </details>
+      <details class="data">
+        <summary>View the data as a table</summary>
+        <div class="table-scroll"><table class="data" id="dataTable"></table></div>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>Data sources</h2>
+      <ul class="sources">
+        <li>Traffic counts: Wisconsin Department of Transportation, <a href="https://wisconsindot.gov/Pages/projects/data-plan/traf-counts/default.aspx" target="_blank" rel="noopener">Traffic Counts (TCMap)</a>, continuous count site 73891.</li>
+        <li>Dane County population: U.S. Census Bureau estimates, via <a href="https://fred.stlouisfed.org/series/WIDANE5POP" target="_blank" rel="noopener">FRED (WIDANE5POP)</a>.</li>
+        <li>Employed residents and unemployment rate: Bureau of Labor Statistics LAUS, via <a href="https://fred.stlouisfed.org/series/LAUCN550250000000005" target="_blank" rel="noopener">FRED</a>.</li>
+        <li>Gasoline price: U.S. Energy Information Administration, U.S. regular retail price, via <a href="https://fred.stlouisfed.org/series/GASREGW" target="_blank" rel="noopener">FRED (GASREGW)</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="project-footer">&copy; <span class="yr"></span> Abdullah Ameen &middot; Maps and Math Academy</footer>
+
+  <script src="lib/d3.v5.min.js"></script>
+  <script src="Resume_Map/js/leaflet.js"></script>
+  <script src="js/regression-kit.js"></script>
+  <script src="data/aadt-verona.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    document.querySelector('.project-footer .yr').textContent = new Date().getFullYear();
+    const K = RegressionKit, tip = K.tooltip();
+    const DATA = AADT_DATA;
+    const latest = DATA[DATA.length - 1];
+
+    // Explanatory variables: label, unit, slider range, and how to say one unit of change.
+    const VARS = {
+      pop:   { label: 'Population', long: 'Dane County population', unit: 'thousand', min: 400, max: 700, step: 1, dec: 1, per: 'each 1,000 more Dane County residents' },
+      emp:   { label: 'Jobs', long: 'Employed Dane County residents', unit: 'thousand', min: 250, max: 400, step: 1, dec: 1, per: 'each 1,000 more employed residents' },
+      gas:   { label: 'Gas price', long: 'U.S. regular gas price', unit: '$/gal', min: 1, max: 5, step: 0.05, dec: 2, per: 'each $1/gal higher gas price' },
+      une:   { label: 'Unemployment', long: 'Dane County unemployment rate', unit: '%', min: 1, max: 9, step: 0.1, dec: 1, per: 'each 1-point higher unemployment rate' },
+      covid: { label: 'COVID year (2020)', long: 'Pandemic year', unit: '', toggle: true, per: 'a pandemic year like 2020' }
+    };
+    const ORDER = ['pop', 'emp', 'gas', 'une', 'covid'];
+    let selected = ['pop', 'gas', 'covid'];
+    const scenario = { pop: latest.pop, emp: latest.emp, gas: latest.gas, une: latest.une, covid: 0 };
+    let model = null;
+
+    // ── map ──
+    const map = L.map('siteMap', { scrollWheelZoom: false, attributionControl: true }).setView([43.0075, -89.4802], 12);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution: 'Esri, HERE, Garmin, OpenStreetMap', maxZoom: 17 }).addTo(map);
+    L.circleMarker([43.00748775, -89.48022726], { radius: 9, color: '#fff', weight: 3, fillColor: '#257de0', fillOpacity: 1 })
+      .bindTooltip('WisDOT counter 73891<br>US 18-151, Verona', { permanent: false }).addTo(map);
+
+    // ── variable chips ──
+    const chips = document.getElementById('varChips');
+    ORDER.forEach(key => {
+      const lab = document.createElement('label');
+      lab.className = 'chip';
+      lab.innerHTML = `<input type="checkbox" value="${key}" ${selected.includes(key) ? 'checked' : ''}> ${VARS[key].label}`;
+      lab.querySelector('input').addEventListener('change', e => {
+        selected = ORDER.filter(k => chips.querySelector(`input[value="${k}"]`).checked);
+        if (!selected.length) { e.target.checked = true; selected = [e.target.value]; }
+        refit();
+      });
+      chips.appendChild(lab);
+    });
+
+    function refit() {
+      model = K.ols(DATA, 'aadt', selected);
+      renderSummary(); renderWorked(); renderTrend(); renderResid(); renderSliders(); renderTable();
+      if (typeof stepsBox !== 'undefined') stepsBox.refresh();
+    }
+
+    // Worked example: run the current recipe on the 2025 numbers, line by line.
+    function renderWorked() {
+      const m = model, r = latest;
+      let rows = `<tr><td>Starting number (a math anchor, not real traffic)</td><td class="num">${K.fmt(m.coef[0])}</td></tr>`;
+      selected.forEach((k, j) => {
+        const b = m.coef[j + 1], v = VARS[k], val = r[k], part = b * val;
+        const shown = v.toggle ? (val ? 'yes (1)' : 'no (0)') : (k === 'gas' ? '$' + K.fmt(val, 2) : K.fmt(val, v.dec) + (k === 'une' ? '%' : ' thousand'));
+        rows += `<tr><td>${v.long}: ${shown} &times; ${K.signed(b, v.toggle ? 0 : 2)}</td><td class="num">${K.signed(part)}</td></tr>`;
+      });
+      const pred = m.predict(r);
+      rows += `<tr class="total"><td>Predicted traffic for ${r.year}</td><td class="num">${K.fmt(pred)} cars/day</td></tr>`;
+      document.getElementById('worked').innerHTML =
+        `<h3>Example: the recipe checked against ${r.year}</h3><table>${rows}</table>` +
+        `<p>WisDOT actually counted <b>${K.fmt(r.aadt)}</b> cars a day in ${r.year}, so the recipe was off by <b>${K.fmt(Math.abs(r.aadt - pred))}</b> (${(Math.abs(r.aadt - pred) / r.aadt * 100).toFixed(0)}%).
+         Change the factors below and this example updates.</p>`;
+    }
+
+    function renderSummary() {
+      const m = model;
+      document.getElementById('tiles').innerHTML =
+        `<div class="tile"><div class="k">How well it fits (R&sup2;)</div><div class="v">${(m.r2 * 100).toFixed(1)}%</div><div class="n">of the rise and fall in traffic is explained</div></div>` +
+        `<div class="tile"><div class="k">Fair fit score (adjusted R&sup2;)</div><div class="v">${(m.adjR2 * 100).toFixed(1)}%</div><div class="n">same, but no credit for useless factors</div></div>` +
+        `<div class="tile"><div class="k">Typical miss</div><div class="v">&plusmn;${K.fmt(m.rmse)}</div><div class="n">cars per day</div></div>` +
+        `<div class="tile"><div class="k">Data points</div><div class="v">${m.n}</div><div class="n">years, 2000&ndash;2025</div></div>`;
+      const terms = selected.map((k, j) => `${m.coef[j + 1] < 0 ? '−' : '+'} ${K.fmt(Math.abs(m.coef[j + 1]), VARS[k].toggle ? 0 : 2)} &times; ${VARS[k].label}`).join(' ');
+      document.getElementById('equation').innerHTML = `AADT = ${K.fmt(m.coef[0])} ${terms}`;
+      const rows = selected.map((k, j) => {
+        const b = m.coef[j + 1], v = VARS[k];
+        const effect = `${b >= 0 ? 'adds' : 'removes'} about <b>${K.fmt(Math.abs(b))}</b> vehicles per day`;
+        return `<tr><td>${v.long}${v.unit ? ' (' + v.unit + ')' : ''}</td><td class="num">${K.signed(b, v.toggle ? 0 : 2)}</td><td>${v.toggle ? `In ${v.per}, traffic was about <b>${K.fmt(Math.abs(b))}</b> vehicles per day ${b < 0 ? 'lower' : 'higher'}.` : `Holding the others fixed, ${v.per} ${effect}.`}</td></tr>`;
+      }).join('');
+      document.getElementById('coefTable').innerHTML = `<tr><th>Factor</th><th>Coefficient (b)</th><th>What it means</th></tr>${rows}` +
+        `<tr><td>Intercept (b<sub>0</sub>)</td><td class="num">${K.signed(m.coef[0])}</td><td>The starting point of the equation. On its own it has no real-world meaning (it's the value when every factor is zero).</td></tr>`;
+      const w = [];
+      if (selected.includes('pop') && selected.includes('emp')) w.push(`Population and jobs are <b>${(K.corr(DATA.map(d => d.pop), DATA.map(d => d.emp)) * 100).toFixed(0)}% correlated</b>, so the model can't tell their effects apart. Notice how their coefficients change compared with using just one. Keep only one of them.`);
+      if (!selected.includes('covid')) w.push('Without the COVID-year variable, the 2020 drop pulls the whole line and inflates the typical error. Try turning it back on.');
+      document.getElementById('modelWarn').innerHTML = w.map(t => `<p class="warn">${t}</p>`).join('');
+    }
+
+    // ── chart: measured vs model over time ──
+    function renderTrend() {
+      const el = document.getElementById('trendChart');
+      const f = K.frame(el, 340, { right: 76 });
+      const years = d3.range(2000, 2026);
+      const byYear = new Map(DATA.map((d, i) => [d.year, { d, fit: model.yhat[i] }]));
+      const x = d3.scaleLinear().domain([2000, 2025]).range([0, f.w]);
+      const vals = DATA.map(d => d.aadt).concat(model.yhat);
+      const y = d3.scaleLinear().domain([Math.floor(d3.min(vals) / 5000) * 5000, Math.ceil(d3.max(vals) / 5000) * 5000]).range([f.h, 0]).nice();
+      K.axes(f.g, x, y, f.w, f.h, { xFormat: d3.format('d'), yFormat: d => K.fmt(d / 1000) + 'k', xLabel: 'Year', yLabel: 'Vehicles per day (AADT)' });
+      const line = d3.line().defined(yr => byYear.has(yr)).x(yr => x(yr)).y(yr => y(byYear.get(yr).fit));
+      f.g.append('path').datum(years).attr('fill', 'none').attr('stroke', 'var(--series-2)').attr('stroke-width', 2).attr('d', line);
+      f.g.selectAll('circle.pt').data(DATA).enter().append('circle').attr('class', 'pt')
+        .attr('cx', d => x(d.year)).attr('cy', d => y(d.aadt)).attr('r', 5)
+        .attr('fill', 'var(--series-1)').attr('stroke', '#fff').attr('stroke-width', 2);
+      const last = DATA[DATA.length - 1], lastFit = model.yhat[DATA.length - 1];
+      const gap = Math.abs(y(last.aadt) - y(lastFit)) < 16 ? 9 : 0;
+      f.g.append('text').attr('class', 'rk-direct').attr('x', x(2025) + 10).attr('y', y(last.aadt) + 4 - gap).text('Measured');
+      f.g.append('text').attr('class', 'rk-direct').attr('x', x(2025) + 10).attr('y', y(lastFit) + 4 + gap).text('Model');
+      // crosshair + tooltip
+      const cross = f.g.append('line').attr('y1', 0).attr('y2', f.h).attr('stroke', '#9aa6b5').attr('stroke-dasharray', '3 3').style('display', 'none');
+      f.g.append('rect').attr('width', f.w).attr('height', f.h).attr('fill', 'transparent')
+        .on('mousemove', function () {
+          const yr = Math.round(x.invert(d3.mouse(this)[0]));
+          const hit = byYear.get(yr);
+          cross.style('display', null).attr('x1', x(yr)).attr('x2', x(yr));
+          if (!hit) { tip.show(`<b>${yr}</b><br>No AADT was published for this year.`, d3.event); return; }
+          const diff = hit.d.aadt - hit.fit;
+          tip.show(`<b>${yr}</b><br><span class="sw" style="background:var(--series-1)"></span>Measured: ${K.fmt(hit.d.aadt)}<br><span class="sw" style="background:var(--series-2)"></span>Model: ${K.fmt(hit.fit)}<br>Difference: ${K.signed(diff)}`, d3.event);
+        })
+        .on('mouseleave', () => { cross.style('display', 'none'); tip.hide(); });
+    }
+
+    // ── chart: residuals ──
+    function renderResid() {
+      const el = document.getElementById('residChart');
+      const f = K.frame(el, 240, { right: 22 });
+      const x = d3.scaleBand().domain(d3.range(2000, 2026)).range([0, f.w]).padding(0.18);
+      const ext = d3.max(model.resid, r => Math.abs(r)) * 1.1;
+      const y = d3.scaleLinear().domain([-ext, ext]).range([f.h, 0]).nice();
+      f.g.append('g').attr('class', 'rk-grid').call(d3.axisLeft(y).ticks(5).tickSize(-f.w).tickFormat(''));
+      f.g.append('g').attr('class', 'rk-axis').attr('transform', `translate(0,${f.h})`).call(d3.axisBottom(x).tickValues(d3.range(2000, 2026, 5)).tickSizeOuter(0));
+      f.g.append('g').attr('class', 'rk-axis').call(d3.axisLeft(y).ticks(5).tickFormat(d => K.signed(d)).tickSizeOuter(0));
+      f.g.append('text').attr('class', 'rk-axis-label').attr('transform', 'rotate(-90)').attr('x', -f.h / 2).attr('y', -52).attr('text-anchor', 'middle').text('Measured − predicted');
+      f.g.append('line').attr('x1', 0).attr('x2', f.w).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', '#5a6472');
+      const rows = DATA.map((d, i) => ({ year: d.year, r: model.resid[i] }));
+      f.g.selectAll('rect.bar').data(rows).enter().append('rect').attr('class', 'bar')
+        .attr('x', d => x(d.year)).attr('width', x.bandwidth())
+        .attr('y', d => Math.min(y(0), y(d.r))).attr('height', d => Math.max(1, Math.abs(y(d.r) - y(0))))
+        .attr('rx', 2).attr('fill', 'var(--neutral)')
+        .on('mousemove', d => tip.show(`<b>${d.year}</b><br>Measured − predicted: ${K.signed(d.r)} vehicles/day<br>${d.r > 0 ? 'More traffic than the model expected.' : 'Less traffic than the model expected.'}`, d3.event))
+        .on('mouseleave', () => tip.hide());
+    }
+
+    // ── scenario sliders ──
+    function renderSliders() {
+      const box = document.getElementById('sliders');
+      box.innerHTML = '';
+      selected.forEach(k => {
+        const v = VARS[k], d = document.createElement('div');
+        d.className = 'slider';
+        if (v.toggle) {
+          d.innerHTML = `<label class="chip" style="display:inline-flex"><input type="checkbox" ${scenario.covid ? 'checked' : ''}> ${v.long} (like 2020)</label>`;
+          d.querySelector('input').addEventListener('change', e => { scenario.covid = e.target.checked ? 1 : 0; predict(); });
+        } else {
+          const lo = d3.min(DATA, r => r[k]), hi = d3.max(DATA, r => r[k]);
+          d.innerHTML = `<label for="s_${k}">${v.long} <output id="o_${k}"></output></label>
+            <input type="range" id="s_${k}" min="${v.min}" max="${v.max}" step="${v.step}" value="${scenario[k]}">
+            <div class="hint">2000&ndash;2025 range: ${K.fmt(lo, v.dec)} to ${K.fmt(hi, v.dec)} ${v.unit}</div>`;
+          const input = d.querySelector('input');
+          input.addEventListener('input', () => { scenario[k] = +input.value; predict(); });
+        }
+        box.appendChild(d);
+      });
+      predict();
+    }
+    function predict() {
+      selected.forEach(k => { const o = document.getElementById('o_' + k); if (o) o.textContent = K.fmt(scenario[k], VARS[k].dec) + ' ' + VARS[k].unit; });
+      const p = model.predict(scenario);
+      document.getElementById('predValue').textContent = K.fmt(Math.max(0, p));
+      const outside = selected.filter(k => !VARS[k].toggle && (scenario[k] < d3.min(DATA, r => r[k]) || scenario[k] > d3.max(DATA, r => r[k])));
+      document.getElementById('predCompare').innerHTML = `2025 measured: ${K.fmt(latest.aadt)} (${K.signed(p - latest.aadt)})` +
+        (outside.length ? `<br>&#9888; ${outside.map(k => VARS[k].label).join(', ')} is outside the 2000&ndash;2025 range, so treat this as a rough estimate.` : '');
+    }
+
+    function renderTable() {
+      const t = document.getElementById('dataTable');
+      t.innerHTML = '<tr><th>Year</th><th>Measured AADT</th><th>Population (k)</th><th>Jobs (k)</th><th>Gas ($/gal)</th><th>Unemployment (%)</th><th>COVID year</th><th>Model</th><th>Difference</th></tr>' +
+        DATA.map((d, i) => `<tr><td>${d.year}</td><td>${K.fmt(d.aadt)}</td><td>${K.fmt(d.pop, 1)}</td><td>${K.fmt(d.emp, 1)}</td><td>${K.fmt(d.gas, 2)}</td><td>${K.fmt(d.une, 1)}</td><td>${d.covid ? 'Yes' : 'No'}</td><td>${K.fmt(model.yhat[i])}</td><td>${K.signed(model.resid[i])}</td></tr>`).join('');
+    }
+
+    // ── step-by-step: how the model was built (real numbers) ──
+    const stepsBox = (function () {
+      const n = DATA.length, f = K.fmt;
+      const ys = DATA.map(d => d.aadt), ybar = d3.mean(ys);
+      // one-factor version with population, worked by hand
+      const xs = DATA.map(d => d.pop), xbar = d3.mean(xs);
+      const Sxy = d3.sum(DATA, d => (d.pop - xbar) * (d.aadt - ybar)), Sxx = d3.sum(DATA, d => Math.pow(d.pop - xbar, 2));
+      const b1 = Sxy / Sxx, b0 = ybar - b1 * xbar;
+      const SStot = d3.sum(ys, y => Math.pow(y - ybar, 2)), SSres1 = d3.sum(DATA, d => Math.pow(d.aadt - (b0 + b1 * d.pop), 2));
+      const corrRows = ['pop', 'emp', 'gas', 'une', 'covid'].map(k => ({ k, r: K.corr(DATA.map(d => d[k]), ys) }));
+      const cands = [['pop'], ['emp'], ['pop', 'covid'], ['pop', 'gas', 'covid'], ['pop', 'emp', 'gas', 'covid'], ['pop', 'gas', 'une', 'covid']]
+        .map(v => ({ v, m: K.ols(DATA, 'aadt', v) }));
+      const name = v => v.map(k => VARS[k].label.replace(' (2020)', '')).join(' + ');
+      const sample = DATA.slice(0, 3).concat(DATA.slice(-3));
+      return K.stepper(document.getElementById('buildSteps'), [
+        { title: 'Gather the data', html: () =>
+          `<p>I collected one number per year from five public sources:</p>
+           <div class="table-x"><table><tr><th>What</th><th>Source</th><th>Recorded</th></tr>
+           <tr><td class="l"><b>Traffic (AADT)</b>, the thing to predict</td><td class="l">WisDOT Traffic Counts (TCMap), permanent counter site 73891</td><td class="l">yearly</td></tr>
+           <tr><td class="l">Dane County population</td><td class="l">U.S. Census estimates (FRED: WIDANE5POP)</td><td class="l">yearly</td></tr>
+           <tr><td class="l">Employed residents</td><td class="l">Bureau of Labor Statistics (FRED: LAUCN550250000000005)</td><td class="l">monthly</td></tr>
+           <tr><td class="l">Unemployment rate</td><td class="l">Bureau of Labor Statistics (FRED: WIDANE5URN)</td><td class="l">monthly</td></tr>
+           <tr><td class="l">Gas price, U.S. regular</td><td class="l">Energy Information Administration (FRED: GASREGW)</td><td class="l">weekly</td></tr></table></div>
+           <p class="take">Why a <b>permanent</b> counter? It counts every vehicle, every hour, all year, so its yearly average is a true measurement, not a 2-day estimate.</p>` },
+        { title: 'Clean & align', html: () =>
+          `<p>The sources come at different speeds and in different units, so I lined them up into <b>one row per year</b>:</p>
+           <ul><li><b>Averaged to yearly values:</b> 12 monthly job numbers &rarr; one yearly average; 52 weekly gas prices &rarr; one yearly average.</li>
+           <li><b>Simpler units:</b> population and jobs in <i>thousands</i> (590.4 means 590,400 people).</li>
+           <li><b>Dropped the gap:</b> WisDOT published no AADT for 2023, so that year is left out. <b>${n} years</b> remain (2000&ndash;2025).</li>
+           <li><b>Added a COVID switch:</b> a column that is 1 in 2020 and 0 in every other year (a &ldquo;dummy variable&rdquo;), so the model can account for the pandemic drop
+             instead of letting it bend the whole line.</li></ul>` },
+        { title: 'Organize the table', html: () =>
+          `<p>Each year is a row. Traffic is the <b>output (y)</b> we want to explain; the factors are the <b>inputs (x)</b>.</p>
+           <div class="table-x"><table><tr><th>Year</th><th>y = AADT</th><th>Population (k)</th><th>Jobs (k)</th><th>Gas ($)</th><th>Unemployment (%)</th><th>COVID</th></tr>
+           ${sample.map((d, i) => (i === 3 ? `<tr><td colspan="7" style="text-align:center;color:var(--ink-2)">&hellip; ${n - 6} more years &hellip;</td></tr>` : '') +
+             `<tr><td>${d.year}</td><td>${f(d.aadt)}</td><td>${f(d.pop, 1)}</td><td>${f(d.emp, 1)}</td><td>${f(d.gas, 2)}</td><td>${f(d.une, 1)}</td><td>${d.covid}</td></tr>`).join('')}</table></div>` },
+        { title: 'Explore the factors', html: () =>
+          `<p>Before fitting, check how strongly each factor moves with traffic. The <b>correlation</b> r runs from &minus;1 to +1: near +1, both rise together; near 0, no pattern.</p>
+           <div class="table-x"><table><tr><th>Factor</th><th>r with traffic</th><th>What it tells</th></tr>
+           ${corrRows.map(c => `<tr><td>${VARS[c.k].long}</td><td>${K.signed(c.r, 2)}</td><td class="l">${Math.abs(c.r) > 0.8 ? 'strong: a good candidate' : Math.abs(c.r) > 0.4 ? 'moderate' : 'weak on its own, may still help alongside others'}</td></tr>`).join('')}</table></div>
+           <p class="take">Population and jobs are also <b>${(K.corr(DATA.map(d => d.pop), DATA.map(d => d.emp)) * 100).toFixed(0)}% correlated with each other</b>. They tell the same story,
+             so a model should use one of them, not both.</p>` },
+        { title: 'Find the least-squares fit', html: () =>
+          `<p><b>Start simple, with one factor (population).</b> The best line is y = b<sub>0</sub> + b<sub>1</sub>&middot;x, and least squares gives it with two short formulas:</p>
+           <div class="calc"><span class="c">a) Averages over ${n} years:</span> x&#772; = ${xbar.toFixed(1)} thousand people &nbsp;&nbsp; y&#772; = ${f(ybar)} cars/day<br>
+             <span class="c">b) Distances from the averages, multiplied and added:</span> S<sub>xy</sub> = &Sigma;(x &minus; x&#772;)(y &minus; y&#772;) = ${f(Sxy)} &nbsp;&nbsp; S<sub>xx</sub> = &Sigma;(x &minus; x&#772;)&sup2; = ${f(Sxx, 1)}<br>
+             <span class="c">c) Steepness:</span> b<sub>1</sub> = ${f(Sxy)} &divide; ${f(Sxx, 1)} = <b>${b1.toFixed(2)}</b> cars/day per 1,000 people<br>
+             <span class="c">d) Starting point:</span> b<sub>0</sub> = ${f(ybar)} &minus; ${b1.toFixed(2)} &times; ${xbar.toFixed(1)} = <b>${f(b0)}</b></div>
+           <p>That gives <b>AADT = ${f(b0)} + ${b1.toFixed(2)} &times; Population</b>, which explains ${((1 - SSres1 / SStot) * 100).toFixed(1)}% of the change in traffic.</p>
+           <p><b>Then add more factors.</b> With several inputs there is one slope per factor, and they must be found <i>together</i>. The rule is the same (smallest total of squared misses),
+             but it becomes a small system of equations, the &ldquo;normal equations&rdquo; (X<sup>T</sup>X)&middot;b = X<sup>T</sup>y, which this page solves instantly. Your current model:</p>
+           <div class="calc">${document.getElementById('equation').innerHTML}</div>` },
+        { title: 'Check & compare models', html: () =>
+          `<p>I fitted several combinations and compared them. <b>Fair fit</b> (adjusted R&sup2;) only rewards a factor if it really helps; <b>typical miss</b> is the usual error in cars per day.</p>
+           <div class="table-x"><table><tr><th>Factors in the model</th><th>Fit (R&sup2;)</th><th>Fair fit</th><th>Typical miss</th></tr>
+           ${cands.map(c => `<tr${c.v.join() === 'pop,gas,covid' ? ' style="background:#fffdf0;font-weight:700"' : ''}><td>${name(c.v)}</td><td>${(c.m.r2 * 100).toFixed(1)}%</td><td>${(c.m.adjR2 * 100).toFixed(1)}%</td><td>&plusmn;${f(c.m.rmse)}</td></tr>`).join('')}</table></div>
+           <p class="take">I chose <b>Population + Gas price + COVID year</b> (highlighted): it has the best fair-fit score, the smallest typical miss, and every slope makes sense
+             (more people &rarr; more cars; pricier gas &rarr; fewer cars; 2020 &rarr; far fewer cars). Adding jobs or unemployment doesn't improve it.</p>` },
+        { title: 'Predict', html: () => {
+          const p = model.predict(latest);
+          return `<p>Check the model on a known year, then use it for new scenarios. With your current factors, ${latest.year} works out as:</p>
+           <div class="calc">${document.getElementById('equation').innerHTML}<br><span class="c">with ${latest.year} values &rarr;</span> <b>${f(p)}</b> cars/day <span class="c">(measured: ${f(latest.aadt)})</span></div>
+           <p>The full line-by-line version is in the <b>worked example</b> near the top. To look ahead, open <b>Test a scenario</b> and move the sliders to a future population and gas price.</p>
+           <p class="take">Rule of thumb: stay close to the range the model has seen (population ${f(d3.min(DATA, d => d.pop), 0)}k&ndash;${f(d3.max(DATA, d => d.pop), 0)}k).
+             The further outside it you go, the rougher the estimate.</p>`; } }
+      ]);
+    })();
+
+    refit();
+    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { renderTrend(); renderResid(); }, 150); });
+  })();
+  </script>
+</body>
+</html>

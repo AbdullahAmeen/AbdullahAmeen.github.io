@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predicting Stormwater Runoff from Rainfall: Linear Regression | Abdullah Ameen</title>
+  <meta name="description" content="An interactive linear regression that predicts stormwater runoff from rainfall, built from 173 storms measured by USGS at a Madison, Wisconsin storm sewer.">
+  <link rel="stylesheet" href="css/project-page.css">
+  <link rel="stylesheet" href="css/regression.css">
+  <link rel="stylesheet" href="Resume_Map/css/leaflet.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <script src="js/analytics.js" defer></script>
+</head>
+<body>
+
+  <header class="rg-head">
+    <h1>How Much Runoff Will This Storm Make?</h1>
+    <p class="lede">A linear regression built from 173 real storms measured at a Madison, Wisconsin storm sewer.
+      Pick a rainfall amount and see how much water reaches the pipe, and how much soaks into the ground.</p>
+    <div class="project-facts"><div><b>Method:</b>Linear regression (least squares)</div><div><b>Data:</b>U.S. Geological Survey (USGS)</div><div><b>Storms:</b>173, Apr&ndash;Nov 2001&ndash;2006</div><div><b>Created by:</b>Abdullah Ameen</div></div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="panel">
+      <div class="intro-grid">
+        <div>
+          <h2>The question</h2>
+          <p>When it rains on a neighborhood, part of the water soaks into lawns and soil, and the rest runs off roofs, driveways and streets
+            into the storm sewer. Engineers size pipes, ponds and rain gardens from how much <b>runoff</b> a storm produces.</p>
+          <p>The U.S. Geological Survey measured both rainfall and storm-sewer flow at the <b>Kroncke Drive storm sewer</b>, which drains a
+            <b>51-acre residential area</b> on Madison's west side. <b>If we know how much it rains, can we predict how much runoff reaches the sewer?</b></p>
+        </div>
+        <div id="siteMap" class="mini-map" role="region" aria-label="Map of the Kroncke Drive storm sewer monitoring site"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Linear regression in plain words</h2>
+      <p class="sub">No math background needed. The whole idea fits in three steps.</p>
+      <div class="ideas">
+        <div class="idea">
+          <svg viewBox="0 0 200 92" aria-hidden="true"><line x1="14" y1="80" x2="190" y2="80" stroke="#b9c3cf"/><line x1="14" y1="8" x2="14" y2="80" stroke="#b9c3cf"/>
+            <g fill="#257de0" stroke="#fff" stroke-width="1.5"><circle cx="34" cy="72" r="5"/><circle cx="52" cy="66" r="5"/><circle cx="70" cy="70" r="5"/><circle cx="88" cy="58" r="5"/><circle cx="104" cy="54" r="5"/><circle cx="122" cy="48" r="5"/><circle cx="140" cy="44" r="5"/><circle cx="160" cy="30" r="5"/><circle cx="176" cy="26" r="5"/></g></svg>
+          <h3><span>1</span>Collect pairs</h3>
+          <p>For every storm we know two numbers: how much <b>rain</b> fell and how much water <b>reached the pipe</b>. Each storm becomes one dot.</p>
+        </div>
+        <div class="idea">
+          <svg viewBox="0 0 200 92" aria-hidden="true"><line x1="14" y1="80" x2="190" y2="80" stroke="#b9c3cf"/><line x1="14" y1="8" x2="14" y2="80" stroke="#b9c3cf"/>
+            <g stroke="#8a96a6" stroke-dasharray="2 2"><line x1="52" y1="66" x2="52" y2="69"/><line x1="70" y1="70" x2="70" y2="65"/><line x1="88" y1="58" x2="88" y2="61"/><line x1="122" y1="48" x2="122" y2="50"/><line x1="160" y1="30" x2="160" y2="37"/></g>
+            <line x1="20" y1="77" x2="190" y2="24" stroke="#f47230" stroke-width="3"/>
+            <g fill="#257de0" stroke="#fff" stroke-width="1.5"><circle cx="34" cy="72" r="5"/><circle cx="52" cy="66" r="5"/><circle cx="70" cy="70" r="5"/><circle cx="88" cy="58" r="5"/><circle cx="104" cy="54" r="5"/><circle cx="122" cy="48" r="5"/><circle cx="140" cy="44" r="5"/><circle cx="160" cy="30" r="5"/><circle cx="176" cy="26" r="5"/></g></svg>
+          <h3><span>2</span>Draw the best line</h3>
+          <p>The computer finds the one straight line that runs <b>closest to all the dots at once</b>, keeping the gaps (dashed) as small as possible.</p>
+        </div>
+        <div class="idea">
+          <svg viewBox="0 0 200 92" aria-hidden="true"><line x1="14" y1="80" x2="190" y2="80" stroke="#b9c3cf"/><line x1="14" y1="8" x2="14" y2="80" stroke="#b9c3cf"/>
+            <line x1="20" y1="77" x2="190" y2="24" stroke="#f47230" stroke-width="3"/>
+            <path d="M130 80 V46.5 H14" fill="none" stroke="#093864" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="130" cy="46.5" r="6" fill="#fff" stroke="#f47230" stroke-width="3"/>
+            <text x="130" y="91" font-size="10" text-anchor="middle" fill="#093864" font-weight="700">new storm</text>
+            <text x="18" y="40" font-size="10" fill="#093864" font-weight="700">runoff?</text></svg>
+          <h3><span>3</span>Read off a prediction</h3>
+          <p>For a new storm, go up from its rainfall to the line, then across: that's the <b>runoff to expect</b>.</p>
+        </div>
+      </div>
+      <div class="worked" id="worked"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Rainfall vs. runoff, storm by storm</h2>
+      <p class="sub">Each dot is one storm. The line is the regression. Hover over a dot for its date and amounts.</p>
+      <div class="controls" id="varChips" role="group" aria-label="Extra variables"><span class="lbl">Rainfall, plus:</span></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="legend"><span><i style="background:var(--series-1)"></i>Measured storm (USGS)</span><span><i class="line" style="background:var(--series-2)"></i>Regression line</span></div>
+      <div class="chart" id="scatterChart"></div>
+      <div class="equation" id="equation" aria-live="polite" style="margin-top:12px"></div>
+      <table class="coef" id="coefTable"></table>
+      <div id="modelNote"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Predict runoff for a storm</h2>
+      <p class="sub">Choose a rainfall amount, or start from a real storm, and the size of the area that drains to your pipe.</p>
+      <div class="presets" id="presets"></div>
+      <div class="predict-grid">
+        <div>
+          <div class="slider"><label for="sRain">Rainfall <output id="oRain"></output></label>
+            <input type="range" id="sRain" min="0.1" max="7" step="0.05" value="1.5">
+            <div class="hint">Storms in the data: 0.10 to 6.74 inches</div></div>
+          <div id="extraSliders"></div>
+          <div class="slider"><label for="sArea">Drainage area <output id="oArea"></output></label>
+            <input type="range" id="sArea" min="1" max="500" step="1" value="51">
+            <div class="hint">Kroncke Drive drains about 51 acres. The model fits similar residential areas best.</div></div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="unit">Predicted runoff</div>
+          <div class="big" id="predDepth">&ndash;</div>
+          <div class="unit">inches over the drainage area</div>
+          <div class="cmp" id="predVolume"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>What &ldquo;best line&rdquo; means: try it yourself</h2>
+      <p class="sub">Linear regression draws the line with the smallest total miss. See if you can find it by hand.</p>
+      <div class="fit-game">
+        <div>
+          <div class="legend"><span><i style="background:var(--series-1)"></i>Storms</span><span><i class="line" style="background:#093864"></i>Your line</span><span><i class="line" style="background:var(--series-2)"></i>Computer's best line</span></div>
+          <div class="chart" id="fitChart"></div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 4px;color:var(--navy);font-size:1.1rem">Can you beat the computer?</h3>
+          <p class="fit-msg" id="fitMsg">Move the two sliders to place your own line through the dots. The grey gaps are your misses.</p>
+          <div class="slider"><label for="gSlope">Steepness <output id="oSlope"></output></label><input type="range" id="gSlope" min="0" max="0.4" step="0.005" value="0.08"></div>
+          <div class="slider"><label for="gStart">Starting height <output id="oStart"></output></label><input type="range" id="gStart" min="-0.3" max="0.3" step="0.005" value="0.15"></div>
+          <div class="score"><div><b id="scoreYou">&ndash;</b><small>your miss score</small></div><div class="best"><b id="scoreBest">&ndash;</b><small>computer's best</small></div></div>
+          <button type="button" class="btn-best" id="btnBest">Show me the best line</button>
+        </div>
+      </div>
+      <p style="font-size:15px;color:var(--ink-2);margin-top:-6px">The <b>miss score</b> adds up every gap, squared, so big misses count a lot more than small ones. Linear regression
+        (&ldquo;least squares&rdquo;) is simply the line with the <b>lowest possible miss score</b>. The computer finds it exactly, in one step, instead of by trial and error.</p>
+    </section>
+
+    <section class="panel">
+      <h2>How I built the model, step by step</h2>
+      <p class="sub">From the raw USGS download to a working prediction, using the real numbers. Click a step or use <i>Next step</i>.</p>
+      <div id="buildSteps"></div>
+      <p style="margin-top:16px"><b>Limits:</b> the line describes this neighborhood as it was in 2001&ndash;2006. A parking lot or a dense new subdivision would send a bigger share of the rain to the pipe.
+        Only a few storms were larger than 4 inches, so predictions for very big storms are the least certain.</p>
+      <details class="tech">
+        <summary>For technical readers</summary>
+        <ul>
+          <li>Ordinary least squares: the coefficients minimize &Sigma;(y &minus; &ycirc;)&sup2;, solved from the normal equations (X<sup>T</sup>X)&middot;b = X<sup>T</sup>y in your browser each time the model changes.</li>
+          <li>R&sup2; = 1 &minus; SS<sub>res</sub>/SS<sub>tot</sub>; the typical error is the root mean square error (RMSE).</li>
+          <li>The slope acts like a volumetric runoff coefficient (the C in the Rational Method Q = C&middot;i&middot;A); &minus;b<sub>0</sub>/b<sub>1</sub> estimates the initial abstraction.</li>
+          <li>Runoff depth = &Sigma;(daily mean discharge, ft&sup3;/s &times; 86,400 s) &divide; catchment area (0.08 mi&sup2;) &times; 12 in/ft. Source: USGS daily values, parameters 00045 and 00060.</li>
+        </ul>
+      </details>
+      <details class="data">
+        <summary>View all 173 storms as a table</summary>
+        <div class="table-scroll"><table class="data" id="dataTable"></table></div>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>Data source</h2>
+      <ul class="sources">
+        <li>U.S. Geological Survey, National Water Information System: <a href="https://waterdata.usgs.gov/monitoring-location/430140089281000/" target="_blank" rel="noopener">Kroncke Drive Storm Sewer at Madison, WI (430140089281000)</a>,
+          daily precipitation (parameter 00045) and discharge (00060), August 2001 to September 2006.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="project-footer">&copy; <span class="yr"></span> Abdullah Ameen &middot; Maps and Math Academy</footer>
+
+  <script src="lib/d3.v5.min.js"></script>
+  <script src="Resume_Map/js/leaflet.js"></script>
+  <script src="js/regression-kit.js"></script>
+  <script src="data/kroncke-storms.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    document.querySelector('.project-footer .yr').textContent = new Date().getFullYear();
+    const K = RegressionKit, tip = K.tooltip();
+    const DATA = STORM_DATA;
+    const EXTRA = {
+      prior: { label: 'Rain in the previous 5 days', short: 'Prior 5-day rain', per: 'each inch of rain in the previous 5 days (wetter soil)' },
+      peak:  { label: 'Wettest single day of the storm', short: 'Wettest day', per: 'each extra inch falling on the storm\'s wettest day (intensity)' }
+    };
+    let extras = [];
+    const scen = { rain: 1.5, prior: +d3.mean(DATA, d => d.prior).toFixed(2), peak: null, area: 51 };
+    let model = null, base = K.ols(DATA, 'runoff', ['rain']);
+    const dateFmt = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+    // ── map ──
+    const map = L.map('siteMap', { scrollWheelZoom: false }).setView([43.0278, -89.4695], 14);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution: 'Esri, HERE, Garmin, OpenStreetMap', maxZoom: 18 }).addTo(map);
+    L.circleMarker([43.02778307, -89.4695244], { radius: 9, color: '#fff', weight: 3, fillColor: '#257de0', fillOpacity: 1 })
+      .bindTooltip('USGS 430140089281000<br>Kroncke Drive storm sewer').addTo(map);
+
+    // ── extra-variable chips ──
+    const chips = document.getElementById('varChips');
+    Object.keys(EXTRA).forEach(k => {
+      const lab = document.createElement('label');
+      lab.className = 'chip';
+      lab.innerHTML = `<input type="checkbox" value="${k}"> ${EXTRA[k].short}`;
+      lab.querySelector('input').addEventListener('change', () => {
+        extras = Object.keys(EXTRA).filter(x => chips.querySelector(`input[value="${x}"]`).checked);
+        refit();
+      });
+      chips.appendChild(lab);
+    });
+
+    // ── presets: real storms from the record ──
+    const big = DATA.slice().sort((a, b) => b.rain - a.rain).slice(0, 3);
+    const presets = [{ name: 'Light shower', rain: 0.3 }, { name: 'Typical summer storm', rain: 1.0 }]
+      .concat(big.map(d => ({ name: `${dateFmt(d.date)} (${d.rain} in)`, rain: d.rain, prior: d.prior, peak: d.peak, measured: d.runoff })));
+    const pbox = document.getElementById('presets');
+    presets.forEach(p => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = p.name;
+      b.addEventListener('click', () => {
+        scen.rain = p.rain; document.getElementById('sRain').value = p.rain;
+        if (p.prior !== undefined) scen.prior = p.prior;
+        scen.peak = p.peak !== undefined ? p.peak : null;
+        scen.measured = p.measured; renderExtraSliders(); predict();
+      });
+      pbox.appendChild(b);
+    });
+
+    function refit() {
+      model = K.ols(DATA, 'runoff', ['rain'].concat(extras));
+      renderSummary(); renderScatter(); renderExtraSliders(); predict(); renderTable();
+    }
+
+    function renderSummary() {
+      const m = model, b0 = m.coef[0], b1 = m.coef[1];
+      const soak = -base.coef[0] / base.coef[1];
+      document.getElementById('tiles').innerHTML =
+        `<div class="tile"><div class="k">How well the line fits (R&sup2;)</div><div class="v">${(m.r2 * 100).toFixed(1)}%</div><div class="n">${extras.length ? `rainfall alone: ${(base.r2 * 100).toFixed(1)}%` : 'of the differences between storms are explained by rainfall'}</div></div>` +
+        `<div class="tile"><div class="k">Rain that becomes runoff</div><div class="v">${(b1 * 100).toFixed(0)}%</div><div class="n">of each extra inch (the slope)</div></div>` +
+        `<div class="tile"><div class="k">Soaks in before runoff starts</div><div class="v">${soak.toFixed(2)} in</div><div class="n">rainfall-only line crosses zero</div></div>` +
+        `<div class="tile"><div class="k">Typical error</div><div class="v">&plusmn;${m.rmse.toFixed(2)} in</div><div class="n">${m.n} storms</div></div>`;
+      const terms = ['rain'].concat(extras).map((k, j) => `${m.coef[j + 1] < 0 ? '−' : '+'} ${Math.abs(m.coef[j + 1]).toFixed(3)} × ${k === 'rain' ? 'Rainfall' : EXTRA[k].short}`).join(' ');
+      document.getElementById('equation').textContent = `Runoff (in) = ${b0.toFixed(3)} ${terms}`;
+      const rows = ['rain'].concat(extras).map((k, j) => {
+        const b = m.coef[j + 1];
+        const what = k === 'rain'
+          ? `Each extra inch of rain adds about <b>${b.toFixed(2)} inch</b> of runoff, so roughly <b>${(b * 100).toFixed(0)}%</b> of the rain reaches the sewer and the rest soaks in or evaporates.`
+          : `Holding rainfall fixed, ${EXTRA[k].per} ${b >= 0 ? 'adds' : 'removes'} about <b>${Math.abs(b).toFixed(3)} inch</b>, a very small effect for this neighborhood.`;
+        return `<tr><td>${k === 'rain' ? 'Rainfall (inches)' : EXTRA[k].label + ' (inches)'}</td><td class="num">${K.signed(b, 3)}</td><td>${what}</td></tr>`;
+      }).join('');
+      document.getElementById('coefTable').innerHTML = `<tr><th>Factor</th><th>Coefficient (b)</th><th>What it means</th></tr>${rows}` +
+        `<tr><td>Intercept (b<sub>0</sub>)</td><td class="num">${K.signed(b0, 3)}</td><td>Below zero because the first rain of a storm wets leaves, lawns and soil before anything runs off.</td></tr>`;
+      document.getElementById('modelNote').innerHTML = extras.length
+        ? `<p class="warn">Adding ${extras.map(k => EXTRA[k].short.toLowerCase()).join(' and ')} moves R&sup2; from ${(base.r2 * 100).toFixed(1)}% to ${(m.r2 * 100).toFixed(1)}%. A tiny gain like this is a reason to keep the simpler model. The line on the chart holds the extra factors at their average.</p>`
+        : '';
+    }
+
+    function renderScatter() {
+      const el = document.getElementById('scatterChart');
+      const f = K.frame(el, 380, { right: 30 });
+      const x = d3.scaleLinear().domain([0, 7]).range([0, f.w]);
+      const y = d3.scaleLinear().domain([0, Math.max(1.8, d3.max(DATA, d => d.runoff) * 1.05)]).range([f.h, 0]).nice();
+      K.axes(f.g, x, y, f.w, f.h, { xLabel: 'Storm rainfall (inches)', yLabel: 'Runoff (inches)', yFormat: d => d.toFixed(1) });
+      // regression line (extra factors held at their averages)
+      const avg = {}; extras.forEach(k => { avg[k] = d3.mean(DATA, d => d[k]); });
+      const lineY = r => Math.max(0, model.predict(Object.assign({ rain: r }, avg)));
+      const xs = d3.range(0, 7.01, 0.05);
+      f.g.append('path').datum(xs).attr('fill', 'none').attr('stroke', 'var(--series-2)').attr('stroke-width', 2)
+        .attr('d', d3.line().x(r => x(r)).y(r => y(lineY(r))));
+      f.g.selectAll('circle.pt').data(DATA).enter().append('circle').attr('class', 'pt')
+        .attr('cx', d => x(d.rain)).attr('cy', d => y(d.runoff)).attr('r', 4.5)
+        .attr('fill', 'var(--series-1)').attr('fill-opacity', 0.85).attr('stroke', '#fff').attr('stroke-width', 1.5)
+        .on('mousemove', function (d) {
+          d3.select(this).attr('r', 7);
+          const pred = model.predict(d);
+          tip.show(`<b>${dateFmt(d.date)}</b><br>Rainfall: ${d.rain.toFixed(2)} in<br><span class="sw" style="background:var(--series-1)"></span>Measured runoff: ${d.runoff.toFixed(2)} in (${(d.runoff / d.rain * 100).toFixed(0)}%)<br><span class="sw" style="background:var(--series-2)"></span>Model: ${Math.max(0, pred).toFixed(2)} in`, d3.event);
+        })
+        .on('mouseleave', function () { d3.select(this).attr('r', 4.5); tip.hide(); });
+      f.g.append('text').attr('class', 'rk-direct').attr('x', x(6.85)).attr('y', y(lineY(6.85)) - 10).attr('text-anchor', 'end').text('Regression line');
+      // the current prediction, shown on the line
+      f.g.append('circle').attr('id', 'predDot').attr('r', 7).attr('fill', '#fff').attr('stroke', 'var(--series-2)').attr('stroke-width', 3);
+      renderScatter.place = () => {
+        const p = Math.max(0, model.predict(Object.assign({}, avg, extrasFromScen(), { rain: scen.rain })));
+        d3.select('#predDot').attr('cx', x(scen.rain)).attr('cy', y(p));
+      };
+    }
+    function extrasFromScen() { const o = {}; extras.forEach(k => { o[k] = scen[k] !== null && scen[k] !== undefined ? scen[k] : d3.mean(DATA, d => d[k]); }); return o; }
+
+    function renderExtraSliders() {
+      const box = document.getElementById('extraSliders');
+      box.innerHTML = '';
+      extras.forEach(k => {
+        if (k === 'peak' && (scen.peak === null || scen.peak > scen.rain)) scen.peak = +Math.min(scen.rain, scen.rain * 0.75).toFixed(2);
+        const max = k === 'peak' ? 7 : 3;
+        const d = document.createElement('div'); d.className = 'slider';
+        d.innerHTML = `<label for="s_${k}">${EXTRA[k].label} <output id="o_${k}"></output></label><input type="range" id="s_${k}" min="0" max="${max}" step="0.05" value="${scen[k]}">`;
+        d.querySelector('input').addEventListener('input', e => { scen[k] = +e.target.value; scen.measured = undefined; predict(); });
+        box.appendChild(d);
+      });
+    }
+
+    function predict() {
+      const area = scen.area = +document.getElementById('sArea').value;
+      if (extras.includes('peak') && scen.peak > scen.rain) { scen.peak = scen.rain; const s = document.getElementById('s_peak'); if (s) s.value = scen.peak; }
+      document.getElementById('oRain').textContent = scen.rain.toFixed(2) + ' in';
+      document.getElementById('oArea').textContent = K.fmt(area) + ' acres';
+      extras.forEach(k => { const o = document.getElementById('o_' + k); if (o) o.textContent = (+scen[k]).toFixed(2) + ' in'; });
+      const depth = Math.max(0, model.predict(Object.assign({ rain: scen.rain }, extrasFromScen())));
+      const ft3 = depth / 12 * area * 43560, gal = ft3 * 7.48052;
+      document.getElementById('predDepth').textContent = depth.toFixed(2) + '"';
+      document.getElementById('predVolume').innerHTML =
+        `${(depth / scen.rain * 100).toFixed(0)}% of the rain &middot; ${K.fmt(ft3)} ft&sup3; &middot; about <b>${K.fmt(gal)}</b> gallons` +
+        (scen.measured !== undefined ? `<br>Measured for this storm: ${scen.measured.toFixed(2)}"` : '') +
+        (scen.rain > 4.5 ? '<br>&#9888; Few storms this large were measured, so treat this as a rough estimate.' : '');
+      if (renderScatter.place) renderScatter.place();
+    }
+    document.getElementById('sRain').addEventListener('input', e => { scen.rain = +e.target.value; scen.measured = undefined; predict(); });
+    document.getElementById('sArea').addEventListener('input', predict);
+
+    function renderTable() {
+      document.getElementById('dataTable').innerHTML = '<tr><th>Storm start</th><th>Rainfall (in)</th><th>Runoff (in)</th><th>Runoff share</th><th>Prior 5-day rain (in)</th><th>Wettest day (in)</th><th>Model (in)</th></tr>' +
+        DATA.map((d, i) => `<tr><td>${d.date}</td><td>${d.rain.toFixed(2)}</td><td>${d.runoff.toFixed(3)}</td><td>${(d.runoff / d.rain * 100).toFixed(0)}%</td><td>${d.prior.toFixed(2)}</td><td>${d.peak.toFixed(2)}</td><td>${Math.max(0, model.yhat[i]).toFixed(3)}</td></tr>`).join('');
+    }
+
+    // ── worked example (rainfall-only line) ──
+    (function () {
+      const a = base.coef[1], c = base.coef[0], r = 1.0, out = a * r + c;
+      const gal = out / 12 * 51 * 43560 * 7.48052;
+      document.getElementById('worked').innerHTML =
+        `<h3>Example: a 1-inch summer storm on this neighborhood</h3>` +
+        `<table><tr><td>Rain that fell</td><td class="num">1.00 in</td></tr>` +
+        `<tr><td>&times; share that runs off (the line's steepness)</td><td class="num">&times; ${a.toFixed(3)}</td></tr>` +
+        `<tr><td>&minus; first rain soaked up by leaves and soil</td><td class="num">&minus; ${Math.abs(c).toFixed(3)} in</td></tr>` +
+        `<tr class="total"><td>Runoff reaching the pipe</td><td class="num">${out.toFixed(2)} in</td></tr></table>` +
+        `<p>That's about <b>${(out / r * 100).toFixed(0)}%</b> of the rain, or roughly <b>${K.fmt(Math.round(gal / 1000) * 1000)} gallons</b> from 51 acres. The other ${(r - out).toFixed(2)} inch soaked into lawns and soil or evaporated.</p>`;
+    })();
+
+    // ── fit-the-line game ──
+    const fit = { slope: 0.08, start: 0.15 };
+    const sse = (a, c) => d3.sum(DATA, d => Math.pow(d.runoff - (c + a * d.rain), 2));
+    const bestSSE = sse(base.coef[1], base.coef[0]);
+    function renderFit() {
+      const el = document.getElementById('fitChart');
+      const f = K.frame(el, 300, { right: 16 });
+      const x = d3.scaleLinear().domain([0, 7]).range([0, f.w]);
+      const y = d3.scaleLinear().domain([-0.2, 2]).range([f.h, 0]);
+      K.axes(f.g, x, y, f.w, f.h, { xLabel: 'Rainfall (inches)', yLabel: 'Runoff (inches)', yFormat: d => d.toFixed(1), yTicks: 5 });
+      f.g.append('line').attr('x1', 0).attr('x2', f.w).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', '#b9c3cf');
+      renderFit.gaps = f.g.append('g').attr('stroke', '#9aa6b5').attr('stroke-width', 1.2).selectAll('line').data(DATA).enter().append('line')
+        .attr('x1', d => x(d.rain)).attr('x2', d => x(d.rain));
+      renderFit.best = f.g.append('line').attr('stroke', 'var(--series-2)').attr('stroke-width', 2.5).style('display', 'none')
+        .attr('x1', x(0)).attr('x2', x(7)).attr('y1', y(base.coef[0])).attr('y2', y(base.coef[0] + base.coef[1] * 7));
+      renderFit.mine = f.g.append('line').attr('stroke', '#093864').attr('stroke-width', 2.5).attr('x1', x(0)).attr('x2', x(7));
+      f.g.selectAll('circle').data(DATA).enter().append('circle').attr('cx', d => x(d.rain)).attr('cy', d => y(d.runoff)).attr('r', 4)
+        .attr('fill', 'var(--series-1)').attr('stroke', '#fff').attr('stroke-width', 1.2);
+      renderFit.y = y;
+      updateFit();
+    }
+    function updateFit() {
+      const y = renderFit.y, a = fit.slope, c = fit.start, s = sse(a, c);
+      renderFit.mine.attr('y1', y(c)).attr('y2', y(c + a * 7));
+      renderFit.gaps.attr('y1', d => y(d.runoff)).attr('y2', d => y(c + a * d.rain));
+      document.getElementById('oSlope').textContent = a.toFixed(3);
+      document.getElementById('oStart').textContent = (c >= 0 ? '+' : '') + c.toFixed(3) + ' in';
+      document.getElementById('scoreYou').textContent = s.toFixed(2);
+      document.getElementById('scoreBest').textContent = bestSSE.toFixed(2);
+      const ratio = s / bestSSE;
+      document.getElementById('fitMsg').innerHTML = ratio < 1.03
+        ? '&#127881; <b>You found it!</b> That\'s as good as it gets: no straight line has a lower miss score.'
+        : ratio < 1.5 ? `Close! Your misses add up to <b>${ratio.toFixed(1)}&times;</b> the best possible. Keep nudging.`
+        : `Your misses add up to <b>${ratio.toFixed(1)}&times;</b> the best possible. Try making the line follow the dots.`;
+    }
+    ['gSlope', 'gStart'].forEach(id => document.getElementById(id).addEventListener('input', () => {
+      fit.slope = +document.getElementById('gSlope').value; fit.start = +document.getElementById('gStart').value; updateFit();
+    }));
+    document.getElementById('btnBest').addEventListener('click', () => {
+      renderFit.best.style('display', null);
+      fit.slope = +base.coef[1].toFixed(3); fit.start = +base.coef[0].toFixed(3);
+      document.getElementById('gSlope').value = fit.slope; document.getElementById('gStart').value = fit.start; updateFit();
+    });
+
+    // ── step-by-step: how the model was built (rainfall-only model, real numbers) ──
+    (function () {
+      const n = DATA.length, xs = DATA.map(d => d.rain), ys = DATA.map(d => d.runoff);
+      const xbar = d3.mean(xs), ybar = d3.mean(ys);
+      const Sxy = d3.sum(DATA, d => (d.rain - xbar) * (d.runoff - ybar)), Sxx = d3.sum(DATA, d => Math.pow(d.rain - xbar, 2));
+      const b1 = Sxy / Sxx, b0 = ybar - b1 * xbar;
+      const SStot = d3.sum(ys, y => Math.pow(y - ybar, 2)), SSres = d3.sum(DATA, d => Math.pow(d.runoff - (b0 + b1 * d.rain), 2));
+      const r = K.corr(xs, ys), f3 = v => v.toFixed(3), f4 = v => v.toFixed(4);
+      const ex = DATA.find(d => d.date === '2001-08-24');
+      const exPred = b0 + b1 * ex.rain;
+      K.stepper(document.getElementById('buildSteps'), [
+        { title: 'Gather the data', html: () =>
+          `<p>I downloaded the daily records for <b>USGS site 430140089281000</b> (Kroncke Drive Storm Sewer, Madison) from the
+           <a href="https://waterdata.usgs.gov/monitoring-location/430140089281000/" target="_blank" rel="noopener">National Water Information System</a>.
+           Two things were measured side by side every day from August 2001 to September 2006 (1,867 days). Here is what a few raw days look like:</p>
+           <div class="table-x"><table><tr><th>Date</th><th>Rain (inches)</th><th>Water flowing in the pipe (ft&sup3;/s)</th></tr>
+           <tr><td>Aug 23, 2001</td><td>0.00</td><td>0.00</td></tr><tr><td>Aug 24, 2001</td><td>0.16</td><td>0.00</td></tr>
+           <tr><td>Aug 25, 2001</td><td>1.64</td><td>0.85</td></tr><tr><td>Aug 26, 2001</td><td>0.00</td><td>0.00</td></tr></table></div>
+           <p class="take">Problem: rain is in <b>inches</b> but pipe flow is in <b>cubic feet per second</b>, and the data is by day, not by storm. Step 2 fixes both.</p>` },
+        { title: 'Clean & prepare', html: () =>
+          `<ul><li><b>Group days into storms.</b> Rainy days in a row are one storm. Aug 24 + Aug 25 = one storm with 0.16 + 1.64 = <b>1.80 in</b> of rain.
+             The day after the rain is also counted, while the pipe drains.</li>
+           <li><b>Turn pipe flow into inches</b>, so it can be compared with rain:</li></ul>
+           <div class="calc">0.85 ft&sup3;/s &times; 86,400 seconds in a day = <b>73,440 ft&sup3;</b> of water <span class="c">(about 549,000 gallons)</span><br>
+             Drainage area: 0.08 mi&sup2; &asymp; 51 acres = <b>2,230,272 ft&sup2;</b><br>
+             73,440 ft&sup3; &divide; 2,230,272 ft&sup2; = 0.0329 ft &times; 12 = <b>${ex.runoff.toFixed(3)} in</b> of runoff</div>
+           <ul><li><b>Keep fair comparisons.</b> Only storms of at least 0.10 in, from April to November (snowmelt follows its own schedule). That leaves <b>${n} storms</b>.</li></ul>
+           <p class="take">Result for this storm: <b>1.80 in of rain &rarr; ${ex.runoff.toFixed(3)} in of runoff</b> (${(ex.runoff / ex.rain * 100).toFixed(0)}% of the rain reached the pipe).</p>` },
+        { title: 'Organize the table', html: () =>
+          `<p>Every storm becomes one row with two numbers. The one we know ahead of time is the <b>input (x)</b>, rainfall. The one we want to predict is the <b>output (y)</b>, runoff.</p>
+           <div class="table-x"><table><tr><th>Storm</th><th>x = Rainfall (in)</th><th>y = Runoff (in)</th></tr>
+           ${DATA.slice(0, 6).map(d => `<tr><td>${dateFmt(d.date)}</td><td>${d.rain.toFixed(2)}</td><td>${d.runoff.toFixed(3)}</td></tr>`).join('')}
+           <tr><td colspan="3" style="text-align:center;color:var(--ink-2)">&hellip; ${n - 6} more storms (see the full table below)</td></tr></table></div>` },
+        { title: 'Plot & look', html: () =>
+          `<p>Before calculating anything, plot the rows as dots (the <i>Rainfall vs. runoff</i> chart above). Ask: do the dots follow a <b>straight-ish band</b>? Here they do:
+           bigger storms give more runoff, at a fairly steady rate. So a straight line is a sensible model.</p>
+           <p>The <b>correlation</b> measures how close the dots are to a straight line, from 0 (no pattern) to 1 (perfectly straight):</p>
+           <div class="calc">correlation r = <b>${r.toFixed(2)}</b> <span class="c">&rarr; a strong straight-line pattern</span></div>` },
+        { title: 'Find the least-squares line', html: () =>
+          `<p>The best line is <b>y = b<sub>0</sub> + b<sub>1</sub>&middot;x</b>. Least squares gives two short formulas for the steepness (b<sub>1</sub>) and the starting point (b<sub>0</sub>):</p>
+           <div class="calc"><span class="c">a) Averages of the ${n} storms:</span><br>
+             x&#772; = average rainfall = ${f3(xbar)} in &nbsp;&nbsp; y&#772; = average runoff = ${f3(ybar)} in<br>
+             <span class="c">b) For every storm, how far it is from the averages; multiply and add up:</span><br>
+             S<sub>xy</sub> = &Sigma;(x &minus; x&#772;)(y &minus; y&#772;) = ${f4(Sxy)} &nbsp;&nbsp; S<sub>xx</sub> = &Sigma;(x &minus; x&#772;)&sup2; = ${f4(Sxx)}<br>
+             <span class="c">c) Steepness:</span> b<sub>1</sub> = S<sub>xy</sub> &divide; S<sub>xx</sub> = ${f4(Sxy)} &divide; ${f4(Sxx)} = <b>${f3(b1)}</b><br>
+             <span class="c">d) Starting point:</span> b<sub>0</sub> = y&#772; &minus; b<sub>1</sub>&middot;x&#772; = ${f3(ybar)} &minus; ${f3(b1)} &times; ${f3(xbar)} = <b>${f3(b0)}</b></div>
+           <p class="take">The model: <b>Runoff = ${f3(b1)} &times; Rainfall &minus; ${f3(Math.abs(b0))}</b>. These formulas land exactly on the lowest miss score from the game above
+             (${SSres.toFixed(2)}).</p>` },
+        { title: 'Check the fit', html: () =>
+          `<p>How much better is the line than just guessing the average runoff every time?</p>
+           <div class="calc"><span class="c">Total spread of runoff around its average:</span> SS<sub>total</sub> = &Sigma;(y &minus; y&#772;)&sup2; = ${SStot.toFixed(2)}<br>
+             <span class="c">Misses left after using the line:</span> SS<sub>misses</sub> = &Sigma;(y &minus; predicted)&sup2; = ${SSres.toFixed(2)}<br>
+             <span class="c">Fit score:</span> R&sup2; = 1 &minus; ${SSres.toFixed(2)} &divide; ${SStot.toFixed(2)} = <b>${((1 - SSres / SStot) * 100).toFixed(1)}%</b><br>
+             <span class="c">Typical miss:</span> &radic;(${SSres.toFixed(2)} &divide; (${n} &minus; 2)) = <b>&plusmn;${Math.sqrt(SSres / (n - 2)).toFixed(3)} in</b></div>
+           <p>So rainfall explains about <b>${((1 - SSres / SStot) * 100).toFixed(0)}%</b> of the differences between storms. I also tried adding <i>prior 5-day rain</i> and <i>wettest day</i>
+             (the chips above the chart): they raise R&sup2; by less than one point, so the simpler model wins.</p>` },
+        { title: 'Predict', html: () =>
+          `<p>Now use the equation. Check it on the storm from step 2:</p>
+           <div class="calc">Runoff = ${f3(b1)} &times; 1.80 &minus; ${f3(Math.abs(b0))} = <b>${exPred.toFixed(3)} in</b> <span class="c">(measured: ${ex.runoff.toFixed(3)} in, a miss of ${Math.abs(ex.runoff - exPred).toFixed(3)} in)</span></div>
+           <p>For a new storm, plug in its rainfall. To get a <b>volume</b>, multiply the runoff depth by the drainage area:</p>
+           <div class="calc">volume (ft&sup3;) = runoff (in) &divide; 12 &times; area (acres) &times; 43,560 ft&sup2;/acre &nbsp;&nbsp; <span class="c">gallons = ft&sup3; &times; 7.48</span></div>
+           <p class="take">Try it in <b>Predict runoff for a storm</b> above: pick a rainfall and an area, and the page does this calculation for you.</p>` }
+      ]);
+    })();
+
+    refit();
+    renderFit();
+    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { renderScatter(); predict(); const shown = renderFit.best && renderFit.best.style('display') !== 'none'; renderFit(); if (shown) renderFit.best.style('display', null); }, 150); });
+  })();
+  </script>
+</body>
+</html>
