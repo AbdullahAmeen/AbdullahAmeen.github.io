@@ -1,81 +1,93 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-
-
-  <head>
-    <meta charset="utf-8">
-    <title>Traffic Fatalities in Wisconsin by County - 2016</title>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic Fatalities in Wisconsin by County, 2016 | Abdullah Ameen</title>
   <link rel="canonical" href="https://mapsandmathacademy.com/trafficfatalities.html" />
-  <meta name="description" content="A proportional symbol map of traffic fatalities in Wisconsin counties, 2016." />
+  <meta name="description" content="A classic proportional symbol map of traffic fatalities in Wisconsin counties in 2016, with deaths per 100,000 residents." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Maps and Math Academy" />
   <meta property="og:url" content="https://mapsandmathacademy.com/trafficfatalities.html" />
   <meta property="og:title" content="Traffic Fatalities in Wisconsin by County" />
-  <meta property="og:description" content="A proportional symbol map of traffic fatalities in Wisconsin counties, 2016." />
+  <meta property="og:description" content="A classic proportional symbol map of traffic fatalities in Wisconsin counties in 2016, with deaths per 100,000 residents." />
   <meta property="og:image" content="https://mapsandmathacademy.com/contents/og/trafficfatalities.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="keywords" content="maps, cartography, math"/>
-    <!--bootstrap and my personal stylesheets-->
-
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
-
-    <style>
-    body{
-      background: 	#f9f5ec;
-      height: auto;
-    }
-    </style>
-
-      <link rel="stylesheet" href="css/project-page.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-    <script src="js/analytics.js" defer></script>
+  <link rel="stylesheet" href="css/project-page.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <script src="js/analytics.js" defer></script>
+  <style>
+    body { margin: 0; background: #efe6d0; color: #2b2118; font-family: Georgia, "Times New Roman", serif; line-height: 1.6; }
+    .page { max-width: 1040px; margin: 0 auto; padding: 48px 20px 30px; }
+    h1 { text-align: center; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; font-size: clamp(1.7rem, 5vw, 2.6rem); margin: 0; }
+    .sub { text-align: center; font-style: italic; color: #6b5b49; margin: 6px 0 18px; font-size: 1.1rem; }
+    .rule { width: 260px; height: 1px; background: #2b2118; margin: 0 auto 22px; position: relative; }
+    .rule::after { content: ''; position: absolute; left: 50%; top: -4px; width: 9px; height: 9px; margin-left: -4px; border-radius: 50%; background: #6e1414; }
+    .project-facts { margin-bottom: 26px; }
+    .map { background: #f6f0e1; border: 1px solid #2b2118; padding: 10px; box-shadow: 0 10px 30px rgba(43, 33, 24, .18); }
+    .map img { display: block; width: 100%; height: auto; }
+    .map-links { text-align: center; font-size: 15px; margin: 10px 0 28px; }
+    a { color: #6e1414; }
+    .notes { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 820px) { .notes { grid-template-columns: 1fr 1fr; } }
+    .note { background: #f6f0e1; border: 1px solid #cdbd9c; border-top: 4px solid #6e1414; padding: 16px 20px; }
+    .note h2 { font-weight: 400; letter-spacing: .06em; text-transform: uppercase; font-size: 1.05rem; margin: 0 0 8px; text-align: left; color: #2b2118; }
+    .note p, .note li { font-size: 16px; margin: 0 0 8px; }
+    .note ul { padding-left: 20px; margin: 0; }
+    details { margin-top: 22px; background: #f6f0e1; border: 1px solid #cdbd9c; padding: 12px 18px; }
+    details summary { cursor: pointer; letter-spacing: .04em; }
+    details img { width: 100%; height: auto; margin-top: 12px; border: 1px solid #cdbd9c; }
+    .project-footer { color: #6b5b49; }
+  </style>
 </head>
+<body>
+  <div class="page">
+    <h1>Traffic Fatalities in Wisconsin</h1>
+    <p class="sub">Deaths by county in 2016, and the risk for each county&rsquo;s residents</p>
+    <div class="rule"></div>
+    <div class="project-facts"><div><b>Tools:</b>ArcGIS &amp; Illustrator (2017 original); D3.js (2026 redraw)</div><div><b>Data:</b>WisDOT crash records (2016), U.S. Census</div><div><b>Map type:</b>Proportional symbols + choropleth</div><div><b>Created by:</b>Abdullah Ameen</div></div>
 
-
-  <body>
-
-<br><br><br>
-
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-12">
-        <div class="Eauclair">
-          <h1 style="text-align:center;"><b>Traffic Fatalities in Wisconsin by County - 2016</b></h1>
-<div class="project-facts"><div><b>Tools:</b>ArcGIS, Adobe Illustrator</div><div><b>Data:</b>WisDOT crash records (2016)</div><div><b>Year:</b>2020</div><div><b>Created by:</b>Abdullah Ameen</div></div>
-          <br>
-          <p>
-            The proportional symbol map below represents the traffic fatalities in Wisconsin by county in 2016.
-            Proportional symbol maps are used to show relative differences in quantities among the features or an attribute field of a spatial dataset. <br>
-            For more detail on proportional symbol maps, please <a href="https://doc.arcgis.com/en/insights/create/proportional-symbol-maps.htm" target="_blank">click here</a>.<br><br>
-            Data source: <a href="https://wisconsindot.gov/Pages/about-wisdot/newsroom/statistics/countyfatality.aspx" target="_blank">WisDOT Crash Records database</a>
-          </p>
-        </div>
-
-      </div>
-    </div><br>
-
-      <div class="row">
-        <div class="col-lg-12">
-        <div class="thumbnail">
-          <a href="contents/Proportional Symbole Map.pdf">
-             <img src="contents/web/Proportional-Symbole-Map_Trafic-Fatality.webp" alt="Proportional symbol map of traffic fatalities in Wisconsin by county, 2016" style="width:100%;">
-         </a>
-        </div>
-
-
+    <div class="map">
+      <a href="contents/Traffic-Fatalities-Wisconsin-2016.pdf" target="_blank" rel="noopener">
+        <img src="contents/web/Traffic-Fatalities-Wisconsin-2016.webp" width="1800" height="2300"
+          alt="Map of traffic fatalities in Wisconsin by county in 2016. Circles show deaths per county, led by Milwaukee with 73; county shading shows deaths per 100,000 residents, highest in Iron and Vilas counties at about 52.">
+      </a>
     </div>
-  </div> <br>
-  <footer class="project-footer">&copy; <span class="yr"></span> Abdullah Ameen &middot; Maps and Math Academy</footer>
-<script>document.querySelector('.project-footer .yr').textContent = new Date().getFullYear();</script> <br>
-</div><br>
+    <p class="map-links">Open the full-resolution map: <a href="contents/Traffic-Fatalities-Wisconsin-2016.pdf" target="_blank" rel="noopener">print-quality PDF</a></p>
 
+    <div class="notes">
+      <div class="note">
+        <h2>What the map shows</h2>
+        <p>Wisconsin recorded <b>588 traffic deaths</b> in 2016 (WisDOT&rsquo;s preliminary count), about <b>10.2 per 100,000 residents</b>.</p>
+        <ul>
+          <li><b>Milwaukee County</b> had the most deaths, 73, but with nearly a million residents its rate, 7.7 per 100,000, was below the state&rsquo;s.</li>
+          <li><b>Iron and Vilas counties</b> in the north had the highest risk, about 52 per 100,000, five times the state rate.</li>
+          <li>Florence, Menominee, Rusk and Trempealeau counties had no traffic deaths that year.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h2>How to read it</h2>
+        <p>The map combines two classic techniques. <b>Proportional circles</b> show the number of deaths in each county; a circle&rsquo;s area grows with the count.
+          The <b>county shading</b> shows deaths per 100,000 residents, which puts small rural counties and large urban ones on equal footing.</p>
+        <p>Rates come from a single year, so counties with few residents can swing widely from year to year. More on proportional symbol maps
+          <a href="https://doc.arcgis.com/en/insights/create/proportional-symbol-maps.htm" target="_blank" rel="noopener">here</a>.</p>
+      </div>
+    </div>
 
+    <details>
+      <summary>View my original 2017 map</summary>
+      <a href="contents/Proportional%20Symbole%20Map.pdf" target="_blank" rel="noopener"><img src="contents/web/Proportional-Symbole-Map_Trafic-Fatality.webp" alt="Original 2017 proportional symbol map of traffic fatalities in Wisconsin" loading="lazy"></a>
+    </details>
 
+    <p style="font-size:14.5px;color:#6b5b49;margin-top:22px">Data: fatalities by county from the
+      <a href="https://wisconsindot.gov/Pages/about-wisdot/newsroom/statistics/countyfatality.aspx" target="_blank" rel="noopener">WisDOT&ndash;DMV crash records database</a>;
+      population from U.S. Census Bureau county estimates for July 2016; boundaries from U.S. Census cartographic boundary files.
+      Originally mapped December 2017, redrawn December 2026.</p>
 
-
-  </body>
+    <footer class="project-footer">&copy; <span class="yr"></span> Abdullah Ameen &middot; Maps and Math Academy</footer>
+  </div>
+  <script>document.querySelector('.project-footer .yr').textContent = new Date().getFullYear();</script>
+</body>
 </html>

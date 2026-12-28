@@ -1,82 +1,325 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-
-
-  <head>
-    <meta charset="utf-8">
-    <title>Educational Attainment by County - Bivariate Choropleth Map</title>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Educational Attainment by County, Ages 18&ndash;24 | Abdullah Ameen</title>
   <link rel="canonical" href="https://mapsandmathacademy.com/BivariateChoroplethMap.html" />
-  <meta name="description" content="A bivariate choropleth map of educational attainment across U.S. counties." />
+  <meta name="description" content="An interactive bivariate map of educational attainment for 18- to 24-year-olds in every U.S. county, 2012-2016 and 2019-2023." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Maps and Math Academy" />
   <meta property="og:url" content="https://mapsandmathacademy.com/BivariateChoroplethMap.html" />
   <meta property="og:title" content="Educational Attainment by County" />
-  <meta property="og:description" content="A bivariate choropleth map of educational attainment across U.S. counties." />
+  <meta property="og:description" content="An interactive bivariate map of educational attainment for 18- to 24-year-olds in every U.S. county, 2012-2016 and 2019-2023." />
   <meta property="og:image" content="https://mapsandmathacademy.com/contents/og/BivariateChoroplethMap.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="keywords" content="maps, cartography, math"/>
-    <!--bootstrap and my personal stylesheets-->
-
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
-
-    <style>
-    body{
-      background: 	#f9f5ec;
-      height: auto;
-    }
-    </style>
-
-      <link rel="stylesheet" href="css/project-page.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-    <script src="js/analytics.js" defer></script>
+  <link rel="stylesheet" href="css/project-page.css">
+  <link rel="stylesheet" href="css/regression.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <script src="js/analytics.js" defer></script>
+  <style>
+    .rg-head { background: linear-gradient(160deg, #1f4e5c 0%, #2a5a5b 45%, #10282e 100%); }
+    .rg-head .lede { color: #d4e7e2; }
+    .dates { margin-top: 10px; font-size: 14.5px; color: #cfe3de; }
+    .dates b { color: #fff; }
+    .bar-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 12px; }
+    .seg { display: inline-flex; border: 1.5px solid #2a5a5b; border-radius: 8px; overflow: hidden; }
+    .seg button { font: inherit; font-size: 15px; font-weight: 700; padding: 7px 14px; border: none; background: #fff; color: #2a5a5b; cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: #2a5a5b; color: #fff; }
+    .bar-controls select, .bar-controls input { font: inherit; font-size: 15px; padding: 7px 10px; border: 1.5px solid #b9c9c6; border-radius: 8px; background: #fff; }
+    .bar-controls input { min-width: 220px; }
+    .bar-controls .lbl { font-weight: 700; color: var(--navy); font-size: 14.5px; }
+    .map-wrap { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    @media (min-width: 980px) { .map-wrap { grid-template-columns: 1fr 300px; } }
+    #map { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfc; touch-action: pan-y; }
+    #map svg { display: block; width: 100%; height: auto; }
+    .county { stroke: #fff; stroke-width: .35; vector-effect: non-scaling-stroke; transition: opacity .15s; }
+    .county.dim { opacity: .14; }
+    .county.sel { stroke: #111; stroke-width: 2.2; }
+    .nodata { fill: url(#hatch); }
+    .state-line { fill: none; stroke: #fff; stroke-width: 1.1; vector-effect: non-scaling-stroke; pointer-events: none; }
+    .side .card-b { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 14px; background: #fff; }
+    .side h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--navy); }
+    .info .name { font-size: 1.25rem; font-weight: 800; color: #10282e; line-height: 1.2; }
+    .info .st { color: var(--ink-2); font-size: 14px; margin-bottom: 8px; }
+    .info table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .info td { padding: 4px 0; border-bottom: 1px solid #eef2f1; }
+    .info td.num { text-align: right; font-weight: 700; font-family: Consolas, monospace; }
+    .info .note { font-size: 13px; color: #9a5b00; margin: 6px 0 0; }
+    .info .hint { font-size: 14px; color: var(--ink-2); margin: 0; }
+    /* 3x3 legend */
+    .bilegend { display: grid; grid-template-columns: 28px auto; gap: 4px; align-items: center; }
+    .bilegend .ylab { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12.5px; font-weight: 700; color: #2a5a5b; text-align: center; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 58px) auto; grid-auto-rows: 34px; gap: 3px; }
+    .cell { border-radius: 4px; cursor: pointer; border: 2px solid transparent; position: relative; }
+    .cell:hover, .cell.on { border-color: #111; }
+    .cell span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: rgba(0,0,0,.55); }
+    .rowlab { font-size: 12px; color: var(--ink-2); padding-left: 6px; align-self: center; white-space: nowrap; }
+    .collab { display: grid; grid-template-columns: repeat(3, 58px); white-space: nowrap; gap: 3px; margin-left: 32px; font-size: 12px; color: var(--ink-2); text-align: center; }
+    .xlab { margin: 4px 0 0 32px; font-size: 12.5px; font-weight: 700; color: #2a5a5b; }
+    .legend-note { font-size: 12.5px; color: var(--ink-2); margin: 8px 0 0; }
+    .tip { position: fixed; z-index: 1000; display: none; pointer-events: none; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 13.5px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+    .chg-up { color: #1a7a3a; } .chg-down { color: #b23b1e; }
+    details.orig img { width: 100%; border-radius: 8px; margin-top: 10px; }
+  </style>
 </head>
+<body>
 
+  <header class="rg-head">
+    <h1>Educational Attainment by County, Ages 18&ndash;24</h1>
+    <p class="lede">Two measures in one map: the share of young adults with <b>some college or an associate degree</b>, and the share
+      with a <b>bachelor&rsquo;s degree or higher</b>, for every U.S. county. Compare 2012&ndash;2016 with 2019&ndash;2023.</p>
+    <div class="project-facts"><div><b>Tools:</b>ArcGIS, Illustrator, D3.js</div><div><b>Data:</b>U.S. Census Bureau, ACS 5-year (S1501)</div><div><b>Type:</b>Bivariate choropleth</div><div><b>Created by:</b>Abdullah Ameen</div></div>
+    <div class="dates">Originally made: <b>December 2017</b> &middot; Updated: <b>December 28, 2026</b></div>
+  </header>
 
-  <body>
+  <main class="wrap">
 
-<br><br><br>
-
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-12">
-        <div class="Eauclair">
-          <h1 style="text-align:center;"><b>Educational Attainment by County</b></h1><h4 style="font-size: 24px;"><b>Ages 18&ndash;24, 2012&ndash;2016 Five-Year Estimate</b></h4>
-<div class="project-facts"><div><b>Tools:</b>ArcGIS, Adobe Illustrator</div><div><b>Data:</b>U.S. Census ACS 2012&ndash;2016 (5-year)</div><div><b>Year:</b>2020</div><div><b>Created by:</b>Abdullah Ameen</div></div>
-          <br>
-          <p>
-            <b>Bivariate Choropleth Map</b><br>
-            Bivariate choropleth maps present two numerical variables in a single map. These maps allow us to show relatively how much of 
-            variable 1 and variable 2 exist in each enumeration unit. <p></p>
-
-            More details about bivariate choropleth maps <a href="https://www.joshuastevens.net/cartography/make-a-bivariate-choropleth-map/" target="_blank">here</a>.<br><br>
-
-            The bivariate choropleth map below presents educational attainment from 2012-2016 for all counties in the United States.
-            It only presents the percent of young adults age (18-24) years who have some <b>College or Associate</b> degree or a <b>Bachelor's</b> degree <b>or Higher</b>.
-            For a more detailed and clearer version of this map click <a href="contents/Educational Attainment By County.pdf" target="_blank">here.</a>
-          </p><br>
-        </div>
-
+    <section class="panel">
+      <div class="bar-controls">
+        <span class="lbl">Period</span>
+        <span class="seg" role="group" aria-label="Period">
+          <button type="button" data-y="2016" aria-pressed="false">2012&ndash;2016</button>
+          <button type="button" data-y="2023" aria-pressed="true">2019&ndash;2023</button>
+        </span>
+        <span class="lbl">State</span>
+        <select id="state" aria-label="Zoom to a state"><option value="">All states</option></select>
+        <input id="find" list="countyList" placeholder="Find a county, e.g. Dane, WI" aria-label="Find a county">
+        <datalist id="countyList"></datalist>
       </div>
-    </div><br>
-
-    <div class="row">
-        <div class="col-lg-12">
-          <div class="thumbnail">
-              <img src="contents/web/Educational-Attainment-By-County_Full_Image.webp" alt="Bivariate choropleth map of educational attainment by U.S. county" style="width:100%;">
+      <div class="map-wrap">
+        <div id="map" role="img" aria-label="Bivariate map of U.S. counties"></div>
+        <aside class="side">
+          <div class="card-b info" id="info" aria-live="polite">
+            <p class="hint">Hover or tap a county to see its numbers. Pick a square in the legend to show only those counties.</p>
           </div>
-        </div>
-    </div><br>
-    <footer class="project-footer">&copy; <span class="yr"></span> Abdullah Ameen &middot; Maps and Math Academy</footer>
-<script>document.querySelector('.project-footer .yr').textContent = new Date().getFullYear();</script> <br>
-</div><br>
+          <div class="card-b">
+            <h3>How to read the colors</h3>
+            <div class="bilegend">
+              <div class="ylab">Some college or associate degree</div>
+              <div class="grid3" id="grid3"></div>
+            </div>
+            <div class="collab"><span>Low</span><span>Mid</span><span>High</span></div>
+            <div class="xlab">Bachelor&rsquo;s degree or higher &rarr;</div>
+            <p class="legend-note" id="breaksNote"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
 
+    <section class="panel">
+      <h2>What changed</h2>
+      <div class="tiles" id="tiles"></div>
+      <p id="story"></p>
+    </section>
 
+    <section class="panel">
+      <h2>Reading a bivariate map</h2>
+      <p>A bivariate choropleth map presents two numerical variables in a single map, showing relatively how much of variable 1 and
+        variable 2 exist in each county. Each measure is split into three classes (low, middle, high), and the two are combined into a
+        3&times;3 grid of colors: <b>green</b> means more young adults with some college, <b>blue</b> means more with a bachelor&rsquo;s
+        degree, <b>dark teal</b> means high on both, and <b>light gray</b> means low on both. More about bivariate maps
+        <a href="https://www.joshuastevens.net/cartography/make-a-bivariate-choropleth-map/" target="_blank" rel="noopener">here</a>.</p>
+    </section>
 
+    <section class="panel">
+      <h2>How I made it</h2>
+      <ol class="steps">
+        <li><b>Data.</b> American Community Survey 5-year estimates, table S1501, for people ages 18&ndash;24: the percent with some college
+          or an associate degree, and the percent with a bachelor&rsquo;s degree or higher. 2012&ndash;2016 (my original map) and 2019&ndash;2023 (the latest).</li>
+        <li><b>Classes.</b> Each measure is split at the county tertiles of 2012&ndash;2016, the same breaks as my 2017 map. The breaks stay
+          fixed for both periods, so a color means the same thing in both and any change you see is real.</li>
+        <li><b>Map.</b> Census county boundaries (2023), drawn with D3.js in an Albers projection with Alaska and Hawaii inset.</li>
+        <li><b>Caution.</b> Counties with fewer than 500 people ages 18&ndash;24 have large margins of error, so their numbers are flagged.
+          Connecticut&rsquo;s planning regions and Alaska&rsquo;s Chugach and Copper River areas didn&rsquo;t exist in 2012&ndash;2016, so they show as
+          hatched (not comparable) for that period.</li>
+      </ol>
+      <details class="data orig">
+        <summary>View my original 2017 map</summary>
+        <p style="font-size:14.5px;margin:8px 0 0">The original static map, made with ArcGIS and Illustrator. Its age range in the title
+          should read 18&ndash;24, and its legend had the two axis titles switched; both are corrected in the interactive map above.</p>
+        <a href="contents/Educational%20Attainment%20By%20County.pdf" target="_blank" rel="noopener"><img src="contents/web/Educational-Attainment-By-County_Full_Image.webp" alt="Original 2017 static bivariate map of educational attainment by county" loading="lazy"></a>
+      </details>
+    </section>
 
+    <section class="panel">
+      <h2>Data sources</h2>
+      <ul class="sources">
+        <li>U.S. Census Bureau, American Community Survey 5-year estimates, table S1501 (Educational Attainment), 2012&ndash;2016 and 2019&ndash;2023, via the <a href="https://www.census.gov/data/developers/data-sets/acs-5year.html" target="_blank" rel="noopener">Census Data API</a>.</li>
+        <li>County and state boundaries: U.S. Census Bureau cartographic boundaries (1:20,000,000), 2023.</li>
+      </ul>
+    </section>
+  </main>
 
-  </body>
+  <div class="tip" id="tip"></div>
+  <footer class="project-footer">&copy; <span class="yr"></span> Abdullah Ameen &middot; Maps and Math Academy</footer>
+  <script>document.querySelector('.project-footer .yr').textContent = new Date().getFullYear();</script>
+
+  <script src="lib/d3.v5.min.js"></script>
+  <script src="data/edu-attainment.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    // Classes: county tertiles of 2012-2016 (the 2017 map's breaks), fixed for both periods.
+    var SC_BREAKS = [36.0, 44.0];   // some college or associate: low <= 36.0, mid <= 44.0, high above
+    var BA_BREAKS = [3.9, 7.4];     // bachelor's or higher:      low <= 3.9,  mid <= 7.4,  high above
+    // 3x3 colors (Joshua Stevens): row = some college (low, mid, high), column = bachelor's (low, mid, high)
+    var COLORS = [['#e8e8e8', '#b5c0da', '#6c83b5'],
+                  ['#b8d6be', '#90b2b3', '#567994'],
+                  ['#73ae80', '#5a9178', '#2a5a5b']];
+    var NOT_COMPARABLE = { '09110': 1, '09120': 1, '09130': 1, '09140': 1, '09150': 1, '09160': 1, '09170': 1, '09180': 1, '09190': 1, '02063': 1, '02066': 1 };
+    var year = '2023', focus = null, selected = null;
+    function cls(v, br) { return v <= br[0] ? 0 : v <= br[1] ? 1 : 2; }
+    function val(id) { return EDU['v' + year][id] || null; }
+    function color(id) { var v = val(id); return v ? COLORS[cls(v[1], SC_BREAKS)][cls(v[2], BA_BREAKS)] : null; }
+    function fmt(x) { return x.toFixed(1) + '%'; }
+
+    // ---- map ----
+    var W = 960, H = 600;
+    var proj = d3.geoAlbersUsa().fitSize([W, H], EDU.states);
+    var path = d3.geoPath(proj);
+    var svg = d3.select('#map').append('svg').attr('viewBox', '0 0 ' + W + ' ' + H);
+    svg.append('defs').append('pattern').attr('id', 'hatch').attr('width', 6).attr('height', 6).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)')
+      .call(function (p) { p.append('rect').attr('width', 6).attr('height', 6).attr('fill', '#f1f1f1'); p.append('line').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 6).attr('stroke', '#b9b9b9').attr('stroke-width', 2); });
+    var g = svg.append('g');
+    var counties = g.selectAll('path.county').data(EDU.counties.features).enter().append('path')
+      .attr('class', 'county').attr('d', path);
+    g.selectAll('path.state-line').data(EDU.states.features).enter().append('path').attr('class', 'state-line').attr('d', path);
+
+    function paint() {
+      counties.each(function (f) {
+        var c = color(f.id), el = d3.select(this);
+        el.classed('nodata', !c).attr('fill', c || null);
+        var v = val(f.id), dim = false;
+        if (focus) dim = !v || cls(v[1], SC_BREAKS) !== focus[0] || cls(v[2], BA_BREAKS) !== focus[1];
+        el.classed('dim', dim);
+      });
+      if (selected) showInfo(selected);
+      document.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.y === year); });
+      renderLegendCounts();
+    }
+
+    // ---- zoom (to a state, or wheel / drag) ----
+    var zoom = d3.zoom().scaleExtent([1, 12]).translateExtent([[0, 0], [W, H]]).on('zoom', function () {
+      g.attr('transform', d3.event.transform);      // line widths stay the same at every zoom (vector-effect in the CSS)
+    });
+    svg.call(zoom).on('dblclick.zoom', null);
+    function zoomTo(feature) {
+      if (!feature) { svg.transition().duration(700).call(zoom.transform, d3.zoomIdentity); return; }
+      var b = path.bounds(feature), dx = b[1][0] - b[0][0], dy = b[1][1] - b[0][1];
+      var k = Math.max(1, Math.min(12, 0.85 / Math.max(dx / W, dy / H)));
+      var t = d3.zoomIdentity.translate(W / 2 - k * (b[0][0] + b[1][0]) / 2, H / 2 - k * (b[0][1] + b[1][1]) / 2).scale(k);
+      svg.transition().duration(750).call(zoom.transform, t);
+    }
+
+    // ---- county info ----
+    var info = document.getElementById('info'), tip = document.getElementById('tip');
+    var stateName = {}; EDU.states.features.forEach(function (s) { stateName[s.properties.s] = s.properties.n; });
+    function row(label, v16, v23, isPct) {
+      var now = year === '2023' ? v23 : v16, other = year === '2023' ? v16 : v23;
+      var txt = now == null ? '&ndash;' : isPct ? fmt(now) : d3.format(',')(now);
+      var chg = '';
+      if (isPct && v16 != null && v23 != null) { var d = v23 - v16; chg = ' <span class="' + (d >= 0 ? 'chg-up' : 'chg-down') + '" title="change from 2012-2016 to 2019-2023">(' + (d >= 0 ? '+' : '&minus;') + Math.abs(d).toFixed(1) + ')</span>'; }
+      return '<tr><td>' + label + '</td><td class="num">' + txt + chg + '</td></tr>';
+    }
+    function showInfo(f) {
+      var a = EDU.v2016[f.id], b = EDU.v2023[f.id];
+      var v = val(f.id), c = color(f.id);
+      var swatch = c ? '<span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:' + c + ';vertical-align:-1px;margin-right:6px;border:1px solid rgba(0,0,0,.15)"></span>' : '';
+      var html = '<div class="name">' + swatch + f.properties.n + '</div><div class="st">' + (stateName[f.properties.s] || '') + ' &middot; ' + (year === '2023' ? '2019&ndash;2023' : '2012&ndash;2016') + '</div>';
+      if (!v) {
+        html += '<p class="hint">' + (year === '2016' && NOT_COMPARABLE[f.id] ? 'This area did not exist as a county in 2012&ndash;2016, so there is no comparable figure. Switch to 2019&ndash;2023.' : 'No estimate published for this county.') + '</p>';
+      } else {
+        html += '<table>' + row('Some college or associate', a && a[1], b && b[1], true) + row('Bachelor&rsquo;s or higher', a && a[2], b && b[2], true) +
+          row('People ages 18&ndash;24', a && a[0], b && b[0], false) + '</table>';
+        if (v[0] < 500) html += '<p class="note">&#9888; Fewer than 500 young adults: a small sample, so these estimates are less certain.</p>';
+        if (a && b) html += '<p class="hint" style="margin-top:6px;font-size:12.5px">In brackets: change from 2012&ndash;2016 to 2019&ndash;2023, in percentage points.</p>';
+      }
+      info.innerHTML = html;
+    }
+    counties.on('mousemove', function (f) {
+      var v = val(f.id);
+      tip.innerHTML = '<b>' + f.properties.n + ', ' + f.properties.s + '</b><br>' + (v ? 'Some college: ' + fmt(v[1]) + '<br>Bachelor&rsquo;s+: ' + fmt(v[2]) : 'No comparable data');
+      tip.style.display = 'block';
+      var x = d3.event.clientX + 14, y = d3.event.clientY + 14;
+      if (x + 220 > innerWidth) x = d3.event.clientX - 220;
+      tip.style.left = x + 'px'; tip.style.top = y + 'px';
+      if (!selected) showInfo(f);
+    }).on('mouseleave', function () { tip.style.display = 'none'; })
+      .on('click', function (f) {
+        selected = selected && selected.id === f.id ? null : f;
+        counties.classed('sel', function (d) { return selected && d.id === selected.id; });
+        if (selected) { this.parentNode.appendChild(this); showInfo(f); }
+      });
+
+    // ---- legend ----
+    var grid = document.getElementById('grid3');
+    function scLabel(r) { return r === 2 ? 'over ' + SC_BREAKS[1] + '%' : r === 1 ? SC_BREAKS[0] + '&ndash;' + SC_BREAKS[1] + '%' : SC_BREAKS[0] + '% or less'; }
+    function baLabel(c) { return c === 2 ? 'over ' + BA_BREAKS[1] + '%' : c === 1 ? '4.0&ndash;' + BA_BREAKS[1] + '%' : 'under 4%'; }
+    [2, 1, 0].forEach(function (r) {
+      [0, 1, 2].forEach(function (c) {
+        var cell = document.createElement('div'); cell.className = 'cell'; cell.style.background = COLORS[r][c];
+        cell.dataset.r = r; cell.dataset.c = c; cell.tabIndex = 0;
+        cell.title = 'Some college ' + scLabel(r).replace('&ndash;', '-') + ', bachelor\u2019s ' + baLabel(c).replace('&ndash;', '-');
+        cell.innerHTML = '<span></span>';
+        cell.addEventListener('click', function () {
+          focus = focus && focus[0] === r && focus[1] === c ? null : [r, c];
+          document.querySelectorAll('.cell').forEach(function (x) { x.classList.toggle('on', !!focus && +x.dataset.r === focus[0] && +x.dataset.c === focus[1]); });
+          paint();
+        });
+        grid.appendChild(cell);
+      });
+      var lab = document.createElement('div'); lab.className = 'rowlab'; lab.innerHTML = scLabel(r); grid.appendChild(lab);
+    });
+    document.querySelector('.collab').innerHTML = [0, 1, 2].map(function (c) { return '<span>' + baLabel(c) + '</span>'; }).join('');
+    document.getElementById('breaksNote').innerHTML = 'Numbers in the squares: how many counties fall in each class. Click a square to show only those counties; click again to show all.';
+    function renderLegendCounts() {
+      var n = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], vals = EDU['v' + year];
+      EDU.counties.features.forEach(function (f) { var v = vals[f.id]; if (v) n[cls(v[1], SC_BREAKS)][cls(v[2], BA_BREAKS)]++; });
+      document.querySelectorAll('.cell').forEach(function (x) { x.querySelector('span').textContent = n[+x.dataset.r][+x.dataset.c]; });
+    }
+
+    // ---- controls ----
+    document.querySelectorAll('.seg button').forEach(function (b) { b.addEventListener('click', function () { year = b.dataset.y; paint(); renderStory(); }); });
+    var sel = document.getElementById('state');
+    EDU.states.features.slice().sort(function (a, b) { return d3.ascending(a.properties.n, b.properties.n); }).forEach(function (s) {
+      var o = document.createElement('option'); o.value = s.id; o.textContent = s.properties.n; sel.appendChild(o);
+    });
+    sel.addEventListener('change', function () { zoomTo(EDU.states.features.filter(function (s) { return s.id === sel.value; })[0]); });
+    var list = document.getElementById('countyList'), byLabel = {};
+    var SUFFIX = / (County|Parish|Borough|Census Area|Municipality|City and Borough|Planning Region)$/i;
+    EDU.counties.features.forEach(function (f) {
+      var l = f.properties.n + ', ' + f.properties.s; byLabel[l.toLowerCase()] = f;
+      byLabel[(f.properties.n.replace(SUFFIX, '') + ', ' + f.properties.s).toLowerCase()] = f;   // 'Dane, WI' works too
+      var o = document.createElement('option'); o.value = l; list.appendChild(o);
+    });
+    document.getElementById('find').addEventListener('change', function (e) {
+      var q = e.target.value.trim().toLowerCase(), f = byLabel[q];
+      if (!f) { var hits = Object.keys(byLabel).filter(function (k) { return k.indexOf(q) === 0; }); f = hits.length ? byLabel[hits[0]] : null; }
+      if (!f) return;
+      selected = f; counties.classed('sel', function (d) { return d.id === f.id; });
+      zoomTo(f); showInfo(f);
+    });
+
+    // ---- what changed ----
+    function median(y, i) { return d3.median(Object.keys(EDU['v' + y]).map(function (k) { return EDU['v' + y][k][i]; })); }
+    function highBoth(y) { var vals = EDU['v' + y]; return Object.keys(vals).filter(function (k) { return cls(vals[k][1], SC_BREAKS) === 2 && cls(vals[k][2], BA_BREAKS) === 2; }).length; }
+    function renderStory() {
+      var u = EDU.us;
+      document.getElementById('tiles').innerHTML =
+        '<div class="tile"><div class="k">Some college or associate, U.S.</div><div class="v">' + fmt(u[2023][1]) + '</div><div class="n">down from ' + fmt(u[2016][1]) + ' in 2012&ndash;2016</div></div>' +
+        '<div class="tile"><div class="k">Bachelor&rsquo;s or higher, U.S.</div><div class="v">' + fmt(u[2023][2]) + '</div><div class="n">up from ' + fmt(u[2016][2]) + ' in 2012&ndash;2016</div></div>' +
+        '<div class="tile"><div class="k">Typical county, bachelor&rsquo;s+</div><div class="v">' + fmt(median(2023, 2)) + '</div><div class="n">median county; was ' + fmt(median(2016, 2)) + '</div></div>' +
+        '<div class="tile"><div class="k">Counties high on both</div><div class="v">' + highBoth(2023) + '</div><div class="n">dark teal; was ' + highBoth(2016) + ' in 2012&ndash;2016</div></div>';
+      document.getElementById('story').innerHTML = 'Across the country, the share of 18- to 24-year-olds with a bachelor&rsquo;s degree rose from ' + fmt(u[2016][2]) +
+        ' to ' + fmt(u[2023][2]) + ', while the share with some college or an associate degree fell from ' + fmt(u[2016][1]) + ' to ' + fmt(u[2023][1]) +
+        '. Switch between the two periods above: with the same color breaks, the map shifts away from green (some college) and toward blue (bachelor&rsquo;s).';
+    }
+
+    paint(); renderStory();
+  })();
+  </script>
+</body>
 </html>
