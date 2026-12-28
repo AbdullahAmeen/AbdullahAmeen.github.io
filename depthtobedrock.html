@@ -1,66 +1,296 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <title>Depth to Bedrock</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estimated Depth to Bedrock in Wisconsin | Abdullah Ameen</title>
   <link rel="canonical" href="https://mapsandmathacademy.com/depthtobedrock.html" />
-  <meta name="description" content="A map of the estimated depth to bedrock across the state of Wisconsin." />
+  <meta name="description" content="An interactive map of the estimated depth to bedrock across Wisconsin. Search an address to see how deep the rock is and what it means." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Maps and Math Academy" />
   <meta property="og:url" content="https://mapsandmathacademy.com/depthtobedrock.html" />
   <meta property="og:title" content="Estimated Depth to Bedrock in Wisconsin" />
-  <meta property="og:description" content="A map of the estimated depth to bedrock across the state of Wisconsin." />
+  <meta property="og:description" content="An interactive map of the estimated depth to bedrock across Wisconsin. Search an address to see how deep the rock is and what it means." />
   <meta property="og:image" content="https://mapsandmathacademy.com/contents/og/depthtobedrock.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="css/project-page.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-    <script src="js/analytics.js" defer></script>
+  <link rel="stylesheet" href="css/project-page.css">
+  <link rel="stylesheet" href="css/regression.css">
+  <link rel="stylesheet" href="Resume_Map/css/leaflet.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <script src="js/analytics.js" defer></script>
+  <style>
+    .rg-head { background: linear-gradient(160deg, #4a2a0c 0%, #6b3d12 45%, #2b1a0a 100%); }
+    .rg-head .lede { color: #f1dcc3; }
+    .map-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 960px) { .map-grid { grid-template-columns: 1fr 320px; } }
+    #map { height: min(72vh, 640px); min-height: 420px; border-radius: 10px; border: 1px solid var(--line); background: #e9e6e0; z-index: 0; }
+    .search { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .search input { flex: 1 1 240px; font: inherit; font-size: 16px; padding: 9px 12px; border: 1.5px solid #c9b8a3; border-radius: 8px; }
+    .search button { font: inherit; font-weight: 700; font-size: 15px; padding: 9px 14px; border-radius: 8px; border: 1.5px solid #6b3d12; background: #6b3d12; color: #fff; cursor: pointer; }
+    .search button.ghost { background: #fff; color: #6b3d12; }
+    .search button:hover { filter: brightness(1.1); }
+    .here { border: 1px solid var(--line); border-left: 5px solid #6b3d12; border-radius: 10px; padding: 14px 16px; background: #fffaf3; margin-bottom: 14px; }
+    .here .k { font-size: 13px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .05em; }
+    .here .v { font-size: 1.45rem; font-weight: 800; color: #3b220a; line-height: 1.2; margin: 2px 0 6px; }
+    .here p { margin: 0; font-size: 15px; }
+    .here .place { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+    .legend-b { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    .legend-b h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--navy); }
+    .lrow { display: grid; grid-template-columns: 20px 1fr 44px; gap: 8px; align-items: center; padding: 5px 6px; border-radius: 6px; cursor: pointer; }
+    .lrow:hover, .lrow.on { background: #f5efe6; }
+    .lrow i { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0,0,0,.25); }
+    .lrow .t { font-size: 14.5px; line-height: 1.25; }
+    .lrow .p { font-size: 14px; font-weight: 700; text-align: right; color: #3b220a; }
+    .lrow .bar { grid-column: 2 / 4; height: 5px; border-radius: 3px; background: #eee6db; overflow: hidden; margin-top: -2px; }
+    .lrow .bar b { display: block; height: 100%; }
+    .legend-b .note { font-size: 12.5px; color: var(--ink-2); margin: 8px 0 0; }
+    .toggles { margin-top: 10px; font-size: 14.5px; }
+    .toggles label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+    .means { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .mean { border: 1px solid var(--line); border-radius: 10px; padding: 14px; border-top: 6px solid var(--c); background: #fff; }
+    .mean h3 { margin: 0 0 6px; font-size: 1.08rem; color: #3b220a; }
+    .mean p { margin: 0; font-size: 15px; color: var(--ink); }
+    .county-tip { background: rgba(43, 26, 10, .85); color: #fff; border: none; border-radius: 6px; font-weight: 700; box-shadow: none; }
+    .county-tip::before { display: none; }
+    .leaflet-popup-content { font-family: Calibri, "Segoe UI", sans-serif; font-size: 14.5px; }
+    details.orig img { max-width: 520px; width: 100%; border-radius: 8px; margin-top: 10px; }
+  </style>
 </head>
 <body>
-<div class="container">
-    <div class="row">
-        <div class="col-lg-12"><br><br><br>
 
-            <h1 style="font-size:clamp(1.8rem, 6vw, 44px);">Estimated Depth to Bedrock in the State of Wisconsin</h1>
-<div class="project-facts"><div><b>Tools:</b>ArcGIS</div><div><b>Data:</b>Wisconsin DNR Open Data</div><div><b>Year:</b>2022</div><div><b>Created by:</b>Abdullah Ameen</div></div><br><br><br>
-            <p>
-                This map shows the estimated depth-to-bedrock in the state of Wisconsin. 
-                Knowing depth to bedrock is crucial for activities like permitting, utility installation, 
-                bridge construction, road construction, and the land application of waste materials in some sensitive areas. 
-                These activities require an understanding of the underlying geology, groundwater flow, and land use. <br>
-                
-                According to an earlier map created by Trotta and Cotter (1973), the thickness of these unconsolidated materials in Wisconsin 
-                varies from 0 feet in locations of exposed bedrock to over 500 feet in other portions of the state. <br><br>
-                The data layer for this map was obtained from the <a href="https://data-wi-dnr.opendata.arcgis.com/" target="_blank">Wisconsin DNR Open Data Portal.</a>
-                <br><br><br>
+  <header class="rg-head">
+    <h1>How Deep Is the Bedrock Beneath Wisconsin?</h1>
+    <p class="lede">Search an address or click the map to see how far down the solid rock is, and what that means for wells,
+      basements and groundwater.</p>
+    <div class="project-facts"><div><b>Tools:</b>ArcGIS, Leaflet, JavaScript</div><div><b>Data:</b>Wisconsin DNR (GCSM)</div><div><b>Year:</b>2022</div><div><b>Created by:</b>Abdullah Ameen</div></div>
+  </header>
 
-                
-            </p>
+  <main class="wrap">
 
-        </div>
+    <section class="panel">
+      <div class="search">
+        <input id="q" type="search" placeholder="Search an address or place in Wisconsin, e.g. Baraboo" aria-label="Search an address or place">
+        <button type="button" id="go">Search</button>
+        <button type="button" id="me" class="ghost">Use my location</button>
+      </div>
+      <div class="map-grid">
+        <div id="map" role="region" aria-label="Interactive map of estimated depth to bedrock in Wisconsin"></div>
+        <aside>
+          <div class="here" id="here" aria-live="polite">
+            <div class="k">Depth to bedrock here</div>
+            <div class="v">Click the map</div>
+            <p>or search an address to see how deep the rock is at that spot.</p>
+          </div>
+          <div class="legend-b">
+            <h3>Estimated depth to bedrock</h3>
+            <div id="legend"></div>
+            <p class="note">Bars show each class&rsquo;s share of Wisconsin&rsquo;s area. Hover a row to highlight it on the map.</p>
+            <div class="toggles"><label><input type="checkbox" id="showCounties" checked> County lines and names</label></div>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-    </div>
+    <section class="panel">
+      <h2>What the map shows</h2>
+      <div class="tiles" id="tiles"></div>
+      <p>Bedrock lies under all of Wisconsin, but the blanket of soil and glacial sediment on top of it ranges from nothing at all to
+        hundreds of feet. The <b>Driftless Area</b> in the southwest was never covered by the last glaciers, so its sediment is thin and
+        the rock is close to the surface. In the north and east, glaciers left thick deposits of sand, gravel and clay, and the rock can be
+        more than 100 feet down. According to an earlier map by Trotta and Cotter (1973), the thickness of these materials ranges from
+        0 feet where bedrock is exposed to over 500 feet in other parts of the state.</p>
+    </section>
 
-    <div class="row">
-        <div class="col-lg-12">
-        <div class="thumbnail">
-          <a href="contents/Esimated_to_Bedrock_In_Wisconsin.pdf" target="_blank">
-             <img src="contents/web/Esimated_to_Bedrock_In_Wisconsin.webp" alt="Map of estimated depth to bedrock in Wisconsin" style="width:100%;">
-         </a>
-        </div>
-    </div>
-  </div> <br><br><br><br>
+    <section class="panel">
+      <h2>What it means on the ground</h2>
+      <p class="sub">Knowing the depth to bedrock matters for permitting, utility installation, bridge and road construction, wells,
+        septic systems and the land application of waste in sensitive areas.</p>
+      <div class="means" id="means"></div>
+    </section>
 
-</div>
+    <section class="panel">
+      <h2>How I made it</h2>
+      <ol class="steps">
+        <li><b>Data.</b> The &ldquo;GCSM &ndash; Bedrock Depth&rdquo; layer from the Wisconsin Department of Natural Resources, a
+          1:250,000-scale polygon map prepared for the state&rsquo;s Groundwater Contamination Susceptibility Model. It is based on a
+          1973 WGNHS/USGS map, with the 50- and 100-foot lines later updated by the USGS and a 5-foot line added from soils data.</li>
+        <li><b>Classes.</b> Five depth classes plus surface water, kept exactly as the DNR defines them, colored light (shallow rock)
+          to dark (deep rock).</li>
+        <li><b>Web map.</b> The 1,534 polygons were simplified slightly for fast loading, drawn with Leaflet over a hillshade so the
+          terrain shows through, and joined with U.S. Census county boundaries. Address search uses the Esri World Geocoder; the
+          depth at a point is found by testing which polygon contains it.</li>
+        <li><b>Original map.</b> I first made this as a static ArcGIS map in 2022 (below).</li>
+      </ol>
+      <p class="warn">A statewide screening map, not a site survey. Depths are estimates for broad areas; before drilling, digging or
+        siting a septic system, check well logs and site-specific information.</p>
+      <details class="data orig">
+        <summary>View my original 2022 map</summary>
+        <a href="contents/Esimated_to_Bedrock_In_Wisconsin.pdf" target="_blank" rel="noopener"><img src="contents/web/Esimated_to_Bedrock_In_Wisconsin.webp" alt="Original 2022 static map of estimated depth to bedrock in Wisconsin" loading="lazy"></a>
+        <p style="font-size:14px">Full-resolution PDF: <a href="contents/Esimated_to_Bedrock_In_Wisconsin.pdf" target="_blank" rel="noopener">open the map (17 MB)</a></p>
+      </details>
+    </section>
 
-    
-<footer class="project-footer">&copy; <span class="yr"></span> Abdullah Ameen &middot; Maps and Math Academy</footer>
-<script>document.querySelector('.project-footer .yr').textContent = new Date().getFullYear();</script>
+    <section class="panel">
+      <h2>Data sources</h2>
+      <ul class="sources">
+        <li>Depth to bedrock: Wisconsin DNR, <a href="https://services5.arcgis.com/Ul9AyFFeFTjf08DW/arcgis/rest/services/GCSMBedrock_Depth/FeatureServer/info/metadata" target="_blank" rel="noopener">GCSM &ndash; Bedrock Depth</a>, via the <a href="https://data-wi-dnr.opendata.arcgis.com/" target="_blank" rel="noopener">Wisconsin DNR Open Data Portal</a>.</li>
+        <li>County boundaries: U.S. Census Bureau, TIGERweb.</li>
+        <li>Basemap: Esri World Hillshade and Light Gray Reference. Geocoding: Esri World Geocoding Service.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="project-footer">&copy; <span class="yr"></span> Abdullah Ameen &middot; Maps and Math Academy</footer>
+  <script>document.querySelector('.project-footer .yr').textContent = new Date().getFullYear();</script>
+
+  <script src="Resume_Map/js/leaflet.js"></script>
+  <script src="data/wi-bedrock-depth.js"></script>
+  <script src="data/wi-counties.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    // Classes as the DNR defines them, shallow (light) to deep (dark); 5 = surface water.
+    var CLASSES = [
+      { label: 'Bedrock within 5 ft in over 70% of the area', short: 'At or near the surface', color: '#fee391',
+        means: 'Rock at or just below the ground across most of this area. Thin soil gives groundwater little protection from spills and runoff, and digging basements or utility trenches often hits rock.' },
+      { label: 'Bedrock within 5 ft in 35&ndash;70% of the area', short: 'Often within 5 ft', color: '#fec44f',
+        means: 'A patchwork: some spots have rock just under the soil, others have more cover. Expect to meet rock when excavating, and take extra care with septic systems and manure.' },
+      { label: 'Bedrock 5 to 50 ft down', short: '5 to 50 ft', color: '#fb9a29',
+        means: 'A moderate layer of soil and sediment over the rock. Most excavation stays in soil, and the cover offers some natural filtering before water reaches the bedrock.' },
+      { label: 'Bedrock 50 to 100 ft down', short: '50 to 100 ft', color: '#d95f0e',
+        means: 'Thick glacial deposits. Bedrock rarely affects construction, and many wells draw from the sand and gravel above the rock.' },
+      { label: 'Bedrock more than 100 ft down', short: 'More than 100 ft', color: '#8c2d04',
+        means: 'Very thick glacial sand, gravel and clay, common in the north and east. Water soaks through a long path of sediment before reaching the rock.' },
+      { label: 'Lake or river', short: 'Surface water', color: '#a9c8e3', means: '' }
+    ];
+    var SHARE = [12.7, 6.9, 24.3, 23.4, 32.3, 0.4];   // % of the layer's area (DNR polygon areas)
+
+    // ---- map ----
+    var WI = [[42.45, -92.95], [47.15, -86.7]];
+    window.map = L.map('map', { zoomSnap: 0.5, maxBounds: [[41.5, -94.5], [48, -85.5]], maxBoundsViscosity: 0.8, minZoom: 6 }).fitBounds(WI);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',
+      { attribution: 'Hillshade &copy; Esri', maxZoom: 16 }).addTo(map);
+    map.createPane('labels'); map.getPane('labels').style.zIndex = 650; map.getPane('labels').style.pointerEvents = 'none';
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+      { pane: 'labels', maxZoom: 16, attribution: 'Esri, HERE, Garmin' }).addTo(map);
+
+    var focus = null;   // class highlighted from the legend
+    function style(f) {
+      var c = f.properties.c, dim = focus !== null && focus !== c;
+      return { stroke: false, fillColor: CLASSES[c].color, fillOpacity: dim ? 0.12 : 0.8 };
+    }
+    var bedrock = L.geoJSON(BEDROCK, { style: style, smoothFactor: 0.6 }).addTo(map);
+    var counties = L.geoJSON(WI_COUNTIES, {
+      style: { color: '#3b220a', weight: 0.8, opacity: 0.55, fill: false, interactive: false },
+      onEachFeature: function (f, layer) { layer.bindTooltip(f.properties.n, { permanent: false, sticky: true, className: 'county-tip' }); }
+    }).addTo(map);
+    // hovering a county outline is hard, so name counties from the polygon under the mouse instead
+    counties.eachLayer(function (l) { l.options.interactive = false; });
+
+    // ---- point lookups (which polygon contains a point) ----
+    function inRing(pt, ring) {
+      var x = pt[0], y = pt[1], inside = false;
+      for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        var xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+      }
+      return inside;
+    }
+    function inPolygon(pt, rings) { if (!inRing(pt, rings[0])) return false; for (var k = 1; k < rings.length; k++) if (inRing(pt, rings[k])) return false; return true; }
+    function contains(geom, pt) {
+      if (geom.type === 'Polygon') return inPolygon(pt, geom.coordinates);
+      for (var i = 0; i < geom.coordinates.length; i++) if (inPolygon(pt, geom.coordinates[i])) return true;
+      return false;
+    }
+    function boxes(fc) { return fc.features.map(function (f) { return L.geoJSON(f).getBounds(); }); }
+    var bBoxes = boxes(BEDROCK), cBoxes = boxes(WI_COUNTIES);
+    function find(fc, bx, latlng) {
+      var pt = [latlng.lng, latlng.lat];
+      for (var i = 0; i < fc.features.length; i++) if (bx[i].contains(latlng) && contains(fc.features[i].geometry, pt)) return fc.features[i];
+      return null;
+    }
+
+    var here = document.getElementById('here'), marker = null;
+    function show(latlng, placeName) {
+      var f = find(BEDROCK, bBoxes, latlng), cty = find(WI_COUNTIES, cBoxes, latlng);
+      if (marker) marker.remove();
+      marker = L.circleMarker(latlng, { radius: 8, color: '#fff', weight: 3, fillColor: '#2b1a0a', fillOpacity: 1 }).addTo(map);
+      var where = (placeName ? placeName + ' &middot; ' : '') + (cty ? cty.properties.n + ' County' : '');
+      if (!f) {
+        here.innerHTML = '<div class="k">Depth to bedrock here</div><div class="v">Outside the map</div><p>That spot is outside Wisconsin or outside the DNR layer. Try a place in Wisconsin.</p>' +
+          (where ? '<div class="place">' + where + '</div>' : '');
+        return;
+      }
+      var c = CLASSES[f.properties.c];
+      here.style.borderLeftColor = f.properties.c >= 3 ? c.color : '#6b3d12';
+      here.innerHTML = '<div class="k">Depth to bedrock here</div><div class="v"><i style="display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-1px;margin-right:8px;border:1px solid rgba(0,0,0,.25);background:' + c.color + '"></i>' + c.short + '</div>' +
+        '<p>' + (c.means || 'Surface water: a lake or river.') + '</p>' + (where ? '<div class="place">' + where + '</div>' : '');
+    }
+    map.on('click', function (e) { show(e.latlng); });
+
+    // name the county under the pointer
+    var nameTip = L.tooltip({ className: 'county-tip', direction: 'top', offset: [0, -8] });
+    map.on('mousemove', function (e) {
+      if (!document.getElementById('showCounties').checked) return;
+      var cty = find(WI_COUNTIES, cBoxes, e.latlng);
+      if (cty) { nameTip.setLatLng(e.latlng).setContent(cty.properties.n + ' County'); if (!map.hasLayer(nameTip)) nameTip.addTo(map); }
+      else if (map.hasLayer(nameTip)) map.removeLayer(nameTip);
+    });
+    map.on('mouseout', function () { if (map.hasLayer(nameTip)) map.removeLayer(nameTip); });
+    document.getElementById('showCounties').addEventListener('change', function (e) {
+      if (e.target.checked) counties.addTo(map); else { counties.remove(); if (map.hasLayer(nameTip)) map.removeLayer(nameTip); }
+    });
+
+    // ---- legend with area shares ----
+    var legend = document.getElementById('legend');
+    CLASSES.forEach(function (c, i) {
+      var row = document.createElement('div'); row.className = 'lrow'; row.tabIndex = 0;
+      row.innerHTML = '<i style="background:' + c.color + '"></i><span class="t">' + c.label + '</span><span class="p">' + SHARE[i].toFixed(1) + '%</span>' +
+        '<span class="bar"><b style="width:' + (SHARE[i] / 32.3 * 100) + '%;background:' + c.color + ';box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)"></b></span>';
+      function on() { focus = i; bedrock.setStyle(style); row.classList.add('on'); }
+      function off() { focus = null; bedrock.setStyle(style); row.classList.remove('on'); }
+      row.addEventListener('mouseenter', on); row.addEventListener('mouseleave', off);
+      row.addEventListener('focus', on); row.addEventListener('blur', off);
+      legend.appendChild(row);
+    });
+
+    // ---- headline numbers + meaning cards ----
+    document.getElementById('tiles').innerHTML =
+      '<div class="tile"><div class="k">Rock within 5 ft</div><div class="v">' + (SHARE[0] + SHARE[1]).toFixed(1) + '%</div><div class="n">of Wisconsin, in at least a third of the area</div></div>' +
+      '<div class="tile"><div class="k">More than 50 ft of cover</div><div class="v">' + (SHARE[3] + SHARE[4]).toFixed(1) + '%</div><div class="n">of the state sits on thick glacial deposits</div></div>' +
+      '<div class="tile"><div class="k">Deepest class</div><div class="v">&gt;100 ft</div><div class="n">' + SHARE[4] + '% of the state, the largest class</div></div>' +
+      '<div class="tile"><div class="k">Mapped areas</div><div class="v">1,534</div><div class="n">polygons at 1:250,000 scale</div></div>';
+    document.getElementById('means').innerHTML = CLASSES.slice(0, 5).map(function (c) {
+      return '<div class="mean" style="--c:' + c.color + '"><h3>' + c.short + '</h3><p>' + c.means + '</p></div>';
+    }).join('');
+
+    // ---- search + my location ----
+    function search() {
+      var q = document.getElementById('q').value.trim(); if (!q) return;
+      here.innerHTML = '<div class="k">Depth to bedrock here</div><div class="v">Searching&hellip;</div>';
+      var url = 'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=json&maxLocations=1&outFields=Match_addr' +
+        '&searchExtent=-92.95,42.45,-86.7,47.15&SingleLine=' + encodeURIComponent(/wisconsin|\bwi\b/i.test(q) ? q : q + ', Wisconsin');
+      fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+        var c = d.candidates && d.candidates[0];
+        if (!c) { here.innerHTML = '<div class="k">Depth to bedrock here</div><div class="v">Not found</div><p>Try a street address, city or ZIP code in Wisconsin.</p>'; return; }
+        var ll = L.latLng(c.location.y, c.location.x);
+        map.flyTo(ll, Math.max(map.getZoom(), 11), { duration: 0.8 });
+        show(ll, c.address);
+      }).catch(function () { here.innerHTML = '<div class="k">Depth to bedrock here</div><div class="v">Search unavailable</div><p>Check your connection, or click the map instead.</p>'; });
+    }
+    document.getElementById('go').addEventListener('click', search);
+    document.getElementById('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') search(); });
+    document.getElementById('me').addEventListener('click', function () {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(function (p) {
+        var ll = L.latLng(p.coords.latitude, p.coords.longitude);
+        map.flyTo(ll, 11, { duration: 0.8 }); show(ll, 'Your location');
+      }, function () { here.innerHTML = '<div class="k">Depth to bedrock here</div><div class="v">Location not shared</div><p>Search an address or click the map instead.</p>'; });
+    });
+  })();
+  </script>
+  <script src="js/wheel-zoom.js"></script>
 </body>
 </html>
